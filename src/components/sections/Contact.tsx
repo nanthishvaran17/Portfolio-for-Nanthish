@@ -28,11 +28,25 @@ export default function Contact() {
     setStatus('sending');
     playKeyPress();
 
-    // Simulating EmailJS endpoint submission
-    // Real implementation: emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', formRef.current!, 'YOUR_PUBLIC_KEY')
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
+      const response = await fetch('https://formsubmit.co/ajax/nanthishvaran17@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject || 'Secure Contact Form Submission',
+          message: formData.message
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to transmit message payload.');
+      }
+
       // Dynamic import canvas-confetti
       const confetti = (await import('canvas-confetti')).default;
       confetti({

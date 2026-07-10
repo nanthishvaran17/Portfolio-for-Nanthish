@@ -95,7 +95,7 @@ export default function Hero({ onTriggerMatrix }: HeroProps) {
               <div className="text-[10px] text-cyber-slate uppercase tracking-wider">Academic Year</div>
             </div>
             <div>
-              <div className="text-lg font-bold text-cyber-cyan">8.42</div>
+              <div className="text-lg font-bold text-cyber-cyan">8.9</div>
               <div className="text-[10px] text-cyber-slate uppercase tracking-wider">Current CGPA</div>
             </div>
             <div>

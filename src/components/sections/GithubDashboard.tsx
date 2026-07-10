@@ -89,7 +89,7 @@ export default function GithubDashboard() {
         else if (val > 0.7) bgClass = 'bg-cyber-cyan/60';
         else if (val > 0.45) bgClass = 'bg-cyber-cyan/30';
         else if (val > 0.3) bgClass = 'bg-cyber-cyan/15';
-        
+
         col.push(bgClass);
       }
       grid.push(col);
@@ -102,7 +102,7 @@ export default function GithubDashboard() {
   return (
     <section id="github" className="py-20 relative z-10 select-none border-t border-cyber-cyan/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="text-xs font-mono font-bold tracking-widest text-cyber-cyan uppercase mb-2">
@@ -116,7 +116,7 @@ export default function GithubDashboard() {
 
         {/* Column Grid: Contribution Matrix vs Repos */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 text-left">
-          
+
           {/* Left Column: Contribution Grid Panel */}
           <div className="lg:col-span-7 space-y-6">
             <div className="cyber-panel p-5 rounded-xl border border-cyber-cyan/15 bg-cyber-panel-glow">

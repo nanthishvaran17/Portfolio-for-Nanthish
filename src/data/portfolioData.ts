@@ -168,7 +168,7 @@ export const educationData: Education[] = [
     institution: 'Nandha Engineering College',
     location: 'Erode, Tamil Nadu, India',
     timeline: '2023 - Present',
-    grade: 'CGPA: 8.42 / 10.00 (Current)',
+    grade: 'CGPA: 8.90 / 10.00 (Current)',
     coursework: [
       'Cryptography & Network Security',
       'Operating Systems (Linux Administration)',
@@ -181,7 +181,7 @@ export const educationData: Education[] = [
       { sem: 'Semester I', gpa: '8.30' },
       { sem: 'Semester II', gpa: '8.45' },
       { sem: 'Semester III', gpa: '8.50' },
-      { sem: 'Semester IV', gpa: '8.43' }
+      { sem: 'Semester IV', gpa: 'Coming Soon' }
     ]
   }
 ];
