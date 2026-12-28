@@ -126,10 +126,10 @@ export default function Terminal({ onTriggerMatrix, compact = false }: TerminalP
       case 'projects':
         newLines.push(
           { text: 'Featured Engineering Artifacts:', type: 'success' },
-          { text: '  1. AI Career Advisory System - Next.js roadmap & gap analyser', type: 'output' },
-          { text: '  2. CyberShield IDS          - Machine learning packet scanner', type: 'output' },
-          { text: '  3. SecureVault Pass Manager - Zero-knowledge local crypt manager', type: 'output' },
-          { text: 'Type "projects" inside the page interface for full case studies.', type: 'system' }
+          { text: '  1. AI Career Advisory System - career guidance', type: 'output' },
+          { text: '  2. Nandha LeetCode Tracker - contest monitoring', type: 'output' },
+          { text: '  3. Smart E-Waste Exchange - reuse and recycling', type: 'output' },
+          { text: 'See Selected projects for details.', type: 'system' }
         );
         break;
       case 'contact':
@@ -137,7 +137,7 @@ export default function Terminal({ onTriggerMatrix, compact = false }: TerminalP
           { text: 'Connect Channels:', type: 'success' },
           { text: '  Email    : nanthishvaran17@gmail.com', type: 'output' },
           { text: '  GitHub   : github.com/nanthishvaran17', type: 'output' },
-          { text: '  LinkedIn : linkedin.com/in/nanthish-s-cybersec (placeholder)', type: 'output' }
+          { text: '  LinkedIn : linkedin.com/in/nanthish-s/', type: 'output' }
         );
         break;
       case 'matrix':
@@ -178,10 +178,10 @@ export default function Terminal({ onTriggerMatrix, compact = false }: TerminalP
       onClick={focusInput}
       className={`w-full ${
         compact ? 'h-64' : 'h-80 md:h-[400px]'
-      } rounded-xl border border-cyber-cyan/15 bg-black/75 shadow-lg shadow-black/60 flex flex-col overflow-hidden font-mono text-xs md:text-sm text-cyan-400 select-none terminal-scanlines`}
+      } rounded-xl border border-cyber-cyan/15 bg-cyber-panel shadow-lg shadow-black/60 flex flex-col overflow-hidden font-mono text-xs md:text-sm text-cyan-400 select-none terminal-scanlines`}
     >
       {/* Terminal Title Bar */}
-      <div className="w-full h-8 bg-[#0D1220] border-b border-cyber-cyan/15 px-3 flex justify-between items-center select-none shrink-0">
+      <div className="w-full h-8 bg-cyber-panel border-b border-cyber-cyan/15 px-3 flex justify-between items-center select-none shrink-0">
         <div className="flex gap-1.5">
           <div className="w-3 h-3 rounded-full bg-red-500/80" />
           <div className="w-3 h-3 rounded-full bg-yellow-500/80" />

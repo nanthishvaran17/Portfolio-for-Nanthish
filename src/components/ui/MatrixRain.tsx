@@ -107,12 +107,12 @@ export default function MatrixRain({ isActive, onClose }: MatrixRainProps) {
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 w-full h-full z-50 bg-[#080B14] cursor-pointer flex flex-col justify-between"
+      className="fixed inset-0 w-full h-full z-50 bg-cyber-panel cursor-pointer flex flex-col justify-between"
     >
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block" />
       
       {/* Banner info */}
-      <div className="relative z-10 p-4 w-full bg-black/40 border-b border-cyber-cyan/10 backdrop-blur-sm flex justify-between items-center text-xs font-mono text-cyber-cyan select-none pointer-events-none">
+      <div className="relative z-10 p-4 w-full bg-cyber-panel border-b border-cyber-cyan/10 backdrop-blur-sm flex justify-between items-center text-xs font-mono text-cyber-cyan select-none pointer-events-none">
         <span className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
           SYSTEM OVERRIDE ACTIVE

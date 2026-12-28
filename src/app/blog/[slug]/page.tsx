@@ -88,7 +88,7 @@ export default function BlogPostDetail({ params }: PageProps) {
       // 4. Bullet lists
       if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
         return (
-          <li key={idx} className="ml-6 list-disc text-xs sm:text-sm text-cyber-slate py-0.5 leading-relaxed">
+          <li key={idx} className="ml-6 list-disc text-base sm:text-lg text-cyber-slate py-0.5 leading-relaxed">
             {trimmed.substring(2)}
           </li>
         );
@@ -101,7 +101,7 @@ export default function BlogPostDetail({ params }: PageProps) {
 
       // 6. Default paragraph
       return (
-        <p key={idx} className="text-xs sm:text-sm text-cyber-slate leading-relaxed font-sans my-2.5">
+        <p key={idx} className="text-base sm:text-lg text-cyber-slate leading-relaxed font-sans my-2.5">
           {trimmed}
         </p>
       );
@@ -109,7 +109,7 @@ export default function BlogPostDetail({ params }: PageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#080B14] text-cyber-text font-sans selection:bg-cyber-cyan/35 select-none relative z-10 py-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-cyber-bg text-cyber-text font-sans selection:bg-cyber-cyan/35 relative z-10 py-16 px-4 sm:px-6 lg:px-8">
       
       {/* Background ambient radial glows */}
       <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-cyber-cyan/5 to-transparent pointer-events-none" />
@@ -123,12 +123,12 @@ export default function BlogPostDetail({ params }: PageProps) {
           className="inline-flex items-center gap-2 text-xs font-mono text-cyber-cyan hover:text-cyber-text transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          BACK_TO_PUBLICATIONS
+          Back to writing
         </Link>
 
         {/* Article Meta Header */}
         <div className="space-y-4 border-b border-cyber-cyan/15 pb-6">
-          <div className="flex flex-wrap gap-3 items-center text-[10px] font-mono">
+          <div className="flex flex-wrap gap-3 items-center text-sm font-mono">
             <span className="flex items-center gap-1 text-cyber-slate">
               <Calendar className="w-3.5 h-3.5" />
               {post.date}
@@ -148,7 +148,7 @@ export default function BlogPostDetail({ params }: PageProps) {
 
           <div className="flex flex-wrap gap-2 pt-2">
             {post.tags.map(t => (
-              <span key={t} className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-cyber-cyan/20 bg-cyber-cyan/5 text-[9px] font-mono text-cyber-cyan">
+              <span key={t} className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-cyber-cyan/20 bg-cyber-cyan/5 text-xs font-mono text-cyber-cyan">
                 <Tag className="w-2.5 h-2.5" />
                 {t}
               </span>
@@ -160,17 +160,6 @@ export default function BlogPostDetail({ params }: PageProps) {
         <div className="cyber-panel p-6 sm:p-8 rounded-xl border border-cyber-cyan/15 bg-cyber-panel-glow">
           <div className="space-y-1">
             {renderMarkdown(post.content)}
-          </div>
-        </div>
-
-        {/* Security verification notice */}
-        <div className="p-4 rounded-xl border border-green-500/20 bg-green-500/5 font-mono text-[10px] text-cyber-slate flex items-start gap-3">
-          <ShieldCheck className="w-5 h-5 text-green-400 shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <div className="font-bold text-green-400">PUBLICATION INTEGRITY VERIFIED</div>
-            <p className="font-sans leading-relaxed">
-              This log file is signed with cryptographic keys hash matrices, safeguarding public instructions from route manipulation.
-            </p>
           </div>
         </div>
 

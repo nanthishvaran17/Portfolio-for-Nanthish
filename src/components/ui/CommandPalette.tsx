@@ -152,12 +152,12 @@ export default function CommandPalette({ onTriggerMatrix, onToggleSound }: Comma
       // Hidden trigger hint for users
       <button
         onClick={() => setIsOpen(true)}
-        className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-cyber-cyan/20 bg-cyber-panel hover:bg-cyber-cyan/10 hover:border-cyber-cyan text-cyber-slate hover:text-cyber-cyan transition-all text-xs font-mono"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-cyber-cyan/20 bg-cyber-panel hover:bg-cyber-cyan/10 hover:border-cyber-cyan text-cyber-slate hover:text-cyber-cyan transition-all text-xs font-mono"
         title="Open Command Palette"
       >
         <Search className="w-3.5 h-3.5" />
-        <span>COMMAND MENU</span>
-        <kbd className="bg-black/30 border border-cyber-cyan/30 px-1.5 py-0.5 rounded text-[10px] text-cyber-cyan">⌘K</kbd>
+        <span>Commands</span>
+        <kbd className="bg-cyber-panel border border-cyber-cyan/30 px-1.5 py-0.5 rounded text-[10px] text-cyber-cyan">⌘K</kbd>
       </button>
     );
   }
@@ -173,7 +173,7 @@ export default function CommandPalette({ onTriggerMatrix, onToggleSound }: Comma
         className="w-full max-w-lg rounded-xl border border-cyber-cyan/30 bg-cyber-panel-glow shadow-2xl overflow-hidden relative z-10 animate-in fade-in slide-in-from-top-4 duration-200"
       >
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 border-b border-cyber-cyan/15 bg-black/25">
+        <div className="flex items-center gap-3 px-4 border-b border-cyber-cyan/15 bg-cyber-panel">
           <Search className="w-4.5 h-4.5 text-cyber-cyan shrink-0 animate-pulse" />
           <input
             ref={inputRef}
@@ -217,7 +217,7 @@ export default function CommandPalette({ onTriggerMatrix, onToggleSound }: Comma
                   {cmd.icon}
                   <span>{cmd.name}</span>
                 </div>
-                <span className="text-[10px] text-cyber-slate/40 uppercase tracking-widest">
+                <span className="text-[10px] text-cyber-slate uppercase tracking-widest">
                   {cmd.category}
                 </span>
               </div>
@@ -230,7 +230,7 @@ export default function CommandPalette({ onTriggerMatrix, onToggleSound }: Comma
         </div>
 
         {/* Info Footer */}
-        <div className="bg-[#080B14] border-t border-cyber-cyan/15 p-2 px-4 flex justify-between items-center text-[10px] text-cyber-slate font-mono select-none">
+        <div className="bg-cyber-panel border-t border-cyber-cyan/15 p-2 px-4 flex justify-between items-center text-[10px] text-cyber-slate font-mono select-none">
           <span className="flex items-center gap-1">
             <span>↑↓</span> to navigate
           </span>

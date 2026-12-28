@@ -31,7 +31,7 @@ export default function ChatBotWidget() {
       {
         id: 'welcome',
         sender: 'bot',
-        text: 'Hello! I am Nanthish\'s AI Assistant. Ask me anything about his credentials, security experience, or coding projects.',
+        text: 'Hello! I am Nanthish\'s portfolio FAQ. Ask me anything about his credentials, security experience, or coding projects.',
         timestamp: new Date()
       }
     ]);
@@ -64,11 +64,11 @@ export default function ChatBotWidget() {
       const prompt = text.toLowerCase();
 
       if (prompt.includes('career') || prompt.includes('advisory') || prompt.includes('education')) {
-        botResponse = 'Nanthish designed the AI-based Career Advisory System. It features AI-driven career recommendations, scholarship analysis, skill gap parsing, and custom roadmap builders using Next.js, Node.js, and Google Gemini API. It is secured with HttpOnly JWT, rate-limiters, and Helmet security headers.';
+        botResponse = 'Nanthish designed the AI-based Career Advisory System. It helps students explore careers and scholarships based on their interests and skills.';
       } else if (prompt.includes('security') || prompt.includes('tool') || prompt.includes('kali') || prompt.includes('nmap')) {
-        botResponse = 'Nanthish has experience in network penetration testing, cryptography, and traffic inspection. His security stack includes Kali Linux, Nmap, Wireshark, Burp Suite, and OWASP Top 10 guidelines. He also built an anomaly detection IDS script in Python.';
+        botResponse = 'Nanthish has experience in network penetration testing, cryptography, and traffic inspection. His security stack includes Kali Linux, Nmap, Wireshark, Burp Suite, and OWASP Top 10 guidelines.';
       } else if (prompt.includes('intern') || prompt.includes('available') || prompt.includes('hire') || prompt.includes('contact')) {
-        botResponse = 'Yes! Nanthish is actively seeking Cyber Security or Software Engineering internships for late 2026. You can reach out directly via email at nanthishvaran17@gmail.com, or check out his Resume tab to download a copy!';
+        botResponse = 'Yes! Nanthish is actively seeking Cyber Security or Software Engineering internships. You can reach out directly via email at nanthishvaran17@gmail.com, or check out his Resume tab to download a copy!';
       } else if (prompt.includes('hello') || prompt.includes('hi ') || prompt.includes('hey')) {
         botResponse = 'Hi there! How can I help you learn more about Nanthish\'s cyber security and web development journey today?';
       } else {
@@ -96,7 +96,7 @@ export default function ChatBotWidget() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 select-none">
+    <div className="fixed bottom-4 right-[4vw] z-40 select-none">
       {/* Floating Toggle Button */}
       {!isOpen && (
         <button
@@ -105,8 +105,8 @@ export default function ChatBotWidget() {
             playSuccess();
           }}
           className="w-14 h-14 rounded-full bg-cyber-bg border border-cyber-cyan/30 text-cyber-cyan shadow-lg hover:shadow-cyber-cyan/20 flex items-center justify-center hover:scale-105 hover:bg-cyber-cyan/5 hover:border-cyber-cyan transition-all duration-200"
-          title="Ask AI Assistant"
-          aria-label="Toggle AI Assistant"
+          title="Ask portfolio FAQ"
+          aria-label="Toggle portfolio FAQ"
         >
           <Bot className="w-6 h-6 animate-pulse" />
         </button>
@@ -114,14 +114,14 @@ export default function ChatBotWidget() {
 
       {/* Chat Window Panel */}
       {isOpen && (
-        <div className="w-80 md:w-96 h-[480px] rounded-xl border border-cyber-cyan/30 bg-cyber-panel-glow shadow-2xl overflow-hidden flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-200">
+        <div className="w-80 max-w-[90vw] md:w-96 h-[480px] max-h-[85dvh] rounded-xl border border-cyber-cyan/30 bg-cyber-panel-glow shadow-2xl overflow-hidden flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-200">
           
           {/* Header */}
-          <div className="px-4 py-3 bg-[#0D1220] border-b border-cyber-cyan/15 flex justify-between items-center">
+          <div className="px-4 py-3 bg-cyber-panel border-b border-cyber-cyan/15 flex justify-between items-center">
             <div className="flex items-center gap-2">
               <Bot className="w-5 h-5 text-cyber-cyan shrink-0 animate-bounce" />
               <div>
-                <h3 className="text-xs font-mono font-bold text-cyber-text tracking-wider uppercase">Nanthish_AI.bot</h3>
+                <h3 className="text-xs font-mono font-bold text-cyber-text tracking-wider uppercase">Portfolio FAQ</h3>
                 <div className="flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3 text-green-400" />
                   <span className="text-[9px] font-mono text-green-400 uppercase tracking-widest">Secure Link</span>
@@ -140,7 +140,7 @@ export default function ChatBotWidget() {
           </div>
 
           {/* Messages Log */}
-          <div className="flex-1 p-3 overflow-y-auto space-y-3 bg-[#080B14]/40 scrollbar-thin">
+          <div className="flex-1 p-3 overflow-y-auto space-y-3 bg-cyber-panel scrollbar-thin">
             {messages.map(msg => (
               <div
                 key={msg.id}
@@ -172,7 +172,7 @@ export default function ChatBotWidget() {
           </div>
 
           {/* Quick suggestions */}
-          <div className="p-2 bg-[#0D1220]/50 border-t border-cyber-cyan/10 overflow-x-auto whitespace-nowrap flex gap-1.5 scrollbar-none">
+          <div className="p-2 bg-cyber-panel border-t border-cyber-cyan/10 overflow-x-auto whitespace-nowrap flex gap-1.5 scrollbar-none">
             {quickQuestions.map((q, idx) => (
               <button
                 key={idx}
@@ -185,14 +185,14 @@ export default function ChatBotWidget() {
           </div>
 
           {/* Input Bar */}
-          <div className="p-3 bg-[#0D1220] border-t border-cyber-cyan/15 flex items-center gap-2">
+          <div className="p-3 bg-cyber-panel border-t border-cyber-cyan/15 flex items-center gap-2">
             <input
               type="text"
               placeholder="Ask a question..."
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="flex-1 bg-black/40 text-xs text-cyber-text border border-cyber-cyan/15 rounded-lg px-3 py-2 outline-none focus:border-cyber-cyan/50 font-mono"
+              className="flex-1 bg-cyber-panel text-xs text-cyber-text border border-cyber-cyan/15 rounded-lg px-3 py-2 outline-none focus:border-cyber-cyan/50 font-mono"
             />
             <button
               onClick={() => handleSendMessage(inputValue)}
