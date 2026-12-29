@@ -2,6 +2,11 @@
 import { useEffect, useState } from "react";
 import {
   ArrowDown,
+  BriefcaseBusiness,
+  Award,
+  Users,
+  Layers,
+  GraduationCap,
   Download,
   Github,
   Linkedin,
@@ -10,7 +15,7 @@ import {
   BookOpen,
   TerminalSquare,
 } from "lucide-react";
-import TrackerPreview from "@/components/TrackerPreview";
+import ProjectLab from "@/components/ProjectLab";
 import Image from "next/image";
 import ProjectLibrary from "@/components/ProjectLibrary";
 import Contact from "@/components/sections/Contact";
@@ -110,6 +115,25 @@ export default function Home() {
       }
     } catch {}
   }, []);
+  useEffect(() => {
+    const targets = document.querySelectorAll(
+      ".home > section, .home .cards article, #about .entry",
+    );
+    if (!window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ isIntersecting, target }) => {
+          if (isIntersecting) {
+            target.classList.add("entered");
+            observer.unobserve(target);
+          }
+        });
+      },
+      { threshold: 0, rootMargin: "0px 0px -30px" },
+    );
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
   return (
     <main className="home">
       <div className="intro">
@@ -127,19 +151,23 @@ export default function Home() {
               <span>Full-stack developer.</span>
             </h2>
             <p>
-              I’m a third-year student at Nandha Engineering College. I build
-              tools for faculty who mentor students and foremen who manage wages
-              in Tamil.
+              I lead the team behind Nandha LeetCode Tracker and build
+              Tamil-language tools for construction crews. I’m in my third year
+              at Nandha Engineering College.
             </p>
             <div className="row actions">
               <a className="pill" href="#projects">
-                View projects <ArrowDown size={18} />
+                Try demos <ArrowDown size={17} />
               </a>
-              <a className="pill surface" download href="/resume.pdf">
-                Résumé <Download size={17} />
+              <a className="pill surface" href="/profile">
+                <BriefcaseBusiness size={17} /> Recruiter brief
               </a>
             </div>
             <div className="row social">
+              <a className="row resumeLink" href="/resume.pdf" download>
+                <Download size={16} />
+                Résumé
+              </a>
               <a href={github} aria-label="GitHub">
                 <Github />
               </a>
@@ -152,49 +180,83 @@ export default function Home() {
               </span>
             </div>
           </div>
-          <div className={"phones " + (first ? "welcome" : "")}>
-            <a
-              href={github + "/Mestri-Ledger"}
-              aria-label="Explore Mestri Ledger on GitHub"
-            >
-              <Image
-                priority
-                width={540}
-                height={1140}
-                src="/mestri.png"
-                alt="Tamil voice entry on Mestri Ledger"
-              />
-            </a>
-            <a
-              href={github + "/cybertrack-nexus"}
-              aria-label="Explore CyberTrack Nexus on GitHub"
-            >
-              <Image
-                priority
-                width={390}
-                height={866}
-                src="/nexus.png"
-                alt="CyberTrack Nexus faculty dashboard with sample data"
-              />
-            </a>
+          <div className="stage">
+            <div className={"phones " + (first ? "welcome" : "")}>
+              <a href="#ledger" aria-label="Try Mestri Ledger">
+                <Image
+                  priority
+                  width={540}
+                  height={1140}
+                  src="/mestri.png"
+                  alt="Tamil voice entry on Mestri Ledger"
+                />
+              </a>
+              <a href="#nexus" aria-label="Try CyberTrack Nexus">
+                <Image
+                  priority
+                  width={390}
+                  height={866}
+                  src="/nexus.png"
+                  alt="CyberTrack Nexus faculty dashboard with sample data"
+                />
+              </a>
+            </div>
+            <div className="appLinks">
+              <a href="#ledger">Mestri Ledger ↗︎</a>
+              <a href="#nexus">CyberTrack Nexus ↗︎</a>
+            </div>
           </div>
         </div>
       </div>
+      <div className="proof">
+        <div className="wrap">
+          <a href="#tracker">
+            <Users />
+            <span>
+              <b>1,500+</b>Tracker users¹
+            </span>
+          </a>
+          <a href="#library">
+            <Layers />
+            <span>
+              <b>20</b>Projects showcased
+            </span>
+          </a>
+          <a href="#achievements">
+            <Award />
+            <span>
+              <b>1st prize</b>AI for Education
+            </span>
+          </a>
+          <a href="#education">
+            <GraduationCap />
+            <span>
+              <b>2028</b>Graduation year
+            </span>
+          </a>
+        </div>
+      </div>
       <section className="wrap blockSection" id="projects">
-        <h2>Selected projects</h2>
-        <TrackerPreview />
+        <div className="sectionNote">
+          ¹ Active students reported in the{" "}
+          <a href={github + "/Leetcodeurl-s"}>tracker repository ↗︎</a>
+        </div>
+        <span className="kicker">Interactive projects</span>
+        <h2>See how it works.</h2>
+        <ProjectLab />
         <ProjectLibrary />
         <details id="github">
           <summary>GitHub & coding profiles</summary>
-          <a href={github}>All repositories ↗</a>
-          <a href="https://leetcode.com/u/nanthishvaran_07/">LeetCode ↗</a>
+          <a href={github}>All repositories ↗︎</a>
+          <a href="https://leetcode.com/u/nanthishvaran_07/">LeetCode ↗︎</a>
           <a href="https://www.hackerrank.com/profile/nanthishvaran17">
-            HackerRank ↗
+            HackerRank ↗︎
           </a>
         </details>
       </section>
       <section className="wrap blockSection" id="about">
-        <h2>About me</h2>
+        <span className="kicker">Education, work & leadership</span>
+        <h2>My journey</h2>
         {experience.map(([year, name, body], i) => (
           <div
             className="entry"
@@ -217,6 +279,7 @@ export default function Home() {
         </details>
       </section>
       <section className="wrap blockSection" id="skills">
+        <span className="kicker">Technical experience</span>
         <h2>Skills & tools</h2>
         {Object.entries(groups).map(([label, items]) => (
           <div className="entry" key={label}>
@@ -248,11 +311,15 @@ export default function Home() {
               <BookOpen size={20} />
               {post.date}
             </strong>
-            <h3>{post.title} ↗</h3>
+            <div>
+              <h3>{post.title} ↗︎</h3>
+              <p>{post.summary}</p>
+            </div>
           </a>
         ))}
       </section>
       <section id="contact" className="wrap blockSection">
+        <span className="kicker">Internships & collaborations</span>
         <h2>Get in touch</h2>
         <div className="entry contact">
           <div>
@@ -279,8 +346,8 @@ export default function Home() {
               <Copy size={16} />
               <span aria-live="polite">{copyStatus}</span>
             </button>
-            <a href={linkedin}>LinkedIn ↗</a>
-            <a href={github}>GitHub ↗</a>
+            <a href={linkedin}>LinkedIn ↗︎</a>
+            <a href={github}>GitHub ↗︎</a>
             <ContactTimes />
             <ChatBotWidget />
           </div>

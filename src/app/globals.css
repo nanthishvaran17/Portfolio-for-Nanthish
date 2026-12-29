@@ -137,6 +137,7 @@ footer a,
   box-shadow: inset 0 0 0 1px var(--line);
 }
 .intro {
+  overflow: clip;
   background:
     radial-gradient(ellipse 40% 88% at 93% 29%, #6ce9cf48, transparent),
     radial-gradient(ellipse 55% 85% at 65% 90%, #a188ff42, transparent),
@@ -790,5 +791,679 @@ nav [aria-current] {
   }
   .catalogHead label {
     width: 100%;
+  }
+}
+
+/* Portfolio navigation and introduction */
+#readingProgress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform: scaleX(var(--read, 0));
+  transform-origin: left;
+  background: linear-gradient(90deg, #006bea, #7158ef, #00bca0);
+}
+.hero {
+  padding-block: clamp(32px, 3.4vw, 62px);
+}
+.hero p {
+  max-width: 460px;
+}
+.resumeLink {
+  font-weight: 600;
+  color: var(--primary);
+  gap: 5px;
+}
+.stage {
+  position: relative;
+}
+.stage:before,
+.stage:after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 8% 0 16%;
+  border: 1px solid #68a3fb55;
+  border-radius: 50%;
+  transform: rotate(26deg);
+}
+.stage:after {
+  inset: 0 10% 9%;
+  transform: rotate(-30deg);
+  z-index: -1;
+}
+.phones a:focus-visible,
+.phones a:hover {
+  scale: 1.045;
+  translate: 0 -8px;
+}
+.phones a {
+  transition:
+    scale 0.35s,
+    translate 0.35s;
+}
+.appLinks {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  flex-wrap: wrap;
+}
+.appLinks a {
+  padding: 8px 13px;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  font-size: 14px;
+  font-weight: 550;
+  border-radius: 24px;
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--line);
+}
+.appLinks a:hover {
+  color: var(--primary);
+  background: var(--surface);
+}
+.proof {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.proof .wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-block: 32px;
+}
+.proof a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--muted);
+  border-right: 1px solid var(--line);
+}
+.proof a:last-child {
+  border: none;
+}
+.proof svg {
+  color: var(--primary);
+  width: 29px;
+  height: 29px;
+  stroke-width: 1.65;
+}
+.proof a:nth-child(even) svg {
+  color: var(--secondary);
+}
+.proof b {
+  display: block;
+  font-size: clamp(21px, 2vw, 29px);
+  font-weight: 650;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+}
+.proof a:hover b,
+.brief a,
+.lab .lesson button,
+.compareHead button,
+.library .cardCap button {
+  color: var(--primary);
+}
+.sectionNote {
+  text-align: right;
+  font-size: 13px;
+  color: var(--muted);
+  margin: -46px 0 36px;
+}
+.kicker,
+.permissions span,
+.balance span,
+.library .cardCap strong {
+  display: block;
+  letter-spacing: 0.11em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--secondary);
+  text-transform: uppercase;
+}
+.kicker {
+  margin-bottom: 12px;
+}
+.labTabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.labTabs button {
+  color: var(--muted);
+  padding: 12px 19px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 600;
+}
+.labTabs button[aria-pressed="true"] {
+  background: linear-gradient(115deg, #095ccf, #4a42cf);
+  color: #fff;
+  box-shadow: 0 6px 16px #0945ac24;
+}
+.labContent .feature {
+  margin: 0;
+  border-radius: 24px 24px 0 0;
+}
+.lesson {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 19px 30px;
+  background: var(--surface);
+  border-radius: 0 0 24px 24px;
+  border: 1px solid var(--line);
+  border-top: none;
+}
+.lesson details {
+  flex: 1;
+  margin: 0;
+}
+.lesson summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 6px 0;
+}
+.lesson summary:after {
+  content: "+";
+  font-size: 21px;
+  color: var(--primary);
+}
+.lesson details[open] summary:after {
+  content: "−";
+}
+.lesson details div {
+  padding-top: 18px;
+}
+.lesson p {
+  font-size: 16px;
+  margin: 10px 0;
+}
+.lesson button,
+.compareHead button {
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 40px;
+}
+.permissions h4,
+.balance b {
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.permissions div {
+  margin: 12px 0;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--paper);
+}
+.permissions span {
+  margin-bottom: 6px;
+}
+.wages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px 0;
+}
+.wages label {
+  color: var(--muted);
+  font-size: 14px;
+}
+.wages input {
+  display: block;
+  color: var(--ink);
+  width: 100%;
+  padding: 9px 10px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  margin-top: 3px;
+}
+.wages label:last-child {
+  grid-column: 1/-1;
+}
+.balance,
+.cardCap,
+.compareHead,
+.toolsRow,
+.sheetTop,
+.evidence,
+.briefActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.compareHead {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.library .cardCap button {
+  padding: 10px;
+  background: var(--paper);
+  border-radius: 50%;
+}
+.library .cardCap button[aria-pressed="true"] {
+  color: white;
+  background: #155ace;
+}
+.library article:hover {
+  box-shadow: 0 15px 35px #145bce15;
+}
+.library article {
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.comparison {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.comparison caption {
+  text-align: left;
+  font-size: 20px;
+  font-weight: 650;
+  padding: 4px 8px 14px;
+}
+.comparison td,
+.comparison th {
+  text-align: left;
+  padding: 12px;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+.comparison td {
+  color: var(--muted);
+}
+#about .entry {
+  border: none;
+  position: relative;
+  padding-left: 32px;
+}
+#about .entry:before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  inset-block: 0;
+  width: 2px;
+  background: var(--line);
+}
+#about .entry:after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  position: absolute;
+  top: 33px;
+  left: 0;
+  background: var(--primary);
+  box-shadow: 0 0 0 5px var(--haze);
+  border-radius: 50%;
+}
+#about .entry:nth-child(even):after {
+  background: var(--secondary);
+}
+#writing p {
+  font-size: 16px;
+}
+#writing a:hover h3 {
+  color: var(--primary);
+}
+.brief {
+  max-width: 960px;
+  padding: 32px 0 70px;
+}
+.toolsRow {
+  margin-bottom: 22px;
+}
+.toolsRow a {
+  margin-right: auto;
+}
+.toolsRow button {
+  padding: 10px 14px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.sheet {
+  padding: clamp(22px, 5vw, 60px);
+  background: var(--surface);
+  box-shadow: 0 18px 42px #0342af0b;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+}
+.sheetTop {
+  align-items: start;
+}
+.sheet h1 {
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 1.1;
+}
+.sheet p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 9px 0;
+}
+.sheet b {
+  color: var(--ink);
+}
+.addresses {
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+}
+.sheet h2 {
+  font-weight: 650;
+  font-size: 23px;
+  margin: 28px 0 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  letter-spacing: -0.03em;
+}
+.sheet h3 {
+  font-weight: 650;
+  font-size: 19px;
+}
+.sheet h3 span,
+.evidence {
+  font-weight: 450;
+  font-size: 14px;
+  color: var(--muted);
+}
+.sheet h3 svg {
+  display: inline;
+  margin-right: 8px;
+}
+.evidence strong {
+  color: var(--secondary);
+  font-weight: 550;
+}
+.sheet article {
+  margin: 22px 0;
+}
+.briefActions {
+  justify-content: start;
+  margin-top: 32px;
+}
+.briefActions a:first-child {
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes riseIn {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes hoverPhone {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -10px;
+    }
+  }
+  @keyframes wash {
+    from {
+      background-position: 0 50%;
+    }
+    to {
+      background-position: 100% 50%;
+    }
+  }
+  @keyframes expandBar {
+    from {
+      transform: scaleX(0.1);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .hero > div:first-child > * {
+    animation: riseIn 0.65s backwards;
+  }
+  .hero h1 {
+    animation-delay: 0.08s;
+  }
+  .hero h2 {
+    animation-delay: 0.16s;
+  }
+  .hero p {
+    animation-delay: 0.22s;
+  }
+  .hero .actions {
+    animation-delay: 0.28s;
+  }
+  .hero .social {
+    animation-delay: 0.35s;
+  }
+  .phones a:not(:hover):not(:focus-visible) {
+    animation: hoverPhone 3.8s ease-in-out 1;
+  }
+  .phones a:last-child {
+    animation-delay: 0.55s !important;
+  }
+  :root:not([data-theme="dark"]) .hero h2 span {
+    background: linear-gradient(105deg, #125dcf, #5f3bbd, #006881, #125dcf);
+    background-size: 240% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: wash 4s ease-in-out alternate 1;
+  }
+  .entered,
+  .labContent,
+  .permissions,
+  .lesson details[open] div,
+  .sheet,
+  .comparison {
+    animation: riseIn 0.46s both;
+  }
+  .dataRow i {
+    transform-origin: left;
+    animation: expandBar 0.55s ease-out;
+  }
+  .library .cardCap button:active,
+  .labTabs button:active,
+  .pill:active {
+    scale: 0.94;
+  }
+}
+@media (max-width: 980px) {
+  .proof a {
+    gap: 9px;
+  }
+  .proof svg {
+    width: 21px;
+  }
+  .mast > .row {
+    gap: 7px;
+  }
+  .mast nav {
+    gap: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .proof .wrap {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 17px;
+    padding: 22px 0;
+  }
+  .proof a {
+    justify-content: start;
+    font-size: 13px;
+    border: 0;
+  }
+  .sectionNote {
+    text-align: left;
+    font-size: 12px;
+    margin: -26px 0 26px;
+  }
+  .hero .social {
+    gap: 11px;
+    flex-wrap: wrap;
+  }
+  .social span {
+    padding-left: 9px;
+  }
+  .stage {
+    max-width: 400px;
+    margin: auto;
+    width: 100%;
+  }
+  .stage .phones {
+    margin: 4px auto;
+  }
+  .stage {
+    padding-bottom: 10px;
+  }
+  .labTabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .labTabs button {
+    font-size: 14px;
+    padding: 10px 5px;
+  }
+  .lesson {
+    display: block;
+    padding: 14px;
+  }
+  .lesson summary {
+    font-size: 15px;
+  }
+  .comparison {
+    padding: 15px;
+  }
+  .comparison :is(table, tbody, tr, td, th) {
+    display: block;
+  }
+  .comparison thead {
+    display: none;
+  }
+  .comparison :is(th, td) {
+    padding: 5px 0;
+    border: 0;
+  }
+  .comparison tr {
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+  }
+  .comparison caption {
+    display: block;
+    padding-left: 0;
+  }
+  .toolsRow {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .toolsRow button {
+    padding: 10px;
+    gap: 5px;
+  }
+  .sheet h3 span {
+    display: block;
+  }
+}
+@media (max-width: 380px) {
+  .hero .actions .pill {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+  .appLinks a {
+    font-size: 12px;
+    padding: 7px 8px;
+  }
+  .proof svg {
+    display: none;
+  }
+  .hero .social span {
+    border: 0;
+    padding: 0;
+  }
+  .hero .social {
+    font-size: 12px;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body:has(.brief)
+    :is(.mast, .toolsRow, .briefActions, .evidence a, .sheet h3 svg) {
+    display: none;
+  }
+  body:has(.brief) {
+    background: white;
+    color: #18345c;
+    --ink: #18345c;
+    --muted: #354a67;
+    --primary: #154b9c;
+    --secondary: #44339d;
+    --line: #c9d6e8;
+    color-scheme: light;
+  }
+  .brief,
+  .sheet {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    animation: none;
+    background: white;
+  }
+  .sheet h1 {
+    font-size: 30pt;
+  }
+  .sheet h2 {
+    font-size: 14pt;
+    margin: 13pt 0 6pt;
+    padding-bottom: 4pt;
+  }
+  .sheet h3 {
+    font-size: 12pt;
+  }
+  .sheet h3 span {
+    display: inline;
+    margin-left: 8px;
+  }
+  .sheet p,
+  .addresses {
+    font-size: 10.5pt;
+    line-height: 1.36;
+    margin: 4pt 0;
+  }
+  .sheet article {
+    margin: 9pt 0;
+    break-inside: avoid;
+  }
+  .sheet .evidence,
+  .sheet h3 span {
+    font-size: 9pt;
   }
 }

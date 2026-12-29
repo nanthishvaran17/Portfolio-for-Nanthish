@@ -1,0 +1,121 @@
+import { ArrowUpRight, Download, Mail } from "lucide-react";
+import ProfileTools from "./ProfileTools";
+
+export const metadata = {
+  title: "Nanthish S · Internship profile",
+  description:
+    "Cyber Security student graduating in 2028. Full-stack architecture, Android applications and network security experience.",
+};
+const work = [
+  [
+    "Nandha LeetCode Tracker",
+    "Team lead · System architecture",
+    "I led a team of three building a contest tracker for Nandha Engineering College. I designed the verification flow to keep missing evidence separate from confirmed absences. The project repository reports 1,500+ active students across eight or more departments.",
+    "FastAPI · PostgreSQL · React · Docker",
+    "Leetcodeurl-s",
+    "tracker",
+  ],
+  [
+    "CyberTrack Nexus",
+    "Role-based access · Faculty workflow",
+    "I built a progress review workflow across four learning platforms. Students submit evidence, mentors review assigned students and department heads see the whole cohort. The student view excludes private mentor notes.",
+    "Android · Java · React · FastAPI",
+    "cybertrack-nexus",
+    "nexus",
+  ],
+  [
+    "Mestri Ledger",
+    "Mobile development · Tamil accessibility",
+    "I built a Tamil-first ledger for construction crews. A foreman can record attendance, advances and payments, then hear the remaining balance in Tamil.",
+    "Android · Offline records · Voice input",
+    "Mestri-Ledger",
+    "ledger",
+  ],
+];
+export default function Profile() {
+  return (
+    <main className="brief wrap">
+      <ProfileTools />
+      <div className="sheet">
+        <div className="sheetTop">
+          <div>
+            <span className="kicker">Internship profile · Class of 2028</span>
+            <h1>Nanthish S</h1>
+            <p>Cyber Security & full-stack development</p>
+          </div>
+          <div className="addresses">
+            <span>Tamil Nadu, India</span>
+            <a href="mailto:nanthishvaran17@gmail.com">
+              nanthishvaran17@gmail.com
+            </a>
+            <a href="https://github.com/nanthishvaran17">
+              github.com/nanthishvaran17
+            </a>
+            <a href="https://www.linkedin.com/in/nanthish-s/">
+              linkedin.com/in/nanthish-s
+            </a>
+          </div>
+        </div>
+        <h2>Education & experience</h2>
+        <p>
+          <b>Nandha Engineering College, Erode · 2024–2028</b>
+          <br />
+          B.E. Computer Science and Engineering (Cyber Security), third year.
+        </p>
+        <p>
+          <b>NUX Software Solutions, Coimbatore · June–July 2026</b>
+          <br />
+          Practised network security fundamentals and worked with Linux tools in
+          a lab environment.
+        </p>
+        <h2>Selected engineering work</h2>
+        {work.map(([name, role, body, tools, repo, id]) => (
+          <article key={repo}>
+            <h3>
+              <a href={"https://github.com/nanthishvaran17/" + repo}>
+                {name} <ArrowUpRight size={17} />
+              </a>{" "}
+              <span>{role}</span>
+            </h3>
+            <p>{body}</p>
+            <div className="evidence">
+              <strong>{tools}</strong>
+              <a href={"/#" + id}>Try demo →</a>
+            </div>
+          </article>
+        ))}
+        <h2>Leadership & recognition</h2>
+        <p>
+          <b>IEEE Student Branch Chair</b> · Helped organise six events with
+          student volunteers and faculty.
+        </p>
+        <p>
+          <b>Innovation Day 2026</b> · First prize in AI for Education for our
+          Career & Education Advisor.
+        </p>
+        <h2>Coursework & certifications</h2>
+        <p>
+          HarvardX · CS50’s Introduction to Cybersecurity
+          <br />
+          IBM · Python 101 for Data Science
+          <br />
+          NPTEL · Cryptography and Network Security · Renewable Energy
+          Engineering
+        </p>
+        <div className="briefActions">
+          <a
+            className="pill"
+            href="mailto:nanthishvaran17@gmail.com?subject=Internship%20opportunity"
+          >
+            <Mail size={17} />
+            Email Nanthish
+          </a>
+          <a className="pill surface" href="/resume.pdf" download>
+            <Download size={17} />
+            Original résumé
+          </a>
+        </div>
+      </div>
+    </main>
+  );
+}

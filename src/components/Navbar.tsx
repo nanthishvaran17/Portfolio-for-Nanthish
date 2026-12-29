@@ -9,6 +9,13 @@ export default function Header() {
       document.querySelectorAll("main.home > section[id]"),
     );
     function update() {
+      const range = document.documentElement.scrollHeight - innerHeight;
+      document
+        .getElementById("readingProgress")
+        ?.style.setProperty(
+          "--read",
+          String(range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0),
+        );
       const visible = sections.filter(
         (el) => el.getBoundingClientRect().top <= window.innerHeight * 0.35,
       );
@@ -45,6 +52,7 @@ export default function Header() {
   }
   return (
     <header className="mast">
+      <div aria-hidden="true" id="readingProgress" />
       <a className="skip" href="#content">
         Skip to content
       </a>
@@ -77,6 +85,7 @@ export default function Header() {
           >
             Writing
           </a>
+          <a href="/profile">Recruiters</a>
         </nav>
         <button
           onClick={toggle}
