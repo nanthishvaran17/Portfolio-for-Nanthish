@@ -1,0 +1,535 @@
+.signature[data-mode="home"] {
+  background:
+    radial-gradient(ellipse 64% 90% at 87% 52%, #93caff42, transparent),
+    linear-gradient(130deg, var(--surface) 31%, var(--paper));
+}
+.signature[data-mode="home"] .opening {
+  padding-block: clamp(40px, 5.1vw, 90px);
+}
+.signature[data-mode="home"] .scene {
+  aspect-ratio: 1;
+}
+.signature[data-mode="home"] .threads {
+  opacity: 0.13;
+}
+.signature[data-mode="home"] .aurora i {
+  opacity: 0.28;
+}
+.signature[data-mode="home"] .aurora i:nth-child(2) {
+  opacity: 0.2;
+}
+.myIntro p {
+  margin: 28px 0;
+  max-width: 465px;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.7;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.myIntro[lang="ta"] p {
+  font-size: 16px;
+  line-height: 1.9;
+}
+.signature .startStories {
+  background: linear-gradient(125deg, #0756ce, #4543df);
+  color: white;
+  box-shadow: 0 10px 22px -7px #154bce66;
+}
+.sculpture {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  transform-style: preserve-3d;
+}
+.paths,
+.jewel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: translate 0.32s;
+}
+.jewel {
+  inset: 7%;
+  translate: var(--dx) var(--dy);
+  filter: drop-shadow(0 28px 20px #2536a943);
+}
+.jewel img {
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.paths {
+  translate: calc(var(--dx) * -0.65) calc(var(--dy) * -0.65);
+}
+.paths:before,
+.paths:after {
+  content: "";
+  position: absolute;
+  border-radius: 100%;
+}
+.paths:before {
+  inset: 12%;
+  background:
+    radial-gradient(ellipse at 45% 5%, #ffffff9c, transparent 51%),
+    linear-gradient(145deg, #7af7f74f, #7876fd36);
+  border: 1px solid #ffffff90;
+  box-shadow:
+    inset -6px -8px 32px #fff8,
+    0 18px 44px #4f77ec17;
+}
+.paths:after {
+  inset: 84% 23% 5%;
+  background: radial-gradient(closest-side, #3b52e151, transparent);
+  filter: blur(5px);
+}
+.paths i {
+  position: absolute;
+  inset: 21% -3%;
+  border-radius: 100%;
+  border: 1.4px solid #fff;
+  rotate: -24deg;
+  box-shadow: 0 1px 2px #4663c92e;
+}
+.paths i:nth-child(2) {
+  rotate: 26deg;
+  inset: 19% -1%;
+  opacity: 0.8;
+}
+.paths i:nth-child(3) {
+  rotate: -54deg;
+  inset: 6% 10%;
+  opacity: 0.7;
+}
+.paths i:nth-child(4) {
+  rotate: 80deg;
+  inset: 4% 5%;
+  border: 1px dashed #617dd847;
+  box-shadow: none;
+}
+.paths i:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 29% 23%, white, #4f95ff 38%, #3830c2);
+  box-shadow: 0 3px 8px #1c5eb950;
+}
+.paths i:nth-child(2):before {
+  left: 80%;
+  top: 8.6%;
+  width: 21px;
+  height: 21px;
+  background: radial-gradient(circle at 28% 30%, white, #0de9e7 17%, #028a91);
+}
+.paths i:nth-child(3):before {
+  left: 15%;
+  top: 11%;
+  width: 12px;
+  height: 12px;
+}
+.paths i:nth-child(4):before {
+  width: 9px;
+  height: 9px;
+  top: -4px;
+}
+[data-app="0"] {
+  --app: #0065dc;
+  --edge: #03c4de;
+}
+[data-app="1"] {
+  --app: #7338cc;
+  --edge: #ee72a8;
+}
+[data-app="2"] {
+  --app: #006e67;
+  --edge: #27d5a6;
+}
+.satellite {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(13px, 2.85cqw, 16px);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  border: 1px solid #ffffffbd;
+  padding: 8px 19px 8px 9px;
+  border-radius: 23px;
+  box-shadow:
+    0 14px 36px #163a8624,
+    0 3px 5px #21428310,
+    inset 0 0 5px #fff8;
+  backdrop-filter: blur(15px);
+  transition:
+    scale 0.3s,
+    box-shadow 0.3s;
+}
+.satellite span {
+  width: clamp(35px, 8.8cqw, 52px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 30%;
+  background: linear-gradient(150deg, var(--edge), var(--app) 77%);
+  box-shadow:
+    inset 0 2px 4px #ffffff9c,
+    inset 0 -3px 6px #124d923a;
+  color: white;
+}
+.satellite svg {
+  width: 60%;
+  height: 60%;
+}
+.satellite[data-app="0"] {
+  top: 9%;
+  left: 1%;
+  rotate: -5deg;
+}
+.satellite[data-app="1"] {
+  top: 24%;
+  right: -5%;
+  rotate: 6deg;
+}
+.satellite[data-app="2"] {
+  bottom: 17%;
+  left: 4%;
+  rotate: 4deg;
+}
+.satellite:hover,
+.satellite:focus-visible {
+  scale: 1.08;
+  box-shadow: 0 20px 40px #17378833;
+}
+.appHint {
+  position: absolute;
+  bottom: -2%;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+  pointer-events: none;
+}
+.backToN {
+  display: block;
+  margin: 8px auto;
+  color: var(--primary);
+  font-size: 14px;
+  min-height: 42px;
+  font-weight: 650;
+}
+.pocket {
+  width: min(94%, 430px);
+  margin: auto;
+  border-radius: 34px;
+  background: var(--surface);
+  box-shadow:
+    0 30px 70px #17369530,
+    inset 0 0 0 1px var(--line),
+    0 0 0 6px #ffffff80;
+  padding: 18px 22px;
+  color: var(--ink);
+}
+.pocketTop,
+.appDock,
+.stepPay,
+.switcher,
+.sampleFoot,
+.sampleFoot a,
+.sampleReview div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pocketTop {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.pocketTop strong {
+  margin-right: auto;
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+.pocketTop > svg {
+  color: var(--tone);
+  flex: none;
+}
+.pocket button,
+.sampleFoot a {
+  min-height: 44px;
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+.pocket button:hover {
+  transform: translateY(-2px);
+}
+.pocket button:active {
+  transform: scale(0.94);
+}
+.pocketTop button,
+.stepPay button {
+  width: 44px;
+  background: var(--paper);
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.example h3 {
+  font-size: clamp(20px, 2vw, 26px);
+  letter-spacing: -0.04em;
+  line-height: 1.28;
+  margin: 22px 0 16px;
+  text-wrap: balance;
+}
+.example h3[lang="ta"] {
+  letter-spacing: 0;
+  font-size: 21px;
+}
+.switcher,
+.appDock {
+  padding: 5px;
+  border-radius: 18px;
+  background: var(--paper);
+  gap: 4px;
+}
+.switcher button,
+.appDock button {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 14px;
+}
+.pocket button[aria-pressed="true"],
+.stepPay button {
+  color: white;
+  background: var(--app);
+  box-shadow: 0 5px 12px #113a7e20;
+}
+.sampleReview,
+.attendanceMini,
+.cash {
+  padding: 18px;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--app) 8%, var(--surface)),
+    var(--paper)
+  );
+  border-radius: 20px;
+  margin-top: 14px;
+  min-height: 175px;
+}
+.sampleReview strong,
+.attendanceMini strong {
+  display: block;
+  margin: 5px 0 14px;
+  line-height: 1.35;
+}
+.sampleReview div {
+  font-weight: 700;
+  font-size: 14px;
+}
+.sampleReview p,
+.attendanceMini p,
+.pocket small,
+.sampleFoot {
+  font-size: 14px;
+  color: var(--muted);
+}
+.stepPay,
+.sampleFoot {
+  justify-content: space-between;
+}
+.stepPay b {
+  font-size: 21px;
+}
+.stepPay button:disabled {
+  opacity: 0.4;
+}
+.cash {
+  display: grid;
+  text-align: center;
+  align-content: center;
+  gap: 6px;
+}
+.cash b {
+  font-size: 40px;
+  letter-spacing: -0.05em;
+  color: var(--tone);
+}
+.cash span {
+  font-size: 14px;
+}
+.attendanceMini div {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.attendanceMini i {
+  height: 15px;
+  border-radius: 4px;
+  background: #92a5c4;
+  transition: background 0.35s;
+}
+.attendanceMini .here {
+  background: #00967b;
+}
+.attendanceMini .pending {
+  background: #f4a10a;
+}
+.sampleFoot {
+  margin: 8px 0;
+}
+.sampleFoot a {
+  color: var(--primary);
+  font-weight: 700;
+}
+.appDock button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  font-size: 11px;
+  min-height: 62px;
+  gap: 4px;
+}
+@media (max-width: 940px) {
+  .signature .startStories {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  .pocket {
+    padding: 16px;
+  }
+  .appDock button {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .signature[data-mode="home"] .opening {
+    padding-block: 26px 38px;
+    gap: 5px;
+  }
+  .signature[data-mode="home"] .showcase {
+    margin: auto;
+    width: min(92%, 384px);
+  }
+  .signature[data-mode="home"] .scene {
+    aspect-ratio: 1.03;
+  }
+  .myIntro p {
+    margin: 16px 0;
+    font-size: 15px;
+    line-height: 1.54;
+  }
+  .myIntro[lang="ta"] p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .appHint {
+    font-size: 12px;
+    bottom: -4%;
+  }
+  .satellite {
+    padding: 5px 11px 5px 6px;
+    gap: 6px;
+    border-radius: 17px;
+    font-size: 12px;
+  }
+  .satellite[data-app="0"] {
+    left: -4%;
+  }
+  .satellite[data-app="1"] {
+    right: -8%;
+    top: 20%;
+  }
+  .satellite[data-app="2"] {
+    left: -2%;
+    bottom: 13%;
+  }
+  .pocket {
+    width: 100%;
+  }
+}
+@media (max-width: 390px) {
+  .signature .startStories {
+    font-size: 13px;
+    padding: 13px 11px;
+  }
+  .pocketTop strong {
+    font-size: 14px;
+  }
+  .switcher button,
+  .sampleFoot,
+  .sampleFoot a {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sculptIn {
+    from {
+      opacity: 0;
+      transform: rotateY(-56deg) rotateZ(-10deg) scale(0.66);
+    }
+  }
+  @keyframes glideN {
+    50% {
+      translate: 0 -2.6%;
+      rotate: 1.5deg;
+    }
+  }
+  @keyframes orbitDraw {
+    from {
+      opacity: 0;
+      transform: rotate(-35deg) scale(0.65);
+    }
+  }
+  @keyframes springApp {
+    from {
+      opacity: 0;
+      transform: translateY(25px) scale(0.7);
+    }
+  }
+  @keyframes radialTurn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  .jewel {
+    animation: sculptIn 1.05s cubic-bezier(0.14, 0.79, 0.22, 1.1) backwards;
+  }
+  .jewel img {
+    animation: glideN 6s ease-in-out 1s infinite;
+  }
+  .paths i {
+    animation: orbitDraw 1.2s ease-out backwards;
+  }
+  .paths i:nth-child(4) {
+    animation: radialTurn 26s infinite linear;
+  }
+  .satellite {
+    animation: springApp 0.68s 0.32s cubic-bezier(0.18, 0.85, 0.25, 1.3)
+      backwards;
+  }
+  .satellite[data-app="1"] {
+    animation-delay: 0.46s;
+  }
+  .satellite[data-app="2"] {
+    animation-delay: 0.58s;
+  }
+  .pocket,
+  .example,
+  .sampleReview,
+  .cash b {
+    animation: springApp 0.42s cubic-bezier(0.14, 0.75, 0.23, 1.1) backwards;
+  }
+}
