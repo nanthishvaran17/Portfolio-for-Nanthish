@@ -24,6 +24,12 @@ const nav = [
   ["Recruiters", "/profile"],
 ];
 const results = [
+  [
+    "Inside my notebook",
+    "/#thinking",
+    "Interactive",
+    "thinking decisions attendance privacy wages",
+  ],
   ["Nanthish S", "/", "Home", "Cyber Security Nandha Engineering College"],
   ...nav.map(([title, url]) => [
     title,
@@ -132,7 +138,18 @@ export default function Header() {
         </a>
         <div className="wrap row">
           <Link href="/" className="brand row" onClick={close}>
-            <b>N</b>Nanthish S
+            <svg className="monogram" viewBox="0 0 42 42" aria-hidden="true">
+              <path
+                d="M5 33L12 8 28 33 36 8"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="6"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+              <circle cx="37" cy="33" r="3" fill="#12a584" />
+            </svg>
+            Nanthish S
           </Link>
           <nav id="mainNav" className={open ? "expanded" : ""}>
             {nav.map(([label, url]) => (

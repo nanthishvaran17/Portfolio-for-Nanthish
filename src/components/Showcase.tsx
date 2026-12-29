@@ -1,133 +1,405 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ChevronLeft,
   ChevronRight,
   ArrowUpRight,
+  Play,
+  Pause,
+  ArrowDown,
+  BriefcaseBusiness,
+  Github,
+  Linkedin,
+  Download,
   ShieldCheck,
   Wallet,
   BarChart3,
 } from "lucide-react";
 import { stories } from "@/data/stories";
 
-const slides = [stories[1], stories[2], stories[0]];
-const chips = [
-  ["4 platforms", "One review queue"],
-  ["₹2,500", "Sample balance"],
-  ["80%", "Sample attendance"],
+const editions = [
+  {
+    story: stories[1],
+    icon: ShieldCheck,
+    metric: "4",
+    label: "Learning platforms",
+    en: [
+      "Who gets to see",
+      "a mentor’s",
+      "private notes?",
+      "I built CyberTrack Nexus so students can see their progress while private mentor notes stay with the people who need them.",
+    ],
+    ta: [
+      "ஆசிரியரின்",
+      "தனிக் குறிப்புகள்",
+      "யாருக்குத் தெரியும்?",
+      "மாணவர்கள் தங்கள் முன்னேற்றத்தைப் பார்க்கலாம். ஆசிரியரின் தனிப்பட்ட குறிப்புகளை அனுமதி உள்ளவர்கள் மட்டுமே பார்க்கும் வகையில் CyberTrack Nexus உருவாக்கினேன்.",
+    ],
+  },
+  {
+    story: stories[2],
+    icon: Wallet,
+    metric: "₹2,500",
+    label: "Sample balance",
+    en: [
+      "Can a wage",
+      "ledger speak",
+      "Tamil?",
+      "I built Mestri Ledger for construction crews. A foreman can record a shift by voice and hear exactly how much is still owed, in Tamil.",
+    ],
+    ta: [
+      "சம்பளக் கணக்கை",
+      "தமிழிலேயே",
+      "கேட்கலாமா?",
+      "வேலைக்கு வந்ததைப் பேசியே பதிவு செய்யலாம். முன்பணம், செலவு போக எவ்வளவு சம்பளம் பாக்கி என்பதை மேஸ்திரி கணக்கு தமிழில் வாசிக்கும்.",
+    ],
+  },
+  {
+    story: stories[0],
+    icon: BarChart3,
+    metric: "80%",
+    label: "Sample attendance",
+    en: [
+      "The sync failed.",
+      "Is the student",
+      "really absent?",
+      "I led a team of three building Nandha LeetCode Tracker. When data is missing, we retry the check before anyone is marked absent.",
+    ],
+    ta: [
+      "தகவல் வரவில்லை.",
+      "மாணவர்",
+      "வரவில்லையா?",
+      "Nandha LeetCode Tracker உருவாக்கிய மூவர் குழுவை வழிநடத்தினேன். தகவல் கிடைக்காவிட்டால், வரவில்லை என்று பதிவு செய்யாமல் மீண்டும் சரிபார்க்கிறோம்.",
+    ],
+  },
 ];
+const duration = 8500;
+function Preview({ index }: { index: number }) {
+  return index < 2 ? (
+    <Image
+      src={index === 0 ? "/nexus.png" : "/mestri.png"}
+      width={index === 0 ? 390 : 540}
+      height={index === 0 ? 866 : 1140}
+      priority
+      draggable={false}
+      alt={editions[index].story.name + " interface"}
+    />
+  ) : (
+    <div className="contestScreen">
+      <span>NLT / WEEKLY</span>
+      <strong>Attendance</strong>
+      <div className="donut">
+        <b>80%</b>
+      </div>
+      <b>48 of 60</b>
+      <small>Students attended</small>
+      <hr />
+      <span>10 absent</span>
+      <span>2 pending</span>
+      <small>Sample data</small>
+    </div>
+  );
+}
 export default function Showcase() {
-  const [current, go] = useState(0);
-  const start = useRef(0);
-  const item = slides[current];
-  const Icon = [ShieldCheck, Wallet, BarChart3][current];
-  function change(by: number) {
-    go((n) => (n + by + slides.length) % slides.length);
+  const [current, go] = useState(0),
+    [ta, tamil] = useState(false),
+    [auto, play] = useState(false),
+    [visible, display] = useState(false),
+    [hover, freeze] = useState(false);
+  const box = useRef<HTMLDivElement>(null),
+    start = useRef([0, 0]),
+    drag = useRef(false),
+    timer = useRef<HTMLDivElement>(null);
+  const { story, metric, label, icon: Icon } = editions[current];
+  const words = ta ? editions[current].ta : editions[current].en;
+  const running = auto && visible && !hover;
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    function setup() {
+      play(!motion.matches);
+    }
+    setup();
+    motion.addEventListener("change", setup);
+    const el = box.current!;
+    let onscreen = true;
+    const sync = () => display(onscreen && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      onscreen = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(el);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      motion.removeEventListener("change", setup);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+  useEffect(() => {
+    if (!running) return;
+    const bar = timer.current?.animate(
+      [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+      { duration, fill: "forwards" },
+    );
+    const id = setTimeout(() => go((value) => (value + 1) % 3), duration);
+    return () => {
+      clearTimeout(id);
+      bar?.cancel();
+    };
+  }, [running, current]);
+  function select(n: number) {
+    play(false);
+    go((n + 3) % 3);
+  }
+  function settle(el: HTMLElement) {
+    el.style.setProperty("--dx", "0px");
+    el.style.setProperty("--dy", "0px");
   }
   return (
-    <div
-      className="showcase"
-      aria-label="Featured projects"
-      role="region"
-      onKeyDown={(e) => {
-        if (e.key === "ArrowLeft") change(-1);
-        if (e.key === "ArrowRight") change(1);
-      }}
-    >
-      <div
-        className="scene"
-        onTouchStart={(e) => (start.current = e.touches[0].clientX)}
-        onTouchEnd={(e) => {
-          const dx = e.changedTouches[0].clientX - start.current;
-          if (Math.abs(dx) > 55) change(dx < 0 ? 1 : -1);
-        }}
-        onPointerMove={(e) => {
-          if (
-            e.pointerType !== "mouse" ||
-            matchMedia("(prefers-reduced-motion: reduce)").matches
-          )
-            return;
-          const node = e.currentTarget,
-            r = node.getBoundingClientRect();
-          node.style.setProperty(
-            "--rx",
-            (0.5 - (e.clientY - r.top) / r.height) * 9 + "deg",
-          );
-          node.style.setProperty(
-            "--ry",
-            ((e.clientX - r.left) / r.width - 0.5) * 12 + "deg",
-          );
-        }}
-        onPointerLeave={(e) => {
-          e.currentTarget.style.removeProperty("--rx");
-          e.currentTarget.style.removeProperty("--ry");
-        }}
+    <div ref={box} className="intro signature" data-story={current}>
+      <div className="aurora" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
+      <svg
+        className="threads"
+        aria-hidden="true"
+        viewBox="0 0 1000 560"
+        preserveAspectRatio="none"
       >
-        <div className="orbit" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </div>
-        <div className="model" key={item.id}>
-          <Link
-            className="device"
-            href={"/projects/" + item.slug}
-            aria-label={"Read " + item.name + " case study"}
+        {Array.from({ length: 31 }, (_, i) => (
+          <path
+            key={i}
+            d={
+              "M-30 " +
+              (535 + i * 2) +
+              " C480 " +
+              (645 - i * 6) +
+              " 440 " +
+              (40 + i * 15) +
+              " 720 " +
+              (154 + i * 9) +
+              " S930 " +
+              (560 - i * 19) +
+              " 1110 140"
+            }
+          />
+        ))}
+      </svg>
+      <div className="wrap opening">
+        <div className="voice">
+          <div className="byline">
+            <span>
+              <i />
+              Nanthish S
+            </span>
+            <span>Cyber Security · Year III</span>
+          </div>
+          <div
+            className="narrative"
+            key={story.id + ta}
+            lang={ta ? "ta" : "en"}
           >
-            {current < 2 ? (
-              <Image
-                priority
-                src={current === 0 ? "/nexus.png" : "/mestri.png"}
-                width={current === 0 ? 390 : 540}
-                height={current === 0 ? 866 : 1140}
-                alt={item.name + " app interface"}
-              />
-            ) : (
-              <div className="miniReport">
-                <strong>Weekly contest</strong>
-                <span>Sample dashboard</span>
-                <b>48 / 60</b>
-                <span>Students attended</span>
-                <div>
-                  {[12, 9, 18, 22, 15, 24, 30].map((h, i) => (
-                    <i key={i} style={{ height: h * 2 }} />
-                  ))}
-                </div>
-                <strong>10 absent</strong>
-                <strong>2 pending</strong>
+            <h1 aria-label={words.slice(0, 3).join(" ")}>
+              {words.slice(0, 3).map((line, i) => (
+                <span key={line}>
+                  <em style={{ "--order": i } as CSSProperties}>{line}</em>{" "}
+                </span>
+              ))}
+            </h1>
+            <p>{words[3]}</p>
+          </div>
+          <div className="row actions">
+            <Link className="pill" href={"/labs#" + story.id}>
+              {ta ? "செய்து பார்" : "Try this demo"}
+              <ArrowDown size={17} />
+            </Link>
+            <Link className="pill surface" href="/profile">
+              <BriefcaseBusiness size={17} />
+              Recruiter brief
+            </Link>
+          </div>
+          <div className="row connections">
+            <a href="/resume.pdf" download>
+              <Download size={16} />
+              Résumé
+            </a>
+            <a href="https://github.com/nanthishvaran17" aria-label="GitHub">
+              <Github size={19} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/nanthish-s/"
+              aria-label="LinkedIn"
+            >
+              <Linkedin size={19} />
+            </a>
+            <button
+              aria-label="Toggle story language"
+              aria-pressed={ta}
+              onClick={() => {
+                play(false);
+                tamil(!ta);
+              }}
+            >
+              <span>EN</span>
+              <span lang="ta">தமிழ்</span>
+            </button>
+          </div>
+        </div>
+        <div
+          className="showcase"
+          role="region"
+          aria-label="Featured project stories"
+          aria-roledescription="carousel"
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              select(current + (e.key === "ArrowRight" ? 1 : -1));
+            }
+          }}
+        >
+          <div
+            className="scene"
+            onMouseEnter={() => freeze(true)}
+            onMouseLeave={(e) => {
+              freeze(false);
+              settle(e.currentTarget);
+            }}
+            onPointerMove={(e) => {
+              if (
+                e.pointerType !== "mouse" ||
+                matchMedia("(prefers-reduced-motion: reduce)").matches
+              )
+                return;
+              const node = e.currentTarget,
+                r = node.getBoundingClientRect();
+              node.style.setProperty(
+                "--dx",
+                ((e.clientX - r.left) / r.width - 0.5) * 23 + "px",
+              );
+              node.style.setProperty(
+                "--dy",
+                ((e.clientY - r.top) / r.height - 0.5) * 19 + "px",
+              );
+            }}
+            onTouchStart={(e) => {
+              start.current = [e.touches[0].clientX, e.touches[0].clientY];
+              drag.current = false;
+            }}
+            onTouchMove={(e) => {
+              const x = e.touches[0].clientX - start.current[0],
+                y = e.touches[0].clientY - start.current[1];
+              if (Math.abs(x) > Math.abs(y) && Math.abs(x) > 10) {
+                drag.current = true;
+                e.currentTarget.style.setProperty(
+                  "--dx",
+                  Math.max(-65, Math.min(65, x / 2)) + "px",
+                );
+              }
+            }}
+            onTouchCancel={(e) => settle(e.currentTarget)}
+            onTouchEnd={(e) => {
+              const dx = e.changedTouches[0].clientX - start.current[0],
+                dy =
+                  (e.changedTouches[0].clientY || 0) - (start.current[1] || 0);
+              settle(e.currentTarget);
+              if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                drag.current = true;
+                select(current + (dx < 0 ? 1 : -1));
+              }
+            }}
+            onClickCapture={(e) => {
+              if (drag.current && e.detail) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+              drag.current = false;
+            }}
+            onPointerDown={() => {
+              drag.current = false;
+            }}
+          >
+            <div className="halo" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="wheel">
+              {editions.map(({ story: s }, i) => {
+                const position = ["front", "next", "previous"][
+                  (i - current + 3) % 3
+                ];
+                const visual = (
+                  <div className="phoneSkin">
+                    <Preview index={i} />
+                  </div>
+                );
+                return (
+                  <div key={s.id} className={"phoneSlot " + position}>
+                    {i === current ? (
+                      <Link
+                        onFocus={() => play(false)}
+                        aria-label={"Read " + s.name + " case study"}
+                        href={"/projects/" + s.slug}
+                      >
+                        {visual}
+                      </Link>
+                    ) : (
+                      <button
+                        tabIndex={-1}
+                        aria-label={"Show " + s.name}
+                        onClick={() => select(i)}
+                      >
+                        {visual}
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            <div className="statChip" key={story.id}>
+              <Icon />
+              <div>
+                <strong>{metric}</strong>
+                <small>{label}</small>
               </div>
-            )}
-          </Link>
-          <div className="floatTag">
-            <Icon />
-            <div>
-              <b>{chips[current][0]}</b>
-              <small>{chips[current][1]}</small>
             </div>
           </div>
-          <div className="floatTech">
-            {item.tools.slice(0, 2).map((t) => (
-              <span key={t}>{t}</span>
-            ))}
+          <div className="slideNav">
+            <button
+              aria-label="Previous project"
+              onClick={() => select(current - 1)}
+            >
+              <ChevronLeft />
+            </button>
+            <Link
+              onFocus={() => play(false)}
+              href={"/projects/" + story.slug}
+              aria-live={auto ? "off" : "polite"}
+            >
+              <small>0{current + 1} / 03 · CASE STUDY</small>
+              <b>
+                {story.name} <ArrowUpRight size={16} />
+              </b>
+            </Link>
+            <button
+              aria-label="Next project"
+              onClick={() => select(current + 1)}
+            >
+              <ChevronRight />
+            </button>
+            <button
+              aria-label={auto ? "Pause stories" : "Play stories"}
+              onClick={() => play(!auto)}
+            >
+              {auto ? <Pause size={16} /> : <Play size={16} />}
+            </button>
+            <div className="timer" ref={timer} />
           </div>
         </div>
-      </div>
-      <div className="slideNav">
-        <button aria-label="Previous project" onClick={() => change(-1)}>
-          <ChevronLeft />
-        </button>
-        <Link href={"/projects/" + item.slug} aria-live="polite">
-          <small>0{current + 1} / 03 · CASE STUDY</small>
-          <b>
-            {item.name}
-            <ArrowUpRight size={16} />
-          </b>
-        </Link>
-        <button aria-label="Next project" onClick={() => change(1)}>
-          <ChevronRight />
-        </button>
       </div>
     </div>
   );

@@ -1,21 +1,16 @@
 "use client";
 import { useEffect, useState } from "react";
 import {
-  ArrowDown,
-  BriefcaseBusiness,
   Award,
   Users,
   Layers,
   GraduationCap,
-  Download,
-  Github,
-  Linkedin,
-  MapPin,
   Copy,
   BookOpen,
   TerminalSquare,
 } from "lucide-react";
 import ProjectLab from "@/components/ProjectLab";
+import Decisions from "@/components/Decisions";
 import Showcase from "@/components/Showcase";
 import ProjectLibrary from "@/components/ProjectLibrary";
 import Contact from "@/components/sections/Contact";
@@ -128,86 +123,7 @@ export default function Home() {
   }, []);
   return (
     <main className="home">
-      <div className="intro">
-        <svg
-          className="silk"
-          aria-hidden="true"
-          viewBox="0 0 1440 640"
-          preserveAspectRatio="none"
-        >
-          <defs>
-            <linearGradient id="thread">
-              <stop stopColor="#739dff" stopOpacity="0" />
-              <stop offset=".55" stopColor="#5278ef" />
-              <stop offset="1" stopColor="#2cbdbe" />
-            </linearGradient>
-          </defs>
-          {Array.from({ length: 40 }, (_, n) => (
-            <path
-              key={n}
-              d={
-                "M 0 " +
-                (530 + n * 6) +
-                " C 640 745 820 " +
-                (30 + n * 13) +
-                " 1120 " +
-                (175 + n * 7) +
-                " S 1450 " +
-                (560 - n * 13) +
-                " 1600 110"
-              }
-              fill="none"
-              stroke="url(#thread)"
-              strokeWidth="1.15"
-            />
-          ))}
-        </svg>
-        <div className="wrap hero">
-          <div>
-            <span className="eyebrow">
-              <i />
-              Open to internships
-            </span>
-            <h1>
-              Nanthish S<span>.</span>
-            </h1>
-            <h2>
-              Cyber Security student. <br />
-              <span>Full-stack developer.</span>
-            </h2>
-            <p>
-              I’m a third-year student at Nandha Engineering College. I lead the
-              team behind Nandha LeetCode Tracker and build Tamil-language tools
-              for construction crews.
-            </p>
-            <div className="row actions">
-              <a className="pill" href="#projects">
-                Try demos <ArrowDown size={17} />
-              </a>
-              <a className="pill surface" href="/profile">
-                <BriefcaseBusiness size={17} /> Recruiter brief
-              </a>
-            </div>
-            <div className="row social">
-              <a className="row resumeLink" href="/resume.pdf" download>
-                <Download size={16} />
-                Résumé
-              </a>
-              <a href={github} aria-label="GitHub">
-                <Github />
-              </a>
-              <a href={linkedin} aria-label="LinkedIn">
-                <Linkedin />
-              </a>
-              <span className="row">
-                <MapPin size={16} />
-                Tamil Nadu, India
-              </span>
-            </div>
-          </div>
-          <Showcase />
-        </div>
-      </div>
+      <Showcase />
       <div className="proof">
         <div className="wrap">
           <a href="#tracker">
@@ -236,11 +152,15 @@ export default function Home() {
           </a>
         </div>
       </div>
-      <section className="wrap blockSection" id="projects">
+      <div className="wrap">
+        {" "}
         <div className="sectionNote">
           ¹ Active students reported in the{" "}
-          <a href={github + "/Leetcodeurl-s"}>tracker repository ↗︎</a>
+          <a href={github + "/Leetcodeurl-s"}>tracker repository →</a>
         </div>
+      </div>
+      <Decisions />
+      <section className="wrap blockSection" id="projects">
         <span className="kicker">Interactive projects</span>
         <h2>See how it works.</h2>
         <ProjectLab />
@@ -250,10 +170,10 @@ export default function Home() {
         </a>
         <details id="github">
           <summary>GitHub & coding profiles</summary>
-          <a href={github}>All repositories ↗︎</a>
-          <a href="https://leetcode.com/u/nanthishvaran_07/">LeetCode ↗︎</a>
+          <a href={github}>All repositories →</a>
+          <a href="https://leetcode.com/u/nanthishvaran_07/">LeetCode →</a>
           <a href="https://www.hackerrank.com/profile/nanthishvaran17">
-            HackerRank ↗︎
+            HackerRank →
           </a>
         </details>
       </section>
@@ -321,7 +241,7 @@ export default function Home() {
               {post.date}
             </strong>
             <div>
-              <h3>{post.title} ↗︎</h3>
+              <h3>{post.title} →</h3>
               <p>{post.summary}</p>
             </div>
           </a>
@@ -355,8 +275,8 @@ export default function Home() {
               <Copy size={16} />
               <span aria-live="polite">{copyStatus}</span>
             </button>
-            <a href={linkedin}>LinkedIn ↗︎</a>
-            <a href={github}>GitHub ↗︎</a>
+            <a href={linkedin}>LinkedIn →</a>
+            <a href={github}>GitHub →</a>
             <ContactTimes />
             <ChatBotWidget />
           </div>
