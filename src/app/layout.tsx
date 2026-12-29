@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./studio.css";
 import "./signature.css";
-import "./signature.css";
 import Header from "@/components/Navbar";
 
 export const metadata: Metadata = {
