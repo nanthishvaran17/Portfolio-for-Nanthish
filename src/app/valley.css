@@ -1203,3 +1203,290 @@ body:has(.trial[open]) {
     height: 32%;
   }
 }
+.welcome .salute {
+  font-size: clamp(12px, 1.25vw, 17px);
+  letter-spacing: 0.015em;
+}
+.welcome .salute i {
+  width: clamp(10px, 2vw, 30px);
+  opacity: 0.65;
+}
+.welcome[lang="ta"] .salute {
+  font-size: clamp(10px, 2.6vw, 16px);
+  gap: 6px;
+}
+.welcome h1 {
+  position: relative;
+}
+.inkStroke {
+  position: absolute;
+  bottom: -0.065em;
+  left: 48%;
+  width: 1.98em;
+  fill: none;
+  stroke: var(--flare);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.design[data-id="0"] .cover {
+  background:
+    radial-gradient(circle at 28% 14%, #e6dcff, transparent 55%),
+    linear-gradient(145deg, #b8a6fb, #7056cf);
+}
+.advisorArt {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.dial {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 65%;
+  aspect-ratio: 1;
+  bottom: 4%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff, #e7e5ff);
+  border: 1.5cqw solid #fffc;
+  box-shadow:
+    0 2cqw 0 #d1cafe,
+    0 6cqw 12cqw #35148b52;
+}
+.marks,
+.needle {
+  position: absolute;
+}
+.marks {
+  inset: 5%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    #635594 0deg 1.4deg,
+    transparent 1.4deg 9deg
+  );
+  mask: radial-gradient(transparent 62%, black 63%);
+}
+.needle {
+  inset: 10%;
+  rotate: 38deg;
+  background: linear-gradient(#ff6438 50%, #5b4ca3 50%);
+  clip-path: polygon(50% 0, 67% 50%, 50% 100%, 33% 50%);
+}
+.dial svg {
+  width: 24cqw;
+  height: 24cqw;
+  padding: 4cqw;
+  border-radius: 50%;
+  background: #463191;
+  color: white;
+  position: relative;
+}
+.honour {
+  position: absolute;
+  left: 7%;
+  bottom: 18%;
+  padding: 3cqw 4cqw;
+  background: #fff2c9;
+  border-radius: 4cqw;
+  box-shadow: 0 2cqw 5cqw #331b7626;
+  rotate: -7deg;
+  font-size: 5cqw;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #644222;
+  text-align: left;
+}
+.honour small {
+  display: block;
+  font-size: 3.4cqw;
+  font-weight: 600;
+}
+.toolRow,
+.careerPreview > div:first-child,
+.interests,
+.careerPreview a {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.toolRow,
+.interests {
+  flex-wrap: wrap;
+}
+.toolRow {
+  margin-top: 14px;
+}
+.toolRow span {
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--ink);
+  padding: 5px 9px;
+  background: var(--haze);
+  font-weight: 600;
+}
+.careerPreview {
+  background: var(--surface);
+  padding: clamp(15px, 4vw, 26px);
+  border-radius: 26px;
+}
+.careerPreview > div:first-child button {
+  margin-left: auto;
+  min-width: 40px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.careerPreview h3,
+.careerPreview h4 {
+  font-size: 23px;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin: 12px 0;
+}
+.careerPreview section {
+  background: var(--haze);
+  border-radius: 18px;
+  padding: 18px;
+  margin: 16px 0;
+}
+.careerPreview b,
+.careerPreview small {
+  color: var(--secondary);
+}
+.careerPreview p,
+.careerPreview b {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.careerPreview a {
+  min-height: 44px;
+  font-weight: 650;
+}
+.interests button {
+  padding: 9px 13px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  font-size: 14px;
+}
+.interests button[aria-pressed="true"] {
+  background: #5134aa;
+  color: white;
+}
+@media (max-width: 760px) {
+  .welcome .salute {
+    gap: 7px;
+  }
+  .dial {
+    width: 51%;
+  }
+  .honour {
+    bottom: 13%;
+  }
+  .dial svg {
+    width: 19cqw;
+    height: 19cqw;
+    padding: 3cqw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes strokeIn {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes findNorth {
+    0% {
+      rotate: -165deg;
+    }
+    65% {
+      rotate: 56deg;
+    }
+    83% {
+      rotate: 29deg;
+    }
+  }
+  @keyframes slidePath {
+    from {
+      opacity: 0;
+      transform: translateX(16px) scale(0.96);
+    }
+  }
+  @keyframes glide {
+    50% {
+      transform: translateY(5px);
+    }
+  }
+  .inkStroke path {
+    stroke-dasharray: 1;
+    animation: strokeIn 1.05s 0.34s ease-out backwards;
+  }
+  .valleyHero[data-paused="false"] .valleyActions > a svg {
+    animation: glide 1.5s ease-in-out 3;
+  }
+  .onStage .needle {
+    animation: findNorth 1.5s 0.24s ease-out backwards;
+    transition: rotate 0.68s;
+  }
+  .onStage .honour {
+    animation: tilePop 0.55s 0.5s cubic-bezier(0.2, 0.87, 0.3, 1.45) backwards;
+  }
+  .cover:is(:hover, :focus-visible) .needle {
+    rotate: 148deg;
+  }
+  .careerPreview section,
+  .interests button[aria-pressed="true"],
+  .pocket .example {
+    animation: slidePath 0.4s ease-out;
+  }
+  .onStage .toolRow span {
+    animation: slidePath 0.45s 0.35s backwards;
+  }
+  .onStage .toolRow span:nth-child(2) {
+    animation-delay: 0.47s;
+  }
+  .onStage .toolRow span:nth-child(3) {
+    animation-delay: 0.59s;
+  }
+  .landscape .design > a svg,
+  .signOff a svg,
+  .railTitle a svg,
+  .studioStrip > svg {
+    transition: transform 0.3s;
+  }
+  .landscape .design > a:hover svg,
+  .signOff a:hover svg,
+  .railTitle a:hover svg {
+    transform: translate(3px, -3px);
+  }
+  .studioStrip:hover > svg {
+    transform: translateX(5px);
+  }
+  .railStops button:before {
+    transition:
+      box-shadow 0.34s,
+      transform 0.34s;
+  }
+  .railStops button[aria-pressed="true"]:before {
+    transform: scale(1.2);
+  }
+}
+
+/* Leave room for the kite at the top of its arc. */
+@media (min-width: 761px) {
+  .valleyHero .welcome {
+    padding-top: clamp(36px, 6.4svh, 92px);
+  }
+  .welcome > p {
+    max-width: min(63vw, 700px);
+  }
+  .kiteSway {
+    rotate: 8deg;
+  }
+}

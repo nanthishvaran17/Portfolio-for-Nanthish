@@ -12,9 +12,8 @@ import {
   Mail,
   ChevronRight,
   Volume2,
-  Lock,
 } from "lucide-react";
-import Image from "next/image";
+import { CareerArt, CareerPreview } from "@/components/CareerPreview";
 import Film from "@/components/Film";
 import { Pocket } from "@/components/Pocket";
 import { useHomeMotion } from "@/components/useHomeMotion";
@@ -44,18 +43,18 @@ const old: Record<string, string> = {
 };
 const copy = [
   [
-    "CyberTrack Nexus",
-    "Keep a mentor’s private notes out of the student view.",
-    "ஆசிரியரின் தனிக் குறிப்புகளை மாணவர் பார்வையிலிருந்து பிரித்தேன்.",
+    "Career & Education Advisor",
+    "Our team won first prize in AI for Education at Innovation Day 2026.",
+    "Innovation Day 2026 கல்விக்கான AI பிரிவில் எங்கள் குழுவுக்கு முதல் பரிசு.",
   ],
   [
     "Mestri Ledger",
-    "Let a construction crew check a week’s pay in Tamil.",
+    "I built a voice-enabled ledger that reads out each worker’s remaining pay in Tamil.",
     "வாரச் சம்பளத்தைத் தமிழில் தெரிந்துகொள்ள உதவும் செயலி.",
   ],
   [
     "Nandha LeetCode Tracker",
-    "Keep missing contest data separate from a confirmed absence.",
+    "I designed the system that helps faculty verify contest attendance and track progress.",
     "தகவல் வராதபோது மாணவரை வரவில்லை எனப் பதிவு செய்யாமல் மீண்டும் சரிபார்க்கலாம்.",
   ],
 ];
@@ -87,15 +86,19 @@ export default function Home() {
         <Valley />
         <div className="welcome" lang={ta ? "ta" : "en"}>
           <div className="salute">
-            <span lang="ta">வணக்கம்</span> <i /> {ta ? "நான்" : "Hello, I’m"}
+            <span>{ta ? "சைபர் பாதுகாப்பு" : "Cybersecurity"}</span> <i />{" "}
+            {ta ? "மென்பொருள் உருவாக்கம்" : "Full-stack development"}
           </div>
           <h1>
             Nanthish S<span>.</span>
+            <svg className="inkStroke" viewBox="0 0 288 20" aria-hidden="true">
+              <path d="M4 15 Q90 -1 282 9 Q196 8 137 17" pathLength="1" />
+            </svg>
           </h1>
           <p>
             {ta
-              ? "தருமபுரியில் விவசாயியின் மகனாக வளர்ந்தேன். இப்போது ஈரோட்டில் சைபர் பாதுகாப்பு படிக்கிறேன். என் மக்களுக்காகச் செயலிகள் உருவாக்குகிறேன்."
-              : "I grew up in Dharmapuri, the son of a farmer. Now I study cybersecurity in Erode and build tools for my community."}
+              ? "நந்தா பொறியியல் கல்லூரியில் மூன்றாம் ஆண்டு படிக்கிறேன். Nandha LeetCode Tracker உருவாக்கிய மூவர் குழுவை வழிநடத்தினேன்."
+              : "I’m a third-year student at Nandha Engineering College in Erode. I led the team of three that built Nandha LeetCode Tracker."}
           </p>
           <div className="valleyActions">
             <a className="pill" href="#projects">
@@ -140,7 +143,9 @@ export default function Home() {
         </div>
         <div className="designs">
           {[2, 0, 1].map((i, n) => {
-            const story = stories[[1, 2, 0][i]];
+            const slug = ["career-advisory", stories[2].slug, stories[0].slug][
+              i
+            ];
             return (
               <article key={i} className="design" data-id={i}>
                 <button
@@ -163,7 +168,7 @@ export default function Home() {
                       e.currentTarget.style.removeProperty(key);
                   }}
                   onClick={() => {
-                    pick(i);
+                    pick(i === 0 ? 3 : i);
                     dialog.current?.showModal();
                   }}
                   aria-label={"Try " + copy[i][0]}
@@ -189,13 +194,7 @@ export default function Home() {
                       </div>
                     </div>
                   ) : i === 0 ? (
-                    <>
-                      <Image width={390} height={866} src="/nexus.png" alt="" />
-                      <span className="secret">
-                        <Lock size={16} />
-                        Mentor only
-                      </span>
-                    </>
+                    <CareerArt />
                   ) : (
                     <div className="payPrint">
                       <span lang="ta">சம்பள பாக்கி</span>
@@ -222,11 +221,20 @@ export default function Home() {
                     {ta ? "செய்து பார்" : "Try demo"}
                   </span>
                 </button>
-                <a href={"/projects/" + story.slug}>
+                <a href={"/projects/" + slug}>
                   {copy[i][0]}
                   <ArrowUpRight size={19} />
                 </a>
                 <p>{copy[i][ta ? 2 : 1]}</p>
+                <div className="toolRow">
+                  {[
+                    ["React", "Node.js", "SQLite"],
+                    ["Android", "Tamil voice"],
+                    ["FastAPI", "React", "PostgreSQL"],
+                  ][i].map((tool) => (
+                    <span key={tool}>{tool}</span>
+                  ))}
+                </div>
                 <details className="reason">
                   <summary>
                     {ta ? "ஏன் இப்படி?" : "Why I built it this way"}
@@ -235,12 +243,12 @@ export default function Home() {
                     {
                       (ta
                         ? [
-                            "ஒரு மாணவரின் வழிகாட்டி எழுதிய குறிப்பை மற்றவர்கள் பார்க்க வேண்டியதில்லை. பொறுப்புக்கு ஏற்ப தகவலைக் காட்டுகிறேன்.",
+                            "மாணவர்கள் தங்களுக்குப் பிடித்த துறையைத் தேர்ந்தெடுத்து, திறனைச் சோதித்து, உதவித்தொகையையும் தேடலாம்.",
                             "முன்பணம் போக இன்னும் எவ்வளவு தர வேண்டும்? அந்தத் தொகையைத் தமிழில் கேட்கலாம்.",
                             "போட்டி முடிவு வரவில்லை என்றால் மாணவர் பங்கேற்கவில்லை என்று அர்த்தமில்லை. உறுதி செய்யும் வரை காத்திருக்கிறோம்.",
                           ]
                         : [
-                            "A mentor’s note belongs in a conversation with a student. I made the dashboard check who’s signed in before showing that note.",
+                            "Once students find a career they like, they still need to know what to learn and how to pay for it. We paired recommendations with aptitude tests and a scholarship search.",
                             "After six shifts and an advance, how much is still due? I made the ledger read the balance aloud in Tamil so everyone can check it together.",
                             "If a contest result arrives late, a student could be marked absent by mistake. I added a pending state so faculty can check before deciding.",
                           ])[i]
@@ -249,7 +257,7 @@ export default function Home() {
                   <a
                     href={
                       "https://github.com/nanthishvaran17/" +
-                      ["cybertrack-nexus", "Mestri-Ledger", "Leetcodeurl-s"][i]
+                      projects[[4, 2, 0][i]][0]
                     }
                   >
                     <Github size={16} /> {ta ? "குறியீடு" : "View source"} ↗
@@ -279,11 +287,15 @@ export default function Home() {
             if (e.target === dialog.current) dialog.current.close();
           }}
         >
-          <Pocket
-            current={selected}
-            close={() => dialog.current?.close()}
-            open={pick}
-          />
+          {selected === 3 ? (
+            <CareerPreview close={() => dialog.current?.close()} />
+          ) : (
+            <Pocket
+              current={selected}
+              close={() => dialog.current?.close()}
+              open={pick}
+            />
+          )}
         </dialog>
       </section>
       <RailStory ta={ta} paused={paused} />

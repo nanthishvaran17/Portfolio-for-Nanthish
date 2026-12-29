@@ -1449,3 +1449,20 @@ nav [aria-current] {
 .readingLarge :is(p,li){font-size:1.32rem;line-height:1.8}
 .readingLarge pre {font-size:1.08rem}
 .lesson {flex-wrap:wrap}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pageIn {
+    from { opacity: .25; transform: translateY(13px); }
+  }
+  #content main:not(.landscape) h1:not(.wordmark),
+  .library .comparison, .library .cards article,
+  .folio .caseList > a, .study h2 {
+    animation: pageIn .48s ease-out backwards;
+  }
+  .library .cards article:nth-child(3n+2), .folio .caseList > a:nth-child(2) { animation-delay: .07s; }
+  .library .cards article:nth-child(3n), .folio .caseList > a:nth-child(3) { animation-delay: .14s; }
+  .library .cards article, .folio .caseList > a { transition: translate .28s ease, box-shadow .28s ease; }
+  @media (hover: hover) {
+    .library .cards article:hover, .folio .caseList > a:hover { translate: 0 -4px; box-shadow: 0 10px 28px #193f7414; }
+  }
+}

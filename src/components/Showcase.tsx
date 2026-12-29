@@ -230,8 +230,7 @@ export default function Showcase() {
       <div className="wrap opening">
         <div className="voice">
           <div className="byline">
-            <span lang="ta">வணக்கம்</span>
-            <span>Hello, I’m</span>
+            <span>{ta ? "என் படைப்புகள்" : "Project studio"}</span>
           </div>
           <h1 className="wordmark" aria-label="Nanthish S">
             {"Nanthish S".split("").map((letter, i) => (
@@ -316,10 +315,7 @@ export default function Showcase() {
             <a href="https://github.com/nanthishvaran17" aria-label="GitHub">
               <Github size={19} />
             </a>
-            <a
-              href={linkedin}
-              aria-label="LinkedIn"
-            >
+            <a href={linkedin} aria-label="LinkedIn">
               <Linkedin size={19} />
             </a>
             <button

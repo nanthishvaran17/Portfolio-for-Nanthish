@@ -5,10 +5,10 @@ const stops = [
   [
     "Home",
     "Dharmapuri district",
-    "My father is a farmer. I grew up in Dharmapuri, where a day’s work often starts before sunrise.",
+    "Dharmapuri is home. When I build an app, I think about how someone here would use it on a phone, in Tamil.",
     "வீடு",
     "தருமபுரி மாவட்டம்",
-    "என் அப்பா விவசாயி. நான் வளர்ந்த தருமபுரியில், பலருக்கு விடியும் முன்பே வேலை தொடங்கும்.",
+    "தருமபுரி என் சொந்த ஊர். இங்குள்ளவர்கள் தங்கள் கைப்பேசியில் தமிழில் எப்படி ஒரு செயலியைப் பயன்படுத்துவார்கள் என்று யோசித்தே அதை உருவாக்குகிறேன்.",
   ],
   [
     "Fields",
