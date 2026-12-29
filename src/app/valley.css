@@ -204,7 +204,7 @@
   transform: translateX(530px);
 }
 .valleyHero .journeyTrain {
-  animation: railway 24s -11.75s linear infinite !important;
+  animation: railway 38s -15.8s linear infinite !important;
 }
 .valleyHero .rotor {
   animation: turbine 12s linear infinite !important;
@@ -231,7 +231,7 @@
     transform: translateX(-500px);
   }
   to {
-    transform: translateX(1605px);
+    transform: translateX(2020px);
   }
 }
 @keyframes turbine {
@@ -834,5 +834,266 @@ body:has(.trial[open]) {
   }
   .landscape :is(.pill, .watch, .stationBar button, .cover):active {
     scale: 0.96;
+  }
+}
+.railStory {
+  margin-block: clamp(44px, 6vw, 92px);
+  scroll-margin-top: 90px;
+}
+.railTitle,
+.rControls,
+.rControls div,
+.railTitle a,
+.rControls button,
+.railStops {
+  display: flex;
+  align-items: center;
+}
+.railTitle,
+.rControls,
+.railStops {
+  justify-content: space-between;
+}
+.railTitle {
+  margin-bottom: 24px;
+  gap: 8px;
+}
+.railTitle a {
+  white-space: nowrap;
+  font-weight: 650;
+}
+.home .railTitle h2 {
+  font-size: clamp(24px, 4vw, 52px);
+  letter-spacing: -0.04em;
+}
+.routeFrame {
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 16px 44px #245b8e10;
+}
+.rScene {
+  aspect-ratio: 900/350;
+  min-height: 276px;
+}
+.rScene svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  min-height: 276px;
+}
+.rVillage {
+  transform: translateX(var(--town, 0px));
+}
+.rFields {
+  transform: translateX(var(--field, 0px));
+}
+.rExpress {
+  transform: translateX(var(--train, -150px));
+}
+.backRange {
+  transform: translateX(var(--back, 0px));
+}
+.rControls {
+  gap: 8px;
+  padding: 14px 4%;
+}
+.rControls div {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 2px;
+}
+.rControls button {
+  justify-content: center;
+  min-width: 44px;
+  height: 42px;
+  border-radius: 24px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+}
+.rControls > button,
+.rControls button[aria-pressed="true"] {
+  background: #105fc6;
+  color: white;
+}
+.rControls a {
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 14px;
+}
+.railStops {
+  position: relative;
+  margin: 18px 6% 0;
+}
+.railStops:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #139992 var(--trip, 0%), var(--line) 0);
+}
+.railStops button {
+  position: relative;
+  color: var(--muted);
+  padding: 19px 0 8px;
+  font-weight: 600;
+}
+.railStops button:before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border-radius: 100%;
+  background: var(--surface);
+  border: 3px solid #169891;
+}
+.railStops button:first-child:before {
+  left: 0;
+}
+.railStops button:last-child:before {
+  left: auto;
+  right: 0;
+}
+.railStops button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.railStops button[aria-pressed="true"]:before {
+  background: #139992;
+  box-shadow: 0 0 0 5px #14b4a326;
+}
+.rText {
+  padding: 16px 6% 30px;
+  min-height: 150px;
+  animation: arrive 0.5s ease;
+}
+.rText h3 {
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+.rText p,
+.signOff p {
+  color: var(--muted);
+  max-width: 68ch;
+  line-height: 1.6;
+}
+.home .signOff {
+  border: 1px solid var(--line);
+  padding: clamp(22px, 4vw, 56px);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at right top, #32c8b834, transparent 58%),
+    linear-gradient(120deg, var(--surface), var(--haze));
+  position: relative;
+  overflow: hidden;
+}
+.signOff:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    #137ac2 0 25px,
+    transparent 25px 30px,
+    #10a09c 30px 55px,
+    transparent 55px 60px
+  );
+}
+.signOff p {
+  margin: 10px 0 18px;
+  max-width: 39ch;
+}
+.signOff > div:first-child a {
+  font-weight: 650;
+  font-size: clamp(13px, 3.5vw, 17px);
+  overflow-wrap: anywhere;
+}
+.home .signOff > div:last-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  min-width: 38%;
+  border-left: 2px dashed var(--line);
+  padding-left: 4%;
+}
+.signOff > div:last-child a {
+  justify-content: center;
+  min-height: 46px;
+  text-align: center;
+  border-radius: 14px;
+  padding: 10px;
+  font-size: 15px;
+}
+.signOff > div:last-child a:not(.pill) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.signOff .pill {
+  grid-column: 1/-1;
+}
+@media (max-width: 930px) {
+  .home .signOff {
+    display: grid;
+    grid-template-columns: 100%;
+    margin-block: 36px;
+  }
+  .home .signOff > div:last-child {
+    border: none;
+    border-top: 2px dashed var(--line);
+    padding: 24px 0 0;
+  }
+  .signOff > div:last-child a {
+    padding: 8px 3px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .siteEnd > .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+  }
+  .siteEnd > .wrap a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .siteEnd > .wrap a:first-child {
+    font-size: 19px;
+  }
+  .siteEnd > .wrap a:last-child {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+}
+@media (max-width: 600px) {
+  .rScene {
+    aspect-ratio: auto;
+    height: 276px;
+  }
+  .railTitle a,
+  .railStops button {
+    font-size: 14px;
+  }
+  .rText {
+    min-height: 215px;
+  }
+  .rControls a {
+    font-size: 12px;
+  }
+  .rControls button {
+    min-width: 40px;
+  }
+  .rControls {
+    gap: 4px;
+    padding-inline: 8px;
   }
 }

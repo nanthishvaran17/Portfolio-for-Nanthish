@@ -18,6 +18,7 @@ import Image from "next/image";
 import Film from "@/components/Film";
 import { Pocket } from "@/components/Pocket";
 import { useHomeMotion } from "@/components/useHomeMotion";
+import RailStory from "@/components/RailStory";
 import Valley from "@/components/Valley";
 import { Highlights } from "@/components/Honors";
 import { projects } from "@/data/projects";
@@ -105,7 +106,7 @@ export default function Home() {
           </div>
         </div>
         <div className="stationBar wrap">
-          <a href="/journey">
+          <a href="#ride">
             <MapPin size={17} />
             {ta ? "தருமபுரி" : "Dharmapuri"}
             <i />
@@ -129,6 +130,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <RailStory ta={ta} paused={paused} />
       <section id="projects" className="wrap workGallery">
         <div className="spread">
           <h2>{ta ? "என் படைப்புகள்" : "Selected work"}</h2>
@@ -260,8 +262,16 @@ export default function Home() {
       <Highlights />
       <section id="contact" className="wrap signOff">
         <div>
-          <span>Nanthish S · Class of 2028</span>
-          <h2>{ta ? "பேசலாமா?" : "Let’s talk."}</h2>
+          <span>Nanthish S · Erode, Tamil Nadu</span>
+          <h2>{ta ? "பேசலாமா?" : "Next stop?"}</h2>
+          <p>
+            {ta
+              ? "வேலை வாய்ப்பு, கல்லூரி நிகழ்ச்சி அல்லது புதிய யோசனை பற்றி எழுதுங்கள்."
+              : "Tell me about a role, a campus event or an idea you’re working on."}
+          </p>
+          <a href="mailto:nanthishvaran17@gmail.com">
+            nanthishvaran17@gmail.com
+          </a>
         </div>
         <div>
           <a className="pill" href="/contact">
@@ -276,10 +286,10 @@ export default function Home() {
             Résumé
           </a>
           <a aria-label="LinkedIn" href={linkedin}>
-            <Linkedin size={20} />
+            <Linkedin size={18} /> LinkedIn
           </a>
           <a aria-label="GitHub" href="https://github.com/nanthishvaran17">
-            <Github size={20} />
+            <Github size={18} /> GitHub
           </a>
         </div>
       </section>
