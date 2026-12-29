@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Film from "./Film";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -113,7 +114,6 @@ export default function Showcase() {
     drag = useRef(false),
     timer = useRef<HTMLDivElement>(null);
   const { story, metric, label, icon: Icon } = editions[current];
-  const words = ta ? editions[current].ta : editions[current].en;
   const running = auto && visible && !hover;
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -192,37 +192,58 @@ export default function Showcase() {
       <div className="wrap opening">
         <div className="voice">
           <div className="byline">
-            <span>
-              <i />
-              Nanthish S
-            </span>
-            <span>Cyber Security · Year III</span>
+            <span lang="ta">வணக்கம்</span>
+            <span>Hello, I’m</span>
           </div>
-          <div
-            className="narrative"
-            key={story.id + ta}
-            lang={ta ? "ta" : "en"}
-          >
-            <h1 aria-label={words.slice(0, 3).join(" ")}>
-              {words.slice(0, 3).map((line, i) => (
-                <span key={line}>
-                  <em style={{ "--order": i } as CSSProperties}>{line}</em>{" "}
-                </span>
-              ))}
-            </h1>
-            <p>{words[3]}</p>
+          <h1 className="wordmark" aria-label="Nanthish S">
+            {"Nanthish S".split("").map((letter, i) => (
+              <span
+                key={i}
+                aria-hidden="true"
+                style={{ "--n": i } as CSSProperties}
+              >
+                {letter === " " ? "\u00a0" : letter}
+              </span>
+            ))}
+            <i aria-hidden="true" />
+            <svg viewBox="0 0 260 31" aria-hidden="true">
+              <path d="M4 24Q107 -4 253 12Q179 12 88 26" pathLength={1} />
+            </svg>
+          </h1>
+          <div className="occupation">
+            Cyber Security student <i /> Full-stack developer
+          </div>
+          {/* Share a grid cell so the longest story reserves room for all three. */}
+          <div className="storySpace">
+            {editions.map((edition, i) => {
+              const words = ta ? edition.ta : edition.en;
+              return (
+                <div
+                  key={edition.story.id + ta}
+                  className={
+                    i === current ? "storyCopy narrative" : "storyCopy"
+                  }
+                  aria-hidden={i !== current}
+                  lang={ta ? "ta" : "en"}
+                >
+                  <h2>{words.slice(0, 3).join(" ")}</h2>
+                  <p>{words[3]}</p>
+                </div>
+              );
+            })}
           </div>
           <div className="row actions">
             <Link className="pill" href={"/labs#" + story.id}>
               {ta ? "செய்து பார்" : "Try this demo"}
               <ArrowDown size={17} />
             </Link>
-            <Link className="pill surface" href="/profile">
-              <BriefcaseBusiness size={17} />
-              Recruiter brief
-            </Link>
+            <Film onOpen={() => play(false)} />
           </div>
           <div className="row connections">
+            <Link href="/profile">
+              <BriefcaseBusiness size={17} />
+              Recruiters
+            </Link>
             <a href="/resume.pdf" download>
               <Download size={16} />
               Résumé
@@ -322,6 +343,28 @@ export default function Showcase() {
               drag.current = false;
             }}
           >
+            <svg aria-hidden="true" className="silkRing" viewBox="0 0 650 520">
+              <defs>
+                <linearGradient id="silk" x1="0" y1="0" x2="1" y2=".6">
+                  <stop stopColor="var(--tint2)" />
+                  <stop offset=".21" stopColor="var(--tint3)" />
+                  <stop offset=".43" stopColor="var(--tone)" />
+                  <stop offset=".64" stopColor="var(--tint)" />
+                  <stop offset=".82" stopColor="var(--tint2)" />
+                  <stop offset="1" stopColor="var(--highlight)" />
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#silk)">
+                {Array.from({ length: 40 }, (_, i) => (
+                  <path
+                    key={i}
+                    d={`M ${30 + i * 1.5} ${285 + i * 2} C -65 ${74 - i * 2} ${360 + i * 3} ${-31 + i * 3} 557 ${174 - i * 2} S ${226 + i * 5} ${558 - i} ${30 + i * 1.5} ${285 + i * 2}Z`}
+                    strokeWidth={i % 4 === 0 ? 2.7 : 1.15}
+                    opacity={0.28 + i / 68}
+                  />
+                ))}
+              </g>
+            </svg>
             <div className="halo" aria-hidden="true">
               <i />
               <i />
