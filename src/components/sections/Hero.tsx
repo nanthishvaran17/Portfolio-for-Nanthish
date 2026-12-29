@@ -1,5 +1,6 @@
 'use client';
 
+import { linkedin } from "@/data/milestones";
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Shield, FileText, ArrowRight, Github, Linkedin, Cpu } from 'lucide-react';
@@ -147,7 +148,7 @@ export default function Hero({ onTriggerMatrix }: HeroProps) {
               <Github className="w-4.5 h-4.5" />
             </a>
             <a
-              href="https://linkedin.com/in/nanthish-s-cybersec" // Placeholder
+              href={linkedin}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playKeyPress()}

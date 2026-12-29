@@ -1,5 +1,6 @@
 'use client';
 
+import { linkedin } from "@/data/milestones";
 import React from 'react';
 import { ArrowUp, Github, Linkedin, Mail, Shield } from 'lucide-react';
 import { playKeyPress } from '@/utils/audio';
@@ -39,7 +40,7 @@ export default function Footer() {
             <Github className="w-4 h-4" />
           </a>
           <a
-            href="https://linkedin.com/in/nanthish-s-cybersec" // Placeholder
+            href={linkedin}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => playKeyPress()}

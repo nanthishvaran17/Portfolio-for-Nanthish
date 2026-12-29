@@ -11,6 +11,7 @@ const categories = [
   "AI & data",
   "Web",
   "Security",
+  "IoT",
 ];
 export default function ProjectLibrary() {
   const [category, select] = useState("All");
@@ -180,6 +181,10 @@ export default function ProjectLibrary() {
                     <Github size={17} />
                     GitHub<span className="sr-only"> for {title}</span>
                     <ArrowUpRight />
+                  </a>
+                ) : group === "IoT" ? (
+                  <a href="/credentials#robotics">
+                    Workshop story <ArrowUpRight />
                   </a>
                 ) : (
                   <a href="/contact">

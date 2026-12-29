@@ -1,3 +1,4 @@
+import {milestones} from "./milestones";
 export interface Skill {
   name: string;
   category: 'programming' | 'security' | 'web' | 'ai' | 'tools';
@@ -186,70 +187,14 @@ export const educationData: Education[] = [
   }
 ];
 
-export const certsData: Certification[] = [
-  {
-    id: 'cisco-cyber',
-    title: 'Cybersecurity Essentials',
-    issuer: 'Cisco Networking Academy',
-    date: 'July 2024',
-    category: 'security',
-    verifyUrl: 'https://www.netacad.com/'
-  },
-  {
-    id: 'google-cyber',
-    title: 'Google Cybersecurity Certificate',
-    issuer: 'Google via Coursera',
-    date: 'Nov 2024',
-    category: 'security',
-    credentialId: 'GCS-947-2856',
-    verifyUrl: 'https://coursera.org/verify/professional-cert/'
-  },
-  {
-    id: 'oracle-java',
-    title: 'Java Programming Course Completion',
-    issuer: 'Oracle Academy',
-    date: 'Feb 2025',
-    category: 'programming'
-  },
-  {
-    id: 'fortinet-fcf',
-    title: 'Fortinet Certified Fundamentals in Cybersecurity',
-    issuer: 'Fortinet Training Academy',
-    date: 'April 2025',
-    category: 'security'
-  }
-];
-
-export const achievementsData: Achievement[] = [
-  {
-    title: 'IEEE Student Branch Secretary',
-    event: 'Nandha Engineering College',
-    date: '2025 - Present',
-    category: 'leadership',
-    description: 'Coordinated webinars, security bootcamps, and membership drives. Promoted networking research within the student body.'
-  },
-  {
-    title: 'First Place - Nandha Hackfest',
-    event: 'Institutional 24hr Hackathon',
-    date: 'Sept 2025',
-    category: 'hackathon',
-    description: 'Built a working prototype of the Career Advisory portal. Praised by jury for integrated gap assessments.'
-  },
-  {
-    title: 'Top 50 - National Cyber Defense CTF',
-    event: 'Cyber Security Capture The Flag',
-    date: 'Jan 2025',
-    category: 'hackathon',
-    description: 'Solved jeopardy-style puzzles in cryptography, reverse engineering, web security, and system binary forensics.'
-  },
-  {
-    title: 'Workshop Organizer: Web Security Basics',
-    event: 'College Tech Symposium',
-    date: 'Feb 2025',
-    category: 'workshop',
-    description: 'Instructed over 120+ first-year students on OWASP top vulnerabilities, password hygiene, and terminal operations.'
-  }
-];
+export const certsData: Certification[] = milestones.filter(m=>m.group==="Learning").map(m=>({
+  id:m.id,title:m.title,issuer:m.issuer,date:m.date,credentialId:m.code,
+  category:["cisco","cs50","forage","microsoft","network"].includes(m.id)?"security":"programming"
+}));
+export const achievementsData: Achievement[] = milestones.filter(m=>m.group!=="Learning").map(m=>({
+  title:m.title,event:m.issuer,date:m.date,description:m.note,
+  category:m.group==="Leadership"?"leadership":m.group==="Events"?"workshop":"academic"
+}));
 
 export const blogsData: BlogPost[] = [
   {

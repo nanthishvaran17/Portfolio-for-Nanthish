@@ -1,4 +1,5 @@
 "use client";
+import { linkedin } from "@/data/milestones";
 import { useState, useRef } from "react";
 import {
   ArrowUpRight,
@@ -20,7 +21,7 @@ import { playKeyPress, playSuccess, playAlert } from "@/utils/audio";
 import "./postcard.css";
 
 const address = "nanthishvaran17@gmail.com";
-const linkedin = "https://www.linkedin.com/in/nanthish-s/";
+
 const github = "https://github.com/nanthishvaran17";
 const vcard =
   "data:text/vcard;charset=utf-8," +

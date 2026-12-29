@@ -1,0 +1,440 @@
+[data-kind="Awards"] {
+  --metal: #ffcc57;
+  --rim: #ad5609;
+  --soft: #fff0cc;
+}
+[data-kind="Leadership"] {
+  --metal: #6cdeed;
+  --rim: #105eaf;
+  --soft: #d8f6ff;
+}
+[data-kind="Learning"] {
+  --metal: #b4a1ff;
+  --rim: #5440c1;
+  --soft: #e9e2ff;
+}
+[data-kind="Events"] {
+  --metal: #68efcc;
+  --rim: #02675e;
+  --soft: #cefff2;
+}
+.home .spotlight {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: center;
+  gap: 4%;
+  padding: 36px 5% 36px 1%;
+  border-radius: 34px;
+  background:
+    radial-gradient(
+      ellipse 53% 120% at 10% 53%,
+      color-mix(in srgb, var(--metal) 44%, transparent),
+      transparent
+    ),
+    var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 54px #263d780d;
+  margin-block: 50px 20px;
+  overflow: hidden;
+}
+.medalArt {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 276px;
+  margin: auto;
+}
+.medalArt:before,
+.medalArt:after {
+  position: absolute;
+  content: "";
+  inset: 6%;
+  border: 1px solid var(--surface);
+  border-radius: 50%;
+  z-index: -1;
+}
+.medalArt:after {
+  inset: -4%;
+  border: 1px dashed color-mix(in srgb, var(--rim) 30%, transparent);
+}
+.medalArt i {
+  background: linear-gradient(
+    90deg,
+    #0e3d96,
+    #316ff0 18%,
+    #1538a4 24% 76%,
+    #386eff 82%,
+    #083187
+  );
+  position: absolute;
+  width: 22%;
+  height: 45%;
+  bottom: 4%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  rotate: 19deg;
+  left: 29%;
+}
+.medalArt i + i {
+  rotate: -19deg;
+  left: 49%;
+}
+.medalArt > div {
+  width: 64%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  bottom: 7%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 40deg,
+    var(--soft),
+    var(--metal),
+    var(--rim),
+    var(--soft),
+    var(--metal),
+    var(--rim),
+    var(--soft)
+  );
+  box-shadow:
+    inset 0 0 0 3px #fff7,
+    0 5px var(--rim),
+    0 21px 24px #683e172d;
+  transform: perspective(520px) rotateY(-14deg) rotateZ(-8deg);
+}
+.medalArt > div:before {
+  position: absolute;
+  content: "";
+  inset: 10%;
+  border-radius: 100%;
+  background: linear-gradient(
+    155deg,
+    var(--soft),
+    var(--metal) 58%,
+    var(--soft)
+  );
+  box-shadow:
+    inset 2px 3px 5px #81461744,
+    0 2px 2px #fffc;
+  outline: 2px dashed var(--soft);
+  outline-offset: 5px;
+}
+.medalArt svg {
+  position: relative;
+  width: 48%;
+  height: 48%;
+  color: var(--rim);
+  filter: drop-shadow(0 2px 1px #fff);
+}
+.winCopy span,
+.badgeTop span {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+.home .winCopy h2 {
+  font-size: clamp(30px, 3.4vw, 44px);
+  margin: 12px 0;
+}
+.winCopy p,
+.awardDialog p {
+  line-height: 1.65;
+  color: var(--muted);
+  font-size: 16px;
+}
+.winCopy {
+  padding-bottom: 26px;
+}
+.turners,
+.awardLinks,
+.awardLinks a,
+.awardLinks button,
+.badgeTop,
+.honorTools,
+.honorTabs,
+.honorTools label,
+.countLine,
+.idLine {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.turners {
+  position: absolute;
+  bottom: 14px;
+  right: 5%;
+  font-size: 13px;
+  font-weight: 650;
+}
+.turners button,
+.awardDialog button,
+.honorTabs button,
+.countLine button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 28px;
+  background: var(--paper);
+  color: var(--primary);
+  transition: transform 0.25s;
+}
+.awardLinks,
+.honorTabs,
+.honorTools {
+  flex-wrap: wrap;
+}
+.awardLinks {
+  margin-top: 14px;
+  gap: 6px 20px;
+}
+.awardLinks a,
+.awardLinks button {
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.awardLinks button,
+.countLine button {
+  display: flex;
+  padding: 0 15px;
+}
+.awardLinks a:first-child {
+  background: var(--primary);
+  color: var(--surface);
+  padding: 10px 16px;
+  border-radius: 28px;
+}
+.honors {
+  margin: 38px auto;
+}
+.honorTools {
+  justify-content: space-between;
+  gap: 16px;
+}
+.honorTools label,
+.honorTabs button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 9px 14px;
+  border-radius: 24px;
+  color: var(--ink);
+}
+.honorTabs button {
+  display: flex;
+  font-weight: 650;
+  font-size: 14px;
+  gap: 7px;
+}
+.honorTabs button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--surface);
+}
+.honorTools label {
+  width: min(310px, 100%);
+}
+.honorTools input {
+  min-width: 0;
+  width: 100%;
+  background: none;
+  font-size: 16px;
+}
+.countLine {
+  margin: 16px 0;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.honorGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 18px;
+}
+.badgeCard,
+.awardDialog > div {
+  padding: 24px;
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      ellipse 55% 80% at 100% 0%,
+      color-mix(in srgb, var(--metal) 22%, transparent),
+      transparent
+    ),
+    var(--surface);
+  border: 1px solid var(--line);
+}
+.badgeCard {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  color: var(--muted);
+  transition:
+    transform 0.28s,
+    box-shadow 0.28s;
+  font-size: 15px;
+}
+.badgeTop {
+  width: 100%;
+  margin-bottom: 18px;
+}
+.badgeTop > svg,
+.badgeTop button {
+  margin-left: auto;
+}
+.badgeTop i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(145deg, var(--soft), var(--metal));
+  color: var(--rim);
+  border-radius: 15px;
+  box-shadow:
+    inset 0 2px 3px white,
+    0 5px 12px #18478815;
+  transition: rotate 0.35s;
+}
+.badgeCard strong {
+  color: var(--ink);
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  line-height: 1.32;
+  margin-bottom: 8px;
+}
+.badgeCard small {
+  margin-top: auto;
+  padding-top: 16px;
+  font-weight: 600;
+}
+.awardDialog {
+  position: fixed;
+  margin: auto;
+  inset: 0;
+  width: min(555px, 92vw);
+  max-height: 88dvh;
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.awardDialog::backdrop {
+  background: #112b5688;
+  backdrop-filter: blur(9px);
+}
+body:has(.awardDialog[open]) {
+  overflow: hidden;
+}
+.folio .awardDialog h2 {
+  font-size: clamp(25px, 3vw, 35px);
+  line-height: 1.2;
+  margin: 12px 0;
+}
+.folio .awardDialog p {
+  font-size: 16px;
+  margin: 16px 0;
+}
+.idLine {
+  justify-content: space-between;
+  background: var(--paper);
+  padding: 12px;
+  border-radius: 16px;
+  font-size: 14px;
+}
+.idLine code {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.awardDialog [role="status"] {
+  font-size: 14px;
+  color: var(--primary);
+  display: block;
+  margin-top: 12px;
+}
+@media (max-width: 760px) {
+  .home .spotlight {
+    display: block;
+    padding: 20px;
+    background:
+      radial-gradient(
+        ellipse 80% 50% at 40% 10%,
+        color-mix(in srgb, var(--metal) 40%, transparent),
+        transparent
+      ),
+      var(--surface);
+  }
+  .medalArt {
+    width: 172px;
+    margin: 0 auto 24px;
+  }
+  .winCopy {
+    padding-bottom: 50px;
+  }
+  .turners {
+    bottom: 12px;
+  }
+  .honorTabs {
+    gap: 6px;
+  }
+  .honorTabs button {
+    padding: 8px 11px;
+  }
+  .awardLinks {
+    gap: 6px 12px;
+  }
+  .awardDialog > div {
+    padding: 17px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes winCard {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
+  }
+  @keyframes medalTurn {
+    from {
+      opacity: 0.2;
+      transform: perspective(520px) rotateY(110deg) rotateZ(-24deg) scale(0.7);
+    }
+  }
+  @keyframes slowCircle {
+    to {
+      rotate: 1turn;
+    }
+  }
+  .medalArt > div {
+    animation: medalTurn 0.82s cubic-bezier(0.16, 0.86, 0.25, 1.22) both;
+  }
+  .medalArt:after {
+    animation: slowCircle 48s linear infinite;
+  }
+  .winCopy > div:first-child,
+  .awardDialog[open],
+  .badgeCard {
+    animation: winCard 0.42s var(--delay, 0s) ease-out backwards;
+  }
+  .badgeCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px #14367814;
+  }
+  .badgeCard:hover i {
+    rotate: -10deg;
+  }
+  .turners button:hover,
+  .honorTabs button:hover {
+    transform: translateY(-2px);
+  }
+  @supports (animation-timeline: view()) {
+    .badgeCard {
+      animation: winCard linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 25%;
+    }
+  }
+}

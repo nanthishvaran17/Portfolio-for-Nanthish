@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
   ArrowRight,
 } from "lucide-react";
+import { milestones } from "@/data/milestones";
 import { projects } from "@/data/projects";
 import { stories } from "@/data/stories";
 import { blogsData } from "@/data/portfolioData";
@@ -19,7 +20,7 @@ const nav = [
   ["Work", "/projects"],
   ["Lab", "/labs"],
   ["Journey", "/journey"],
-  ["Skills", "/credentials"],
+  ["Awards", "/credentials"],
   ["Writing", "/blog"],
   ["Recruiters", "/profile"],
 ];
@@ -45,9 +46,16 @@ const results = [
       ? "resume résumé cv interview internship pdf"
       : title === "Journey"
         ? "IEEE leadership NUX education Dharmapuri"
-        : title === "Skills"
+        : title === "Awards"
           ? "certifications IBM HarvardX NPTEL"
           : "",
+  ]),
+  ["Skills & tools", "/#skills", "Skills", "technical experience"],
+  ...milestones.map((m) => [
+    m.title,
+    "/credentials#" + m.id,
+    m.group,
+    [m.issuer, m.kind, m.date, m.code, "achievement certificate"].join(" "),
   ]),
   ["Contact Nanthish", "/contact", "Contact", "email LinkedIn collaboration"],
   [

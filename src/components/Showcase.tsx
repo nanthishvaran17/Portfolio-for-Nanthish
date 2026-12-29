@@ -1,4 +1,5 @@
 "use client";
+import { linkedin } from "@/data/milestones";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Pocket, Sculpture } from "./Pocket";
 import Film from "./Film";
@@ -316,7 +317,7 @@ export default function Showcase() {
               <Github size={19} />
             </a>
             <a
-              href="https://www.linkedin.com/in/nanthish-s/"
+              href={linkedin}
               aria-label="LinkedIn"
             >
               <Linkedin size={19} />

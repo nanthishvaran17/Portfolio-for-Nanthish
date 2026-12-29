@@ -1,5 +1,6 @@
 'use client';
 
+import { linkedin } from "@/data/milestones";
 import React, { useState, useEffect, useRef } from 'react';
 import { playKeyPress, playEnterPress, playSuccess, playAlert } from '@/utils/audio';
 
@@ -137,7 +138,7 @@ export default function Terminal({ onTriggerMatrix, compact = false }: TerminalP
           { text: 'Connect Channels:', type: 'success' },
           { text: '  Email    : nanthishvaran17@gmail.com', type: 'output' },
           { text: '  GitHub   : github.com/nanthishvaran17', type: 'output' },
-          { text: '  LinkedIn : linkedin.com/in/nanthish-s/', type: 'output' }
+          { text: '  LinkedIn : '+linkedin, type: 'output' }
         );
         break;
       case 'matrix':

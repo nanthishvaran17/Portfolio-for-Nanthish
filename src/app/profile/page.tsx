@@ -1,3 +1,4 @@
+import { linkedin } from "@/data/milestones";
 import { ArrowUpRight, Download, Mail } from "lucide-react";
 import ProfileTools from "./ProfileTools";
 
@@ -51,9 +52,7 @@ export default function Profile() {
             <a href="https://github.com/nanthishvaran17">
               github.com/nanthishvaran17
             </a>
-            <a href="https://www.linkedin.com/in/nanthish-s/">
-              linkedin.com/in/nanthish-s
-            </a>
+            <a href={linkedin}>linkedin.com/in/nanthish-s-7a0a87365</a>
           </div>
         </div>
         <h2>Education & experience</h2>
@@ -86,18 +85,20 @@ export default function Profile() {
         ))}
         <h2>Leadership & recognition</h2>
         <p>
-          <b>IEEE Student Branch Chair</b> · Helped organise six events with
+          <b>IEEE SMC Chapter Chair</b> · Helped organise six events with
           student volunteers and faculty.
         </p>
         <p>
           <b>Innovation Day 2026</b> · First prize in AI for Education for our
           Career & Education Advisor.
         </p>
-        <h2>Coursework & certifications</h2>
+        <h2>
+          <a href="/credentials">Coursework &amp; certifications ↗</a>
+        </h2>
         <p>
-          HarvardX · CS50’s Introduction to Cybersecurity
+          Cisco · Ethical Hacker · HarvardX · CS50 Cybersecurity
           <br />
-          IBM · Python 101 for Data Science
+          IBM · Python 101 · MongoDB · Atlas and Vector Search
           <br />
           NPTEL · Cryptography and Network Security · Renewable Energy
           Engineering

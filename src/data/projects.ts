@@ -134,6 +134,20 @@ export const projects = [
   ],
   [
     "",
+    "PUMS",
+    "IoT",
+    "A monitoring and automation prototype presented at Nandha Engineering College’s two-day IoT workshop.",
+    "IoT · Automation",
+  ],
+  [
+    "",
+    "Robits Automatic Car",
+    "IoT",
+    "An autonomous robotic vehicle I developed and presented during the IoT workshop.",
+    "IoT · Embedded systems",
+  ],
+  [
+    "",
     "Smart E-Waste Exchange",
     "Web",
     "A team concept for listing unused electronics and connecting owners with people who can reuse or recycle them.",

@@ -1,4 +1,5 @@
 "use client";
+import { Highlights } from "@/components/Honors";
 import { useEffect, useState } from "react";
 import {
   Award,
@@ -36,7 +37,7 @@ const experience = [
   ],
   [
     "2026",
-    "IEEE Student Branch Chair",
+    "IEEE SMC Student Chapter Chair",
     "I’ve helped organise six events with student volunteers and faculty, including hands-on workshops at Nandha Engineering College.",
   ],
   [
@@ -104,7 +105,7 @@ export default function Home() {
               <b>{projects.length}</b>Projects showcased
             </span>
           </a>
-          <a href="#achievements">
+          <a href="/credentials#innovation">
             <Award />
             <span>
               <b>1st prize</b>AI for Education
@@ -125,6 +126,7 @@ export default function Home() {
           <a href={github + "/Leetcodeurl-s"}>tracker repository →</a>
         </div>
       </div>
+      <Highlights />
       <Decisions />
       <section className="wrap blockSection" id="projects">
         <span className="kicker">Interactive projects</span>
@@ -163,7 +165,9 @@ export default function Home() {
           </div>
         ))}
         <details id="certifications">
-          <summary>Certifications</summary>
+          <summary>Selected certifications</summary>
+          <a href="/credentials">Browse all awards and credentials →</a>
+          <p>Cisco Networking Academy · Ethical Hacker</p>
           <p>HarvardX · CS50’s Introduction to Cybersecurity</p>
           <p>IBM · Python 101 for Data Science</p>
           <p>NPTEL · Cryptography and Network Security</p>

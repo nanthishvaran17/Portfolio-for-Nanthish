@@ -23,11 +23,11 @@ const entries = [
     "See my internship profile",
   ],
   [
-    "2026 · IEEE",
-    "Leading the student branch",
-    "As Student Branch Chair, I worked with faculty and student volunteers to organise six events. The work involved coordinating people, communicating plans and making technical workshops approachable.",
-    "/contact",
-    "Discuss a workshop",
+    "2026 – 2028 · IEEE",
+    "Chairing the IEEE SMC student chapter",
+    "As Chair of the IEEE Systems, Man, and Cybernetics Society student chapter, I worked with faculty and student volunteers to organise six events. The work involved coordinating people, communicating plans and making technical workshops approachable.",
+    "/credentials#smc",
+    "View chapter role",
   ],
   [
     "2026 · Engineering",

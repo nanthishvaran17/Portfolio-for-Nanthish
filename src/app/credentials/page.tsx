@@ -1,57 +1,24 @@
-import Link from "next/link";
-export const metadata = { title: "Skills & learning | Nanthish S" };
-const courses = [
-  [
-    "HarvardX",
-    "CS50’s Introduction to Cybersecurity",
-    "Access control and privacy",
-    "/projects/cybertrack-nexus",
-    "Explore role-based access",
-  ],
-  [
-    "IBM",
-    "Python 101 for Data Science",
-    "Python and data handling",
-    "/projects?find=Python#library",
-    "Find Python projects",
-  ],
-  [
-    "NPTEL",
-    "Cryptography and Network Security",
-    "Network security fundamentals",
-    "/blog/demystifying-jwt-security",
-    "Read my notes on web tokens",
-  ],
-  [
-    "NPTEL",
-    "Renewable Energy Engineering",
-    "Solar, wind and biomass energy systems",
-    "/projects?find=Solar#library",
-    "View the solar UI concept",
-  ],
-];
+import Honors from "@/components/Honors";
+import { linkedin } from "@/data/milestones";
+export const metadata = {
+  title: "Awards, leadership & credentials | Nanthish S",
+  description:
+    "Explore my team awards, IEEE work, technical courses, projects and competitions.",
+};
 export default function Credentials() {
   return (
     <main className="folio wrap">
-      <span className="kicker">Skills & learning</span>
-      <h1>What I’ve studied.</h1>
+      <span className="kicker">Nanthish S · Selected milestones</span>
+      <h1>Awards & learning.</h1>
       <p>
-        Coursework and certifications from my résumé, paired with related work
-        you can explore.
+        Explore my team projects, coursework and IEEE chapter work. Open a card
+        for dates, credential IDs where available and related projects.
       </p>
-      <div className="history">
-        {courses.map(([issuer, title, topic, path, label]) => (
-          <article key={title}>
-            <strong>{issuer}</strong>
-            <div>
-              <h2>{title}</h2>
-              <p>{topic}</p>
-              <Link href={path}>{label} →</Link>
-            </div>
-          </article>
-        ))}
-      </div>
-      <a className="nextStory" href="/resume.pdf">
+      <Honors />
+      <a className="nextStory" href={linkedin}>
+        My LinkedIn profile ↗
+      </a>
+      <a className="back" href="/resume.pdf">
         Open original résumé ↗
       </a>
     </main>
