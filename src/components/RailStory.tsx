@@ -296,22 +296,18 @@ export default function RailStory({
     }
   }
   useEffect(() => {
-    const observer = new IntersectionObserver(([e]) => show(e.isIntersecting), {
-      threshold: 0.12,
-    });
+    const observer = new IntersectionObserver(
+      ([e]) => show(e.intersectionRatio >= 0.32),
+      {
+        threshold: 0.32,
+      },
+    );
     observer.observe(box.current!);
     return () => observer.disconnect();
   }, []);
   useEffect(() => {
     if (clock.current < run) play(!paused);
   }, [paused]);
-  useEffect(() => {
-    document
-      .querySelectorAll<SVGElement>(".journeyTrain")
-      .forEach((el) =>
-        el.getAnimations().forEach((a) => a.updatePlaybackRate(speed)),
-      );
-  }, [speed, paused]);
   useEffect(() => {
     if (!playing || !visible) return;
     let last = performance.now(),
@@ -370,7 +366,24 @@ export default function RailStory({
               </button>
             ))}
           </div>
-          <a href="/journey">Nanthish S ↗</a>
+          <a
+            href={
+              [
+                "/journey",
+                "/projects/mestri-ledger",
+                "/projects/contest-tracker",
+              ][stop]
+            }
+          >
+            {
+              [
+                ta ? "என் கதை" : "My roots",
+                ta ? "மேஸ்திரி" : "Mestri Ledger",
+                ta ? "டிராக்கர்" : "Tracker",
+              ][stop]
+            }{" "}
+            ↗
+          </a>
         </div>
         <div className="railStops">
           {stops.map((s, i) => (

@@ -94,8 +94,8 @@ export default function Home() {
           </h1>
           <p>
             {ta
-              ? "நான் சைபர் பாதுகாப்பு படிக்கிறேன். யாருக்கு உதவி தேவை என்பதை ஆசிரியர்கள் அறியவும், தங்கள் கூலியைத் தொழிலாளர்கள் சரிபார்க்கவும் செயலிகள் உருவாக்குகிறேன்."
-              : "I’m a cybersecurity student. My code helps teachers spot who needs support and workers check what they’re owed."}
+              ? "தருமபுரியில் விவசாயியின் மகனாக வளர்ந்தேன். இப்போது ஈரோட்டில் சைபர் பாதுகாப்பு படிக்கிறேன். என் மக்களுக்காகச் செயலிகள் உருவாக்குகிறேன்."
+              : "I grew up in Dharmapuri, the son of a farmer. Now I study cybersecurity in Erode and build tools for my community."}
           </p>
           <div className="valleyActions">
             <a className="pill" href="#projects">
@@ -130,7 +130,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <RailStory ta={ta} paused={paused} />
       <section id="projects" className="wrap workGallery">
         <div className="spread">
           <h2>{ta ? "என் படைப்புகள்" : "Selected work"}</h2>
@@ -228,6 +227,34 @@ export default function Home() {
                   <ArrowUpRight size={19} />
                 </a>
                 <p>{copy[i][ta ? 2 : 1]}</p>
+                <details className="reason">
+                  <summary>
+                    {ta ? "ஏன் இப்படி?" : "Why I built it this way"}
+                  </summary>
+                  <p>
+                    {
+                      (ta
+                        ? [
+                            "ஒரு மாணவரின் வழிகாட்டி எழுதிய குறிப்பை மற்றவர்கள் பார்க்க வேண்டியதில்லை. பொறுப்புக்கு ஏற்ப தகவலைக் காட்டுகிறேன்.",
+                            "முன்பணம் போக இன்னும் எவ்வளவு தர வேண்டும்? அந்தத் தொகையைத் தமிழில் கேட்கலாம்.",
+                            "போட்டி முடிவு வரவில்லை என்றால் மாணவர் பங்கேற்கவில்லை என்று அர்த்தமில்லை. உறுதி செய்யும் வரை காத்திருக்கிறோம்.",
+                          ]
+                        : [
+                            "A mentor’s note belongs in a conversation with a student. I made the dashboard check who’s signed in before showing that note.",
+                            "After six shifts and an advance, how much is still due? I made the ledger read the balance aloud in Tamil so everyone can check it together.",
+                            "If a contest result arrives late, a student could be marked absent by mistake. I added a pending state so faculty can check before deciding.",
+                          ])[i]
+                    }
+                  </p>
+                  <a
+                    href={
+                      "https://github.com/nanthishvaran17/" +
+                      ["cybertrack-nexus", "Mestri-Ledger", "Leetcodeurl-s"][i]
+                    }
+                  >
+                    <Github size={16} /> {ta ? "குறியீடு" : "View source"} ↗
+                  </a>
+                </details>
               </article>
             );
           })}
@@ -259,6 +286,7 @@ export default function Home() {
           />
         </dialog>
       </section>
+      <RailStory ta={ta} paused={paused} />
       <Highlights />
       <section id="contact" className="wrap signOff">
         <div>

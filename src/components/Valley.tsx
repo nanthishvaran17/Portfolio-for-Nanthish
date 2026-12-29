@@ -97,22 +97,6 @@ export default memo(function Valley() {
               <circle r="4" />
             </g>
           </g>
-          <g id="coach">
-            <rect width="101" height="24" rx="4" fill="#fff1ce" />
-            <path fill="#ea5c34" d="M0 2V0H101V2ZM0 17H101V23H0Z" />
-            <path fill="#153b59" d="M2 23H99V27H2Z" />
-            {Array.from({ length: 9 }, (_, i) => (
-              <rect
-                key={i}
-                x={6 + 10.2 * i}
-                y="6"
-                width="7"
-                height="8"
-                rx="1.4"
-                fill="var(--window)"
-              />
-            ))}
-          </g>
           <g id="bird">
             <path
               d="M0 0Q7 -2 14 6Q17 -3 27 -6"
@@ -240,7 +224,7 @@ export default memo(function Valley() {
             )}
           </g>
         ))}
-        <path fill="url(#river)" d="M481 606 Q786 585 1165 604L1352 740H326Z" />
+        <path fill="url(#river)" d="M451 610 Q786 584 1165 605L1352 740H326Z" />
         {line(27, 62).map((r, i) => (
           <path
             key={i}
@@ -251,28 +235,6 @@ export default memo(function Valley() {
             d={"M" + (415 + r * 760) + " " + (607 + i * 2) + "h" + r * 68}
           />
         ))}
-        <g fill="var(--bridge)">
-          <path d="M0 593H1600V603H0Z" />
-          {Array.from({ length: 15 }, (_, i) => (
-            <path
-              key={i}
-              transform={"translate(" + i * 110 + " 602)"}
-              d="M0 0H110V64H103Q101 10 55 10Q9 10 7 64H0Z"
-            />
-          ))}
-        </g>
-        <g className="journeyTrain">
-          {[-4, -3, -2, -1, 0, 1, 2, 3].map((i) => (
-            <use key={i} href="#coach" x={i * 103} y="566" />
-          ))}
-          <path fill="#ec532a" d="M411 566H458Q478 567 494 590H411Z" />
-          <path fill="#ffe6ae" d="M411 581H487L490 585H411Z" />
-          <path
-            fill="#18335a"
-            d="M444 570H468L479 579H444ZM412 590H494V593H412Z"
-          />
-          <circle cx="488" cy="585" r="3" fill="#fffae1" />
-        </g>
         <g fill="var(--front)">
           <path
             d={ridge(
@@ -322,6 +284,104 @@ export default memo(function Valley() {
           )}
           fill="var(--near)"
         />
+      </svg>
+      <svg
+        className="kiteScene"
+        viewBox="0 0 510 250"
+        preserveAspectRatio="xMidYMax meet"
+        fill="var(--near)"
+      >
+        <defs>
+          <radialGradient id="sunGlow">
+            <stop stopColor="#ffdd94" stopOpacity=".78" />
+            <stop offset="1" stopColor="#ffb663" stopOpacity="0" />
+          </radialGradient>
+          <g id="tuft">
+            <path d="M0 0q-2-12-10-19Q-3-16 1-8l-2-19Q3-20 3-9q5-10 14-12Q6-13 5 0Z" />
+          </g>
+        </defs>
+        <ellipse cx="260" cy="203" rx="151" ry="73" fill="url(#sunGlow)" />
+        <g className="kiteSway">
+          <path
+            d="M280 170Q347 155 389 50"
+            stroke="#612e38"
+            strokeWidth="1.2"
+            fill="none"
+          />
+          <g transform="translate(390 48) rotate(21)">
+            <path fill="#fc542e" d="M0-30 28-5 0 32-28-5Z" />
+            <path fill="#ffbf42" d="M0-30 0-4-28-5ZM0-4 28-5 0 32Z" />
+            <path
+              d="M0-30V32M-28-5Q0-12 28-5"
+              fill="none"
+              stroke="#a83d2d"
+              strokeWidth="1"
+            />
+            <path fill="#ec4521" d="M0 30l-7 10h14Z" />
+            <g className="ribbon">
+              <path
+                d="M0 39c-9 22 18 26 7 51"
+                fill="none"
+                stroke="#c74027"
+                strokeWidth="1.6"
+              />
+              <path
+                fill="#f84827"
+                d="M-9 51l17 4-2-8-12 11M2 70l14 8v-9L3 78M0 86l13 9-12 1Z"
+              />
+            </g>
+          </g>
+        </g>
+        {/* Father in a veshti, with a towel over one shoulder. */}
+        <g transform="translate(212 226)">
+          <path d="M-10-84l2-11q-6-6-5-17 0-14 16-13 12 0 12 12l4 7-4 1q1 10-9 9l1 8 10 7-4 35h-31l-1-34Z" />
+          <path d="M-15-112q-5-23 19-17l13 7-1 7q-16-6-31 3l-5 14-4-5Z" />
+          <path fill="#f9b565" d="M-15-116q8-8 30-2-17-2-30 4Z" />
+          <path d="M-14-53l27-1 8 44-38 1Z" />
+          <path
+            d="M-14-80l-7 23 2 23M11-79l12 22 17 7M-8-11l-2 12h10m12-12L14 1h9"
+            fill="none"
+            stroke="var(--near)"
+            strokeWidth="7"
+            strokeLinecap="round"
+          />
+          <path fill="#f68a47" d="M-12-88l8-2-4 41-9 6Z" />
+          <path fill="#fdd796" d="M-16-16l35-2v2l-35 2ZM6-53l-1 37-2-33Z" />
+        </g>
+        <g transform="translate(261 226)">
+          <path d="M-13-72q-5-8 0-14l-4-3 7-1-1-4 8 1q5-5 13 1l5-1-1 6 4 3-5 2q0 11-9 13v4l7 5 3 29-25 1 1-27 7-6v-6Z" />
+          <path d="M-11-34l25 1 4 16H6l-4-9-3 9h-12Z" />
+          <path
+            d="M-7-18l-4 19h7m16-19 4 19h7M-6-57l-5 12 17 5m1-18 10 7 9-11"
+            stroke="var(--near)"
+            strokeWidth="6"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path
+            fill="#fb7641"
+            d="M-6-64l13-2 6 6-3 7-4-3-1 20-16 1 2-15-5-2Z"
+          />
+        </g>
+        <path d="M0 250Q136 225 200 224T510 250Z" />
+        {[116, 129, 144, 170, 288, 299, 352, 365, 394].map((x, i) => (
+          <use
+            key={x}
+            href="#tuft"
+            transform={`translate(${x} ${227 + Math.abs(x - 228) * 0.09}) scale(${0.38 + (i % 4) * 0.17})`}
+          />
+        ))}
+        {line(22, 24).map((v, i) => (
+          <circle
+            key={i}
+            className="firefly"
+            fill="#ffed91"
+            cx={10 + v * 488}
+            cy={155 + ((i * 37) % 90)}
+            r={1 + (i % 3) * 0.65}
+            style={{ animationDelay: -v * 6 + "s" }}
+          />
+        ))}
       </svg>
     </div>
   );

@@ -200,12 +200,6 @@
 .stationBar :is(button, a):hover {
   background: #345778;
 }
-.journeyTrain {
-  transform: translateX(530px);
-}
-.valleyHero .journeyTrain {
-  animation: railway 38s -15.8s linear infinite !important;
-}
 .valleyHero .rotor {
   animation: turbine 12s linear infinite !important;
   transform-origin: 0 -105px;
@@ -220,19 +214,11 @@
 .valleyHero .wisps {
   animation: drift 20s ease-in-out infinite alternate !important;
 }
-.valleyHero[data-paused="true"] .journeyTrain,
+.valleyHero[data-paused="true"] .kiteScene *,
 .valleyHero[data-paused="true"] .flock,
 .valleyHero[data-paused="true"] .wisps,
 .valleyHero[data-paused="true"] .rotor {
   animation-play-state: paused !important;
-}
-@keyframes railway {
-  from {
-    transform: translateX(-500px);
-  }
-  to {
-    transform: translateX(2020px);
-  }
 }
 @keyframes turbine {
   to {
@@ -1095,5 +1081,125 @@ body:has(.trial[open]) {
   .rControls {
     gap: 4px;
     padding-inline: 8px;
+  }
+}
+.kiteScene {
+  position: absolute;
+  inset: auto 0 10%;
+  height: 36%;
+  width: 100%;
+  overflow: visible;
+}
+.valley:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 13.8%;
+  background: var(--near);
+  clip-path: ellipse(65% 100% at 50% 100%);
+}
+.kiteScene {
+  z-index: 1;
+}
+.kiteSway {
+  transform-origin: 280px 170px;
+  animation: kiteFlight 6s ease-in-out infinite alternate;
+}
+.ribbon {
+  transform-origin: 0 39px;
+  animation: kiteTail 1.8s ease-in-out infinite alternate;
+}
+.firefly {
+  opacity: 0.2;
+  animation: glimmer 4.8s linear infinite;
+}
+@keyframes kiteFlight {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(11deg);
+  }
+}
+@keyframes kiteTail {
+  from {
+    transform: rotate(8deg);
+  }
+  to {
+    transform: rotate(-39deg);
+  }
+}
+@keyframes glimmer {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.94;
+  }
+  to {
+    transform: translate(20px, -40px);
+  }
+}
+.valleyHero[data-paused="false"] .kiteSway {
+  animation: kiteFlight 6s ease-in-out infinite alternate !important;
+}
+.reason {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.reason summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  list-style: none;
+}
+.reason summary::-webkit-details-marker {
+  display: none;
+}
+.reason summary:after {
+  content: "+";
+  font-size: 22px;
+  color: var(--primary);
+  transition: rotate 0.3s;
+}
+.reason[open] summary:after {
+  rotate: 45deg;
+}
+.reason[open] p {
+  animation: arrive 0.4s ease;
+}
+.reason a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  min-height: 44px;
+  font-weight: 650;
+}
+.designs {
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .kiteScene {
+    bottom: 12%;
+    height: 34%;
+  }
+  .valley:after {
+    height: 15.5%;
+  }
+  .rControls a {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+}
+@media (max-height: 690px) and (min-width: 761px) {
+  .kiteScene {
+    height: 32%;
   }
 }
