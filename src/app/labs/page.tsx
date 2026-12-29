@@ -1,3 +1,4 @@
+import Decisions from "@/components/Decisions";
 import ProjectLab from "@/components/ProjectLab";
 export const metadata = { title: "Student lab | Nanthish S" };
 export default function Lab() {
@@ -16,6 +17,7 @@ export default function Lab() {
       <section className="blockSection" id="projects">
         <ProjectLab />
       </section>
+      <Decisions />
       <a className="nextStory" href="/projects">
         Explore the project code and case studies →
       </a>

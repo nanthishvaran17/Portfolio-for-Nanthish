@@ -1,0 +1,659 @@
+.valleyHero {
+  height: clamp(650px, calc(96svh - 72px), 920px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --land0: #e9ae95;
+  --land1: #c5878b;
+  --land2: #987699;
+  --land3: #68679a;
+  --land4: #474f80;
+  --front: #223c62;
+  --near: #132b4c;
+  --bridge: #203450;
+  --mist: #ffdaa4;
+  --water: #ff9970;
+  --wall: #ffe5b7;
+  --light: #944f41;
+  --tile: #bd5443;
+  --window: #12415c;
+  --farInk: #755770;
+  --letter: #112f52;
+  --flare: #e55c33;
+}
+.valley,
+.heavens,
+.terrain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.valley {
+  z-index: -1;
+}
+.heavens {
+  background:
+    radial-gradient(ellipse 60% 67% at 53% 31%, #fffcf7bd, transparent),
+    linear-gradient(#b7e3fa, #ffefda 40%, #ffc28c 68%, #ffe5b6);
+}
+.orb {
+  position: absolute;
+  top: 40%;
+  left: 76%;
+  width: clamp(104px, 12vw, 185px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#fffef3, #ffdf8c);
+  box-shadow:
+    0 0 60px #ffd16faa,
+    0 0 120px #ffaf5177;
+}
+.starField {
+  opacity: 0;
+}
+[data-theme="dark"] .valleyHero {
+  --land0: #685a99;
+  --land1: #554d8a;
+  --land2: #404680;
+  --land3: #2e4070;
+  --land4: #20355f;
+  --front: #11284a;
+  --near: #0d1f3d;
+  --bridge: #101d38;
+  --mist: #89bde9;
+  --water: #464fac;
+  --wall: #5c5888;
+  --light: #ffe09e;
+  --tile: #2f365e;
+  --window: #ffda95;
+  --farInk: #68619e;
+  --letter: #f5faff;
+  --flare: #ffbd76;
+}
+[data-theme="dark"] .heavens {
+  background: linear-gradient(#112651, #314c8c 35%, #b476a5 60%, #fbab78 83%);
+}
+[data-theme="dark"] .starField {
+  opacity: 0.87;
+}
+[data-theme="dark"] .orb {
+  background: #fbfaff;
+  box-shadow: 0 0 65px #b0d4ff97;
+}
+[data-theme="dark"] .wisps {
+  opacity: 0.15;
+}
+.valleyHero .welcome {
+  color: var(--letter);
+  text-align: center;
+  padding-top: clamp(54px, 9svh, 105px);
+  margin: auto;
+  width: 94%;
+  position: relative;
+}
+.salute,
+.valleyActions,
+.stationBar,
+.stationBar a,
+.stationBar div,
+.stationBar button,
+.spread,
+.spread a,
+.design > a,
+.tryNow,
+.studioStrip,
+.signOff,
+.signOff > div:last-child,
+.signOff a,
+.secret,
+.payPrint div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.salute {
+  font-size: 18px;
+  justify-content: center;
+  font-weight: 650;
+  gap: 14px;
+}
+.salute i {
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+.home .welcome h1 {
+  color: var(--letter);
+  font-size: clamp(80px, min(11.3vw, 16svh), 175px);
+  font-weight: 800;
+  line-height: 1.09;
+  letter-spacing: -0.063em;
+  margin: 10px 0 22px;
+  padding-right: 0.05em;
+}
+.home .welcome h1 span {
+  color: var(--flare);
+}
+.welcome > p {
+  max-width: 570px;
+  width: 89%;
+  font-size: clamp(17px, 1.55vw, 22px);
+  font-weight: 500;
+  line-height: 1.52;
+  letter-spacing: -0.019em;
+  text-wrap: balance;
+  margin: 0 auto;
+}
+.welcome[lang="ta"] > p {
+  font-size: clamp(14px, 1.3vw, 18px);
+  line-height: 1.7;
+}
+.valleyActions {
+  justify-content: center;
+  gap: 14px;
+  margin-top: 25px;
+}
+.valleyActions > a {
+  background: #163555;
+  color: #fff;
+  box-shadow: 0 9px 22px #233f6c24;
+}
+.valleyActions .watch {
+  background: #ffffffd9;
+  color: #162e51;
+}
+.valleyActions .watch small {
+  color: #415070;
+}
+.valleyActions .watch span {
+  background: #e1efff;
+  color: #16488c;
+}
+.stationBar {
+  position: absolute;
+  inset: auto 0 24px;
+  justify-content: space-between;
+  color: white;
+}
+.stationBar a,
+.stationBar button {
+  justify-content: center;
+  background: #10274899;
+  backdrop-filter: blur(16px);
+  border: 1px solid #ffffff40;
+  border-radius: 35px;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.stationBar a,
+.stationBar button:first-child {
+  padding-inline: 16px;
+}
+.stationBar i {
+  width: 45px;
+  border-top: 1px dashed white;
+}
+.stationBar :is(button, a):hover {
+  background: #345778;
+}
+.journeyTrain {
+  transform: translateX(530px);
+}
+.valleyHero .journeyTrain {
+  animation: railway 24s -11.75s linear infinite !important;
+}
+.valleyHero .rotor {
+  animation: turbine 12s linear infinite !important;
+  transform-origin: 0 -105px;
+}
+.rotor {
+  translate: 0 -105px;
+  transform-origin: 0 0 !important;
+}
+.valleyHero .flock {
+  animation: soar 12s ease-in-out infinite alternate !important;
+}
+.valleyHero .wisps {
+  animation: drift 20s ease-in-out infinite alternate !important;
+}
+.valleyHero[data-paused="true"] .journeyTrain,
+.valleyHero[data-paused="true"] .flock,
+.valleyHero[data-paused="true"] .wisps,
+.valleyHero[data-paused="true"] .rotor {
+  animation-play-state: paused !important;
+}
+@keyframes railway {
+  from {
+    transform: translateX(-500px);
+  }
+  to {
+    transform: translateX(1605px);
+  }
+}
+@keyframes turbine {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes soar {
+  to {
+    transform: translate(85px, -46px) rotate(4deg);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(90px);
+  }
+}
+.workGallery {
+  padding-top: clamp(55px, 6vw, 96px);
+}
+.spread,
+.signOff {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.spread a,
+.signOff a {
+  font-size: 15px;
+  font-weight: 650;
+  min-height: 44px;
+}
+.spread a {
+  color: var(--primary);
+}
+.designs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 34px 0 45px;
+}
+.design {
+  min-width: 0;
+}
+.design > a {
+  margin-top: 17px;
+  justify-content: space-between;
+  font-size: clamp(18px, 1.6vw, 23px);
+  letter-spacing: -0.04em;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.design > a:hover,
+.signOff a:not(.pill):hover {
+  color: var(--primary);
+}
+.design p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 10px 0;
+  color: var(--muted);
+}
+.cover {
+  width: 100%;
+  aspect-ratio: 1/1.03;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #94ddde, #2467d2);
+  isolation: isolate;
+  color: #14355c;
+  container-type: inline-size;
+}
+.cover:before {
+  content: "";
+  position: absolute;
+  width: 80%;
+  aspect-ratio: 1;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1px solid #ffffff6b;
+  box-shadow:
+    0 0 0 24px #ffffff16,
+    0 0 0 56px #ffffff12,
+    0 0 0 88px #ffffff0e;
+}
+.design[data-id="2"] .cover {
+  background: linear-gradient(148deg, #63dac3, #097c84);
+}
+.design[data-id="1"] .cover {
+  background: linear-gradient(135deg, #ffca86, #e97861);
+}
+.sequence,
+.tryNow,
+.secret {
+  position: absolute;
+  font-weight: 700;
+}
+.sequence {
+  top: 6%;
+  left: 7%;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+.tryNow {
+  bottom: 6%;
+  right: 6%;
+  border-radius: 26px;
+  font-size: 14px;
+  background: #163555;
+  color: white;
+  padding: 12px 16px;
+  box-shadow: 0 7px 18px #10294f35;
+}
+.cover img {
+  width: 58%;
+  position: absolute;
+  top: 13%;
+  rotate: 12deg;
+  border: 5px solid #e7edff;
+  border-radius: 14% / 7%;
+  box-shadow: 0 24px 42px #13274352;
+}
+.chartPrint,
+.payPrint,
+.secret {
+  background: #fff;
+  padding: 7cqw;
+  border-radius: 6cqw;
+  box-shadow: 0 20px 36px #1a366333;
+  text-align: left;
+}
+.chartPrint,
+.payPrint {
+  width: 76%;
+  rotate: -7deg;
+  display: grid;
+}
+.chartPrint small {
+  font-size: 3cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.chartPrint b,
+.payPrint b {
+  font-size: 12cqw;
+  letter-spacing: -0.06em;
+  line-height: 1.3;
+}
+.chartPrint em {
+  font-style: normal;
+  font-size: 5cqw;
+  color: #486278;
+  letter-spacing: -0.03em;
+}
+.chartPrint span,
+.payPrint span {
+  font-size: 4cqw;
+  font-weight: 650;
+}
+.chartPrint div {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 1.3cqw;
+  margin-top: 4cqw;
+}
+.chartPrint i {
+  border-radius: 1cqw;
+  aspect-ratio: 1;
+  background: #009586;
+}
+.chartPrint i:nth-child(n + 49) {
+  background: #cccfe0;
+}
+.chartPrint i:nth-child(n + 59) {
+  background: #eeac42;
+}
+.secret {
+  left: 5%;
+  bottom: 32%;
+  padding: 3cqw 4cqw;
+  font-size: 4cqw;
+  border-radius: 4cqw;
+}
+.payPrint {
+  rotate: 6deg;
+}
+.payPrint div {
+  margin-top: 3cqw;
+  gap: 1.3cqw;
+  color: #bb4b22;
+}
+.payPrint i {
+  background: currentColor;
+  width: 1.5cqw;
+  border-radius: 5px;
+}
+.studioStrip {
+  font-weight: 650;
+  gap: 18px;
+  padding: 8px 24px 8px 13px;
+  border-radius: 20px;
+  color: var(--ink);
+  background: linear-gradient(115deg, var(--haze), var(--surface));
+  border: 1px solid var(--line);
+}
+.studioStrip span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.studioStrip svg {
+  margin-left: auto;
+}
+.trial {
+  width: min(94vw, 470px);
+  max-height: 92dvh;
+  margin: auto;
+  background: transparent;
+  overflow-y: auto;
+  padding: 9px;
+  border-radius: 34px;
+  color: var(--ink);
+  --tone: var(--primary);
+}
+.trial::backdrop {
+  background: #122e5688;
+  backdrop-filter: blur(15px);
+}
+body:has(.trial[open]) {
+  overflow: hidden;
+}
+.signOff {
+  margin: 75px auto;
+  gap: 26px;
+}
+.signOff > div:last-child {
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.signOff span {
+  color: var(--muted);
+}
+.signOff h2 {
+  margin-top: 10px;
+}
+@media (max-width: 1000px) {
+  .terrain {
+    width: 116%;
+    left: -8%;
+  }
+  .orb {
+    left: 80%;
+  }
+  .designs {
+    gap: 15px;
+  }
+  .design p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .valleyHero {
+    height: clamp(660px, calc(95svh - 64px), 820px);
+  }
+  .terrain {
+    width: 165%;
+    left: -32.5%;
+    height: 78%;
+    top: auto;
+  }
+  .valleyHero .welcome {
+    padding-top: clamp(42px, 7svh, 80px);
+  }
+  .home .welcome h1 {
+    font-size: clamp(47px, 15.7vw, 98px);
+    margin: 14px 0 18px;
+  }
+  .salute {
+    font-size: 15px;
+  }
+  .welcome > p {
+    font-size: 17px;
+    max-width: 440px;
+  }
+  .orb {
+    top: 52%;
+    left: 71%;
+    width: 22vw;
+  }
+  .valleyActions {
+    gap: 9px;
+    margin-top: 20px;
+  }
+  .valleyActions .pill {
+    font-size: 14px;
+    padding: 13px 15px;
+  }
+  .stationBar {
+    width: 94%;
+    bottom: 16px;
+  }
+  .stationBar a,
+  .stationBar button {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .stationBar a,
+  .stationBar button:first-child {
+    padding-inline: 10px;
+  }
+  .stationBar i {
+    width: 18px;
+  }
+  .stationBar div {
+    gap: 5px;
+  }
+  .designs {
+    grid-template-columns: 1fr;
+    margin: 22px 0;
+    gap: 34px;
+  }
+  .cover {
+    aspect-ratio: 1.25;
+    max-height: 380px;
+  }
+  .chartPrint,
+  .payPrint {
+    width: 66%;
+    padding: 5cqw;
+  }
+  .chartPrint div {
+    gap: 1cqw;
+  }
+  .chartPrint b,
+  .payPrint b {
+    font-size: 10cqw;
+  }
+  .cover img {
+    width: 48%;
+  }
+  .studioStrip span {
+    display: none;
+  }
+  .signOff {
+    margin: 42px auto;
+  }
+}
+@media (max-width: 370px) {
+  .stationBar a svg:last-child,
+  .stationBar i {
+    display: none;
+  }
+  .stationBar a i + svg {
+    display: none;
+  }
+  .stationBar a {
+    font-size: 11px;
+  }
+  .stationBar i {
+    display: block;
+    width: 8px;
+  }
+  .valleyActions .pill {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .welcome > p {
+    font-size: 15px;
+  }
+  .valleyActions .watch {
+    padding-inline: 9px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arrive {
+    from {
+      opacity: 0.4;
+      transform: translateY(18px);
+      filter: blur(6px);
+    }
+  }
+  @keyframes wavePay {
+    to {
+      transform: scaleY(0.3);
+    }
+  }
+  .welcome h1,
+  .welcome > p,
+  .valleyActions,
+  .salute {
+    animation: arrive 0.85s cubic-bezier(0.16, 0.78, 0.25, 1) backwards;
+  }
+  .welcome > p {
+    animation-delay: 0.14s;
+  }
+  .valleyActions {
+    animation-delay: 0.25s;
+  }
+  .cover :is(img, .secret, .chartPrint, .payPrint, .tryNow),
+  .studioStrip img {
+    transition: transform 0.48s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  .cover:hover :is(.chartPrint, .payPrint, img) {
+    transform: scale(1.07) rotate(-3deg);
+  }
+  .cover:hover .secret,
+  .studioStrip:hover img {
+    transform: translateY(-7px) rotate(-8deg);
+  }
+  .cover:hover .payPrint i {
+    animation: wavePay 0.52s ease-in-out infinite alternate;
+  }
+  .cover:hover .tryNow {
+    transform: translateY(-4px);
+  }
+  @supports (animation-timeline: view()) {
+    .design {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}

@@ -44,7 +44,13 @@ const frames = [
   },
 ];
 const lengthMs = 5000;
-export default function Film({ onOpen }: { onOpen: () => void }) {
+export default function Film({
+  onOpen,
+  ta = false,
+}: {
+  onOpen: () => void;
+  ta?: boolean;
+}) {
   const modal = useRef<HTMLDialogElement>(null),
     bar = useRef<HTMLDivElement>(null),
     elapsed = useRef(0);
@@ -107,7 +113,7 @@ export default function Film({ onOpen }: { onOpen: () => void }) {
         <span>
           <Play size={14} fill="currentColor" />
         </span>
-        Watch intro <small>0:20</small>
+        {ta ? "அறிமுகம்" : "Watch intro"} <small>0:20</small>
       </button>
       <dialog
         className="film"

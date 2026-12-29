@@ -25,6 +25,7 @@ const nav = [
   ["Recruiters", "/profile"],
 ];
 const results = [
+  ["Interactive studio","/studio","Explore","3D projects terminal skills apps"],
   [
     "Engineering replay",
     "/systems",
@@ -33,7 +34,7 @@ const results = [
   ],
   [
     "Inside my notebook",
-    "/#thinking",
+    "/labs#thinking",
     "Interactive",
     "thinking decisions attendance privacy wages",
   ],
@@ -50,7 +51,7 @@ const results = [
           ? "certifications IBM HarvardX NPTEL"
           : "",
   ]),
-  ["Skills & tools", "/#skills", "Skills", "technical experience"],
+  ["Skills & tools", "/studio#skills", "Skills", "technical experience"],
   ...milestones.map((m) => [
     m.title,
     "/credentials#" + m.id,

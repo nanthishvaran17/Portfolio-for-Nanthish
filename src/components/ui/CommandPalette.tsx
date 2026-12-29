@@ -90,6 +90,8 @@ export default function CommandPalette({ onTriggerMatrix, onToggleSound }: Comma
   ];
 
   const scrollToSection = (id: string) => {
+    const routes: Record<string,string>={about:'/journey',education:'/journey',achievements:'/credentials',certifications:'/credentials',projects:'/projects'};
+    if(routes[id]){window.location.assign(routes[id]);return;}
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });

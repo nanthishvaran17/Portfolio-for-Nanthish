@@ -1,228 +1,257 @@
 "use client";
-import { Highlights } from "@/components/Honors";
-import { useEffect, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import {
-  Award,
-  Users,
-  Layers,
-  GraduationCap,
-  BookOpen,
-  TerminalSquare,
+  ArrowDown,
+  ArrowUpRight,
+  Download,
+  Pause,
+  Play,
+  MapPin,
+  Github,
+  Linkedin,
+  Mail,
+  ChevronRight,
+  Volume2,
+  Lock,
 } from "lucide-react";
-import ProjectLab from "@/components/ProjectLab";
-import Decisions from "@/components/Decisions";
-import Showcase from "@/components/Showcase";
-import ProjectLibrary from "@/components/ProjectLibrary";
-import Contact from "@/components/sections/Contact";
-import Terminal from "@/components/ui/Terminal";
-import CommandPalette from "@/components/ui/CommandPalette";
-import MatrixRain from "@/components/ui/MatrixRain";
-import ChatBotWidget from "@/components/ui/ChatBotWidget";
-import { getAudioEnabled, setAudioEnabled } from "@/utils/audio";
+import Image from "next/image";
+import Film from "@/components/Film";
+import { Pocket } from "@/components/Pocket";
+import Valley from "@/components/Valley";
+import { Highlights } from "@/components/Honors";
 import { projects } from "@/data/projects";
-import { blogsData } from "@/data/portfolioData";
+import { stories } from "@/data/stories";
+import { linkedin } from "@/data/milestones";
+import "./valley.css";
 
-const github = "https://github.com/nanthishvaran17";
-
-const experience = [
+const old: Record<string, string> = {
+  tracker: "/labs#tracker",
+  ledger: "/labs#ledger",
+  nexus: "/labs#nexus",
+  library: "/projects#library",
+  skills: "/studio#skills",
+  education: "/journey",
+  about: "/journey",
+  thinking: "/labs#thinking",
+  writing: "/blog",
+  certifications: "/credentials",
+  leadership: "/credentials#smc",
+  internship: "/credentials#nux",
+  achievements: "/credentials#innovation",
+  github: "/studio#github",
+};
+const copy = [
   [
-    "2024 – 2028",
-    "Nandha Engineering College",
-    "Third-year B.E. Computer Science and Engineering student specialising in Cyber Security in Erode, Tamil Nadu.",
+    "CyberTrack Nexus",
+    "Keep a mentor’s private notes out of the student view.",
+    "ஆசிரியரின் தனிக் குறிப்புகளை மாணவர் பார்வையிலிருந்து பிரித்தேன்.",
   ],
   [
-    "2026",
-    "Innovation Day · First prize",
-    "Our Career & Education Advisor won the AI for Education category. We connected career suggestions with aptitude tests and scholarship searches.",
+    "Mestri Ledger",
+    "Let a construction crew check a week’s pay in Tamil.",
+    "வாரச் சம்பளத்தைத் தமிழில் தெரிந்துகொள்ள உதவும் செயலி.",
   ],
   [
-    "2026",
-    "IEEE SMC Student Chapter Chair",
-    "I’ve helped organise six events with student volunteers and faculty, including hands-on workshops at Nandha Engineering College.",
-  ],
-  [
-    "Jun – Jul 2026",
-    "NUX Software Solutions",
-    "During my internship in Coimbatore, I practised network security and worked with Linux tools in a lab environment.",
+    "Nandha LeetCode Tracker",
+    "Keep missing contest data separate from a confirmed absence.",
+    "தகவல் வராதபோது மாணவரை வரவில்லை எனப் பதிவு செய்யாமல் மீண்டும் சரிபார்க்கலாம்.",
   ],
 ];
-const groups = {
-  Programming: ["Python", "Java", "TypeScript", "JavaScript", "SQL", "Kotlin"],
-  "Cyber security": [
-    "Network security",
-    "Linux",
-    "Wireshark",
-    "Burp Suite",
-    "OWASP Top 10",
-  ],
-  "Web & mobile": [
-    "React",
-    "Next.js",
-    "FastAPI",
-    "Node.js",
-    "Android",
-    "Jetpack Compose",
-  ],
-  "AI & data": ["OpenCV", "scikit-learn", "OCR", "PostgreSQL", "SQLite"],
-  Tools: ["Git", "GitHub Actions", "Docker", "Nginx", "Postman"],
-};
 export default function Home() {
-  const [matrix, rain] = useState(false);
-  const [terminal, show] = useState(false);
+  const [ta, tamil] = useState(false),
+    [paused, pause] = useState(true),
+    [selected, pick] = useState(2);
+  const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const targets = document.querySelectorAll(
-      ".home > section, .home .cards article, #about .entry",
-    );
-    if (!window.IntersectionObserver) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(({ isIntersecting, target }) => {
-          if (isIntersecting) {
-            target.classList.add("entered");
-            observer.unobserve(target);
-          }
-        });
-      },
-      { threshold: 0, rootMargin: "0px 0px -30px" },
-    );
-    targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
+    const sync = () => {
+      const key = location.hash.slice(1);
+      if (Object.hasOwn(old, key)) location.replace(old[key]);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const change = () => pause(motion.matches);
+    change();
+    motion.addEventListener("change", change);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      motion.removeEventListener("change", change);
+    };
   }, []);
   return (
-    <main className="home">
-      <Showcase />
-      <div className="proof">
-        <div className="wrap">
-          <a href="#tracker">
-            <Users />
-            <span>
-              <b>1,500+</b>Tracker users¹
-            </span>
+    <main className="home landscape">
+      <section className="valleyHero" data-paused={paused}>
+        <Valley />
+        <div className="welcome" lang={ta ? "ta" : "en"}>
+          <div className="salute">
+            <span lang="ta">வணக்கம்</span> <i /> {ta ? "நான்" : "Hello, I’m"}
+          </div>
+          <h1>
+            Nanthish S<span>.</span>
+          </h1>
+          <p>
+            {ta
+              ? "தருமபுரியைச் சேர்ந்த சைபர் பாதுகாப்பு மாணவன். என் கல்லூரிக்கும், கட்டுமானத் தொழிலாளர்களுக்கும் மென்பொருள் உருவாக்குகிறேன்."
+              : "I study Cyber Security in Erode. I build apps for my classmates and for construction crews back home."}
+          </p>
+          <div className="valleyActions">
+            <a className="pill" href="#projects">
+              {ta ? "படைப்புகள்" : "See my work"}
+              <ArrowDown size={17} />
+            </a>
+            <Film ta={ta} onOpen={() => {}} />
+          </div>
+        </div>
+        <div className="stationBar wrap">
+          <a href="/journey">
+            <MapPin size={17} />
+            {ta ? "தருமபுரி" : "Dharmapuri"}
+            <i />
+            {ta ? "ஈரோடு" : "Erode"}
+            <ArrowUpRight size={15} />
           </a>
+          <div>
+            <button
+              aria-label="Toggle story language"
+              aria-pressed={ta}
+              onClick={() => tamil(!ta)}
+            >
+              {ta ? "English" : "தமிழ்"}
+            </button>
+            <button
+              aria-label={paused ? "Play landscape" : "Pause landscape"}
+              onClick={() => pause(!paused)}
+            >
+              {paused ? <Play size={16} /> : <Pause size={16} />}
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="projects" className="wrap workGallery">
+        <div className="spread">
+          <h2>{ta ? "என் படைப்புகள்" : "Selected work"}</h2>
           <a href="/projects">
-            <Layers />
-            <span>
-              <b>{projects.length}</b>Projects showcased
-            </span>
-          </a>
-          <a href="/credentials#innovation">
-            <Award />
-            <span>
-              <b>1st prize</b>AI for Education
-            </span>
-          </a>
-          <a href="#education">
-            <GraduationCap />
-            <span>
-              <b>2028</b>Graduation year
-            </span>
+            {ta ? "அனைத்தும்" : "All projects"} ({projects.length}){" "}
+            <ArrowUpRight size={18} />
           </a>
         </div>
-      </div>
-      <div className="wrap">
-        {" "}
-        <div className="sectionNote">
-          ¹ Active students reported in the{" "}
-          <a href={github + "/Leetcodeurl-s"}>tracker repository →</a>
+        <div className="designs">
+          {[2, 0, 1].map((i, n) => {
+            const story = stories[[1, 2, 0][i]];
+            return (
+              <article key={i} className="design" data-id={i}>
+                <button
+                  className="cover"
+                  onClick={() => {
+                    pick(i);
+                    dialog.current?.showModal();
+                  }}
+                  aria-label={"Try " + copy[i][0]}
+                >
+                  <span className="sequence">0{n + 1} / 03</span>
+                  {i === 2 ? (
+                    <div className="chartPrint">
+                      <small>CONTEST REPORT / SAMPLE</small>
+                      <b>
+                        48 <em>of 60</em>
+                      </b>
+                      <span>Students attended</span>
+                      <div>
+                        {Array.from({ length: 60 }, (_, j) => (
+                          <i key={j} />
+                        ))}
+                      </div>
+                    </div>
+                  ) : i === 0 ? (
+                    <>
+                      <Image width={390} height={866} src="/nexus.png" alt="" />
+                      <span className="secret">
+                        <Lock size={16} />
+                        Mentor only
+                      </span>
+                    </>
+                  ) : (
+                    <div className="payPrint">
+                      <span lang="ta">சம்பள பாக்கி</span>
+                      <b>₹2,500</b>
+                      <div>
+                        <Volume2 />
+                        {[
+                          6, 11, 19, 28, 13, 26, 33, 19, 9, 27, 15, 11, 6, 14,
+                          22, 9, 5,
+                        ].map((h, j) => (
+                          <i
+                            style={{
+                              height: h,
+                              animationDelay: j * 0.07 + "s",
+                            }}
+                            key={j}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  <span className="tryNow">
+                    <Play size={13} fill="currentColor" />
+                    {ta ? "செய்து பார்" : "Try demo"}
+                  </span>
+                </button>
+                <a href={"/projects/" + story.slug}>
+                  {copy[i][0]}
+                  <ArrowUpRight size={19} />
+                </a>
+                <p>{copy[i][ta ? 2 : 1]}</p>
+              </article>
+            );
+          })}
         </div>
-      </div>
-      <Highlights />
-      <Decisions />
-      <section className="wrap blockSection" id="projects">
-        <span className="kicker">Interactive projects</span>
-        <h2>See how it works.</h2>
-        <ProjectLab />
-        <ProjectLibrary />
-        <a className="nextStory" href="/projects">
-          Explore all case studies →
+        <a className="studioStrip" href="/studio">
+          <Image src="/nanthish.webp" alt="" width={64} height={64} />
+          <b>{ta ? "ஸ்டுடியோ" : "Explore the studio"}</b>
+          <span>3D showcase · Skills · Terminal</span>
+          <ChevronRight />
         </a>
-        <details id="github">
-          <summary>GitHub & coding profiles</summary>
-          <a href={github}>All repositories →</a>
-          <a href="https://leetcode.com/u/nanthishvaran_07/">LeetCode →</a>
-          <a href="https://www.hackerrank.com/profile/nanthishvaran17">
-            HackerRank →
-          </a>
-        </details>
-      </section>
-      <section className="wrap blockSection" id="about">
-        <span className="kicker">Education, work & leadership</span>
-        <h2>My journey</h2>
-        <a className="back" href="/journey">
-          Read the full story →
-        </a>
-        {experience.map(([year, name, body], i) => (
-          <div
-            className="entry"
-            key={name}
-            id={["education", "achievements", "leadership", "internship"][i]}
-          >
-            <strong>{year}</strong>
-            <div>
-              <h3>{name}</h3>
-              <p>{body}</p>
-            </div>
-          </div>
-        ))}
-        <details id="certifications">
-          <summary>Selected certifications</summary>
-          <a href="/credentials">Browse all awards and credentials →</a>
-          <p>Cisco Networking Academy · Ethical Hacker</p>
-          <p>HarvardX · CS50’s Introduction to Cybersecurity</p>
-          <p>IBM · Python 101 for Data Science</p>
-          <p>NPTEL · Cryptography and Network Security</p>
-          <p>NPTEL · Renewable Energy Engineering</p>
-        </details>
-      </section>
-      <section className="wrap blockSection" id="skills">
-        <span className="kicker">Technical experience</span>
-        <h2>Skills & tools</h2>
-        <a className="back" href="/credentials">
-          View coursework and related work →
-        </a>
-        {Object.entries(groups).map(([label, items]) => (
-          <div className="entry" key={label}>
-            <strong>{label}</strong>
-            <div className="stack">
-              {items.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
-          </div>
-        ))}
-        <div className="row utilities">
-          <button onClick={() => show(!terminal)} aria-expanded={terminal}>
-            <TerminalSquare size={18} /> {terminal ? "Close" : "Explore"}{" "}
-            terminal
-          </button>
-          <CommandPalette
-            onTriggerMatrix={() => rain(true)}
-            onToggleSound={() => setAudioEnabled(!getAudioEnabled())}
+        <dialog
+          className="trial"
+          aria-label="Interactive sample"
+          ref={dialog}
+          onClick={(e) => {
+            if (e.target === dialog.current) dialog.current.close();
+          }}
+        >
+          <Pocket
+            current={selected}
+            close={() => dialog.current?.close()}
+            open={pick}
           />
+        </dialog>
+      </section>
+      <Highlights />
+      <section id="contact" className="wrap signOff">
+        <div>
+          <span>Nanthish S · Class of 2028</span>
+          <h2>{ta ? "பேசலாமா?" : "Let’s talk."}</h2>
         </div>
-        {terminal && <Terminal onTriggerMatrix={() => rain(true)} />}
-      </section>
-      <section className="wrap blockSection" id="writing">
-        <h2>Writing</h2>
-        {blogsData.map((post) => (
-          <a className="entry" key={post.slug} href={"/blog/" + post.slug}>
-            <strong>
-              <BookOpen size={20} />
-              {post.date}
-            </strong>
-            <div>
-              <h3>{post.title} →</h3>
-              <p>{post.summary}</p>
-            </div>
+        <div>
+          <a className="pill" href="/contact">
+            <Mail size={18} />
+            Contact me
           </a>
-        ))}
+          <a href="/profile">
+            Recruiter brief <ArrowUpRight size={16} />
+          </a>
+          <a href="/resume.pdf" download>
+            <Download size={16} />
+            Résumé
+          </a>
+          <a aria-label="LinkedIn" href={linkedin}>
+            <Linkedin size={20} />
+          </a>
+          <a aria-label="GitHub" href="https://github.com/nanthishvaran17">
+            <Github size={20} />
+          </a>
+        </div>
       </section>
-      <section id="contact" className="wrap">
-        <Contact />
-        <ChatBotWidget />
-      </section>
-
-      <MatrixRain isActive={matrix} onClose={() => rain(false)} />
     </main>
   );
 }
