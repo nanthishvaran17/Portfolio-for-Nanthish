@@ -1,43 +1,118 @@
-# Nanthish S
+<a href="https://www.nanthishvaran.me/">
+  <img src="docs/nanthish.svg" width="100%" alt="Nanthish S — Cybersecurity and full-stack development. A kite flies over the hills between Dharmapuri and Erode.">
+</a>
 
-Cyber Security student and full-stack developer at Nandha Engineering College, Erode.
+<p align="center">
+  <strong><a href="https://www.nanthishvaran.me/">Open portfolio</a></strong> &nbsp; · &nbsp;
+  <a href="https://www.nanthishvaran.me/profile">Recruiter brief</a> &nbsp; · &nbsp;
+  <a href="public/resume.pdf">Résumé</a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/nanthish-s-7a0a87365/">LinkedIn</a> &nbsp; · &nbsp;
+  <a href="https://www.nanthishvaran.me/contact">Contact</a>
+</p>
 
-![Portfolio home on a desktop](docs/desktop.webp)
+# Nanthish S · Engineering portfolio
 
-[Mobile preview](docs/mobile.webp) · [LinkedIn](https://www.linkedin.com/in/nanthish-s/) · [GitHub](https://github.com/nanthishvaran17) · [Résumé](public/resume.pdf)
+I’m a third-year cybersecurity student at Nandha Engineering College in Erode, Tamil Nadu. I led the three-person team that built **Nandha LeetCode Tracker** and designed its system architecture.
 
-## Explore
+One of the hardest questions we faced sounded simple. *Did this student attend the contest?* A student can participate without solving a problem. A request can also time out. Those two cases need different answers.
 
-- The home page introduces my work on Nandha LeetCode Tracker, career guidance and electronic waste reuse.
-- The career advisor case study lives at `/projects/career-advisory`. Browse and filter articles at `/blog`.
-- Open Skills for the interactive terminal, or press Ctrl+K or ⌘K on the home page for quick navigation.
-- First-time visitors see a short greeting and an animated SVG. Reduced motion preferences are respected. No account is required.
+**[Try it on the homepage](https://www.nanthishvaran.me/#projects)** → Open the Tracker demo and switch from **Timeout** to **0 solves**. The count changes from 24 present and one pending to 25 present. The example uses sample data.
 
-## Interactive project preview
+## Three projects to try
 
-![Sample tracker dashboard](docs/tracker.webp)
+[![Interactive project cards for the contest tracker, career advisor and Tamil wage ledger](docs/selected.webp)](https://www.nanthishvaran.me/#projects)
 
-[Mobile dark mode](docs/tracker-mobile.webp) · Choose a week and switch between attendance and problem counts. All three examples use fictional data. Pending checks remain separate from absences.
-
-The contact section shows local times for India, Dubai, New York and San Francisco. Visitors can copy the email address or open the portfolio FAQ.
-
-## Design
-
-| Role | Light | Dark |
+| Project | What I worked on | Explore |
 | --- | --- | --- |
-| Primary links | #005CCA | #80BDFF |
-| Secondary accents | #5741BB | #C4AEFF |
-| Canvas | #F5F6FA | #0C1019 |
-| Surface | #FFFFFF | #171E2B |
-| Body text | #101727 | #F6F8FF |
-| Supporting text | #505D72 | #B6C1D4 |
+| **[Nandha LeetCode Tracker](https://www.nanthishvaran.me/projects/contest-tracker)** | I separated attendance verification from problem counts so faculty can follow up on missing results. | [Source](https://github.com/nanthishvaran17/Leetcodeurl-s) |
+| **[Career & Education Advisor](https://www.nanthishvaran.me/projects/career-advisory)** | We connected career suggestions to aptitude tests and scholarship searches. Our team won **first prize in AI for Education** at Innovation Day 2026. | [Source](https://github.com/nanthishvaran17/Career-And-Guidence-Apps) |
+| **[Mestri Ledger](https://www.nanthishvaran.me/projects/mestri-ledger)** | I built a Tamil voice feature so a construction crew can hear the balance after shifts, advances and payments. | [Source](https://github.com/nanthishvaran17/Mestri-Ledger) |
 
-The interface follows the device appearance until a visitor selects a theme. The browser stores that preference and a first-visit flag locally. The blue action button uses #0064DB with white lettering in both modes.
+[Browse all 22 projects](https://www.nanthishvaran.me/projects) · [Replay an engineering decision](https://www.nanthishvaran.me/systems) · [Try the student lab](https://www.nanthishvaran.me/labs)
 
-## Development
+## From Dharmapuri to Erode
 
-Use Node.js with npm. Run `npm ci`, then `npm run dev` and visit [localhost](http://localhost:3000). For production, run `npm run build` followed by `npm start`.
+[![Illustrated train arriving at Nandha Engineering College in Erode](docs/college-trip.webp)](https://www.nanthishvaran.me/#ride)
 
-Edit profile and featured work in `src/app/page.tsx`, skills and articles in `src/data/portfolioData.ts`, and colour variables in `src/app/globals.css`. Replace `public/resume.pdf` when updating the downloadable résumé.
+The illustrated journey from my hometown to college has three stops. **Home** introduces Dharmapuri, **Fields** explains why Tamil matters in Mestri Ledger, and **College** leads to the contest tracker. [Take the 42-second ride](https://www.nanthishvaran.me/#ride) at half, normal or double speed, or jump directly to a stop.
 
-The repository list requests public GitHub data and falls back to a profile link. The FAQ uses local keyword matching. Contact submissions go to FormSubmit and require an activated recipient address.
+<details>
+<summary><strong>See the mobile experience</strong> · English, தமிழ் and the career demo</summary>
+
+<p align="center">
+  <img width="31%" src="docs/mobile.webp" alt="English homepage on a phone">
+  <img width="31%" src="docs/tamil.webp" alt="Tamil introduction and language switch on a phone">
+  <img width="31%" src="docs/career-preview.webp" alt="Career demo showing a sample data analyst path">
+</p>
+
+The career demo lets visitors explore three preset interests. [Read the case study](https://www.nanthishvaran.me/projects/career-advisory) for the full project’s recommendation and scholarship features.
+
+</details>
+
+<details>
+<summary><strong>Compare the daytime and night illustrations</strong></summary>
+
+![Daytime view of the portfolio](docs/desktop.webp)
+![Night view of the portfolio](docs/night.webp)
+
+The landscape has a pause control. The site respects reduced-motion preferences and saves the selected theme in the browser.
+
+</details>
+
+## Explore the site
+
+| Destination | What to do |
+| --- | --- |
+| [Project library](https://www.nanthishvaran.me/projects#library) | Search by technology, filter by category and save two projects to compare them. Bookmarks stay in this browser. |
+| [Studio](https://www.nanthishvaran.me/studio) | Open CyberTrack Nexus and switch between student and mentor views. Explore the 3D showcase, skills and terminal. |
+| [Journey](https://www.nanthishvaran.me/journey) · [Awards](https://www.nanthishvaran.me/credentials) | Follow my education, internship and IEEE work, then browse the milestone collection. |
+| [Writing](https://www.nanthishvaran.me/blog) | Search articles on cybersecurity and software development. |
+
+Press <kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>⌘</kbd> + <kbd>K</kbd> to search the portfolio.
+
+## Run locally
+
+This repository contains the **portfolio and its interactive examples**. The three applications above have separate repositories. You can run the portfolio without their databases, API keys or student records.
+
+The site uses Next.js 14 with the App Router, React 18, TypeScript, Tailwind CSS, Framer Motion and SVG. The local build was tested with Node.js 24 and npm 11.
+
+```sh
+git clone https://github.com/nanthishvaran17/Portfolio-for-Nanthish.git
+cd Portfolio-for-Nanthish
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). No environment file is required. The current contact form sends messages to FormSubmit. If you fork the site, change the recipient in [Contact.tsx](src/components/sections/Contact.tsx) and activate your address before accepting messages.
+
+### Verify a production build
+
+Stop the development server first, then run these commands from the repository root.
+
+```sh
+npm run build
+npm start
+```
+
+| Check | Expected behavior |
+| --- | --- |
+| Switch the introduction to Tamil and back | The introduction and featured project descriptions change language. |
+| Try each featured demo | The attendance count, example career path and wage balance respond to input. Escape closes each dialog. |
+| Select Home, Fields and College | The single train journey moves to the chosen scene. Replay starts again at Home. |
+| Enable reduced motion before reloading | The landscape starts paused. The controls remain available. |
+| Save two projects and reload | The saved items remain available for comparison when local storage is enabled. |
+
+## Where to make changes
+
+| Area | Files |
+| --- | --- |
+| Homepage and featured work | [page.tsx](src/app/page.tsx) · [valley.css](src/app/valley.css) |
+| Landscape, motion and train | [Valley.tsx](src/components/Valley.tsx) · [useHomeMotion.ts](src/components/useHomeMotion.ts) · [RailStory.tsx](src/components/RailStory.tsx) |
+| Interactive examples | [Pocket.tsx](src/components/Pocket.tsx) · [CareerPreview.tsx](src/components/CareerPreview.tsx) · [Replay.tsx](src/components/Replay.tsx) |
+| Projects and case studies | [projects.ts](src/data/projects.ts) · [stories.ts](src/data/stories.ts) · [Career Advisor page](src/app/projects/career-advisory/page.tsx) |
+| Credentials and writing | [milestones.ts](src/data/milestones.ts) · [portfolioData.ts](src/data/portfolioData.ts) |
+| Theme, résumé and README artwork | [globals.css](src/app/globals.css) · [resume.pdf](public/resume.pdf) · [nanthish.svg](docs/nanthish.svg) |
+
+---
+
+**Nanthish S** · [GitHub](https://github.com/nanthishvaran17) · [LinkedIn](https://www.linkedin.com/in/nanthish-s-7a0a87365/) · [nanthishvaran.me](https://www.nanthishvaran.me/)
