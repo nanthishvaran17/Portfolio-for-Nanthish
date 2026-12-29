@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./studio.css";
 import Header from "@/components/Navbar";
 
 export const metadata: Metadata = {
@@ -25,6 +26,16 @@ export default function RootLayout({
         <div id="content" tabIndex={-1}>
           {children}
         </div>
+        <footer className="siteEnd">
+          <div className="wrap">
+            <a href="/">Nanthish S</a>
+            <a href="/projects">Work</a>
+            <a href="/labs">Student lab</a>
+            <a href="/profile">Recruiter brief</a>
+            <a href="/contact">Contact</a>
+            <a href="#">Back to top ↑</a>
+          </div>
+        </footer>
       </body>
     </html>
   );

@@ -1,116 +1,236 @@
 "use client";
-import { useState, useEffect } from "react";
-import { Moon, Sun, Menu, X, ArrowUpRight } from "lucide-react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import {
+  Moon,
+  Sun,
+  Menu,
+  X,
+  Search,
+  ArrowUpRight,
+  ArrowRight,
+} from "lucide-react";
+import { projects } from "@/data/projects";
+import { stories } from "@/data/stories";
+import { blogsData } from "@/data/portfolioData";
+
+const nav = [
+  ["Work", "/projects"],
+  ["Lab", "/labs"],
+  ["Journey", "/journey"],
+  ["Skills", "/credentials"],
+  ["Writing", "/blog"],
+  ["Recruiters", "/profile"],
+];
+const results = [
+  ["Nanthish S", "/", "Home", "Cyber Security Nandha Engineering College"],
+  ...nav.map(([title, url]) => [
+    title,
+    url,
+    "Page",
+    title === "Recruiters"
+      ? "resume résumé cv interview internship pdf"
+      : title === "Journey"
+        ? "IEEE leadership NUX education Dharmapuri"
+        : title === "Skills"
+          ? "certifications IBM HarvardX NPTEL"
+          : "",
+  ]),
+  ["Get in touch", "/contact", "Contact", "email LinkedIn collaboration"],
+  [
+    "Career & Education Advisor",
+    "/projects/career-advisory",
+    "Case study",
+    "Innovation Day first prize",
+  ],
+  ...stories.map((s) => [
+    s.name,
+    "/projects/" + s.slug,
+    "Case study",
+    s.tools.join(" ") + " " + s.intro,
+  ]),
+  ...blogsData.map((p) => [
+    p.title,
+    "/blog/" + p.slug,
+    "Article",
+    p.tags.join(" "),
+  ]),
+  ...projects
+    .filter((p) => !stories.some((s) => s.repo === p[0]))
+    .map((p) => [
+      p[1],
+      "/projects?find=" + encodeURIComponent(p[1]) + "#library",
+      "Project",
+      p.join(" "),
+    ]),
+];
 export default function Header() {
-  const [open, setOpen] = useState(false);
-  const [current, setCurrent] = useState("");
+  const path = usePathname();
+  const [open, menu] = useState(false);
+  const [query, search] = useState("");
+  const ref = useRef<HTMLDialogElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  const matches = results.filter((row) =>
+    query
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .every((q) => row.join(" ").toLowerCase().includes(q)),
+  );
+  function close() {
+    ref.current?.close();
+    menu(false);
+  }
+  function show() {
+    menu(false);
+    search("");
+    ref.current?.showModal();
+    input.current?.focus();
+  }
   useEffect(() => {
-    const sections = Array.from(
-      document.querySelectorAll("main.home > section[id]"),
-    );
+    close();
+    function keyboard(e: KeyboardEvent) {
+      if (e.key === "Escape") close();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (ref.current?.open) close();
+        else show();
+      }
+    }
     function update() {
-      const range = document.documentElement.scrollHeight - innerHeight;
-      document
-        .getElementById("readingProgress")
-        ?.style.setProperty(
-          "--read",
-          String(range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0),
-        );
-      const visible = sections.filter(
-        (el) => el.getBoundingClientRect().top <= window.innerHeight * 0.35,
-      );
-      setCurrent(
-        location.pathname.startsWith("/blog")
-          ? "writing"
-          : location.pathname.startsWith("/projects")
-            ? "projects"
-            : visible[visible.length - 1]?.id || "",
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.current?.style.setProperty(
+        "--read",
+        String(max > 0 ? Math.max(0, Math.min(scrollY / max, 1)) : 0),
       );
     }
     update();
+    window.addEventListener("keydown", keyboard);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
+      window.removeEventListener("keydown", keyboard);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
-  useEffect(() => {
-    const close = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, []);
+  }, [path]);
   function toggle() {
     const root = document.documentElement;
-    root.dataset.theme =
-      getComputedStyle(root).colorScheme === "dark" ? "light" : "dark";
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     try {
       localStorage.setItem("portfolio-theme-v2", root.dataset.theme);
     } catch {}
   }
   return (
-    <header className="mast">
-      <div aria-hidden="true" id="readingProgress" />
-      <a className="skip" href="#content">
-        Skip to content
-      </a>
-      <div className="wrap row">
-        <a className="brand row" href="/" onClick={() => setOpen(false)}>
-          <b>N</b> Nanthish S
+    <>
+      <header className="mast">
+        <div ref={bar} id="readingProgress" />
+        <a className="skip" href="#content">
+          Skip to content
         </a>
-        <nav className={open ? "expanded" : ""} onClick={() => setOpen(false)}>
-          <a
-            aria-current={current === "projects" ? "location" : undefined}
-            href="/#projects"
+        <div className="wrap row">
+          <Link href="/" className="brand row" onClick={close}>
+            <b>N</b>Nanthish S
+          </Link>
+          <nav id="mainNav" className={open ? "expanded" : ""}>
+            {nav.map(([label, url]) => (
+              <Link
+                key={url}
+                onClick={close}
+                href={url}
+                aria-current={
+                  path === url || path.startsWith(url + "/")
+                    ? "page"
+                    : undefined
+                }
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <button
+            className="lookup"
+            onClick={show}
+            title="Search (Ctrl or ⌘ K)"
+            aria-label="Search portfolio"
           >
-            Projects
-          </a>
-          <a
-            aria-current={current === "about" ? "location" : undefined}
-            href="/#about"
+            <Search size={19} />
+          </button>
+          <button
+            className="theme"
+            aria-label="Switch light or dark mode"
+            onClick={toggle}
           >
-            About
-          </a>
-          <a
-            aria-current={current === "skills" ? "location" : undefined}
-            href="/#skills"
+            <Moon size={19} />
+            <Sun size={19} />
+          </button>
+          <Link href="/contact" className="pill small" onClick={close}>
+            Contact <ArrowUpRight size={15} />
+          </Link>
+          <button
+            aria-controls="mainNav"
+            className="mobile"
+            onClick={() => menu(!open)}
+            aria-expanded={open}
+            aria-label="Menu"
           >
-            Skills
-          </a>
-          <a
-            aria-current={current === "writing" ? "location" : undefined}
-            href="/blog"
-          >
-            Writing
-          </a>
-          <a href="/profile">Recruiters</a>
-        </nav>
-        <button
-          onClick={toggle}
-          className="theme"
-          aria-label="Switch light or dark mode"
-        >
-          <Moon size={19} />
-          <Sun size={19} />
-        </button>
-        <a
-          className="pill small"
-          href="/#contact"
-          onClick={() => setOpen(false)}
-        >
-          Contact <ArrowUpRight size={16} />
-        </a>
-        <button
-          className="mobile"
-          aria-expanded={open}
-          aria-label="Menu"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
-      </div>
-    </header>
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+      </header>
+      <dialog
+        ref={ref}
+        className="finder"
+        aria-label="Search portfolio"
+        onClick={(e) => {
+          if (e.target === ref.current) close();
+        }}
+        onKeyDown={(e) => {
+          if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;
+          const items = [
+            input.current,
+            ...Array.from(ref.current!.querySelectorAll("a")),
+          ];
+          const index = items.findIndex((i) => i === document.activeElement);
+          e.preventDefault();
+          items[
+            (index + items.length + (e.key === "ArrowDown" ? 1 : -1)) %
+              items.length
+          ]?.focus();
+        }}
+      >
+        <div>
+          <div className="row">
+            <Search />
+            <input
+              ref={input}
+              placeholder="Search projects, skills or pages"
+              aria-label="Search projects, skills or pages"
+              value={query}
+              onChange={(e) => search(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") ref.current?.querySelector("a")?.click();
+              }}
+            />
+            <button onClick={close} aria-label="Close search">
+              <X />
+            </button>
+          </div>
+          <div className="found" key={query}>
+            <small aria-live="polite">{matches.length} results</small>
+            {matches.map(([title, url, type]) => (
+              <a key={url} href={url} onClick={close}>
+                <span>{title}</span>
+                <small>{type}</small>
+                <ArrowRight size={16} />
+              </a>
+            ))}
+            {!matches.length && <p>Try “Tamil”, “Python” or “IEEE”.</p>}
+          </div>
+        </div>
+      </dialog>
+    </>
   );
 }

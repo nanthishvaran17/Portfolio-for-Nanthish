@@ -8,6 +8,7 @@ import {
   Wallet,
   RotateCcw,
 } from "lucide-react";
+import { stories } from "@/data/stories";
 import TrackerPreview from "./TrackerPreview";
 const studies = [
   {
@@ -211,10 +212,11 @@ function WageDemo() {
     </div>
   );
 }
-export default function ProjectLab() {
-  const [active, set] = useState(0);
+export default function ProjectLab({ fixed }: { fixed?: number }) {
+  const [active, set] = useState(fixed ?? 0);
   const [copied, copy] = useState("");
   useEffect(() => {
+    if (fixed !== undefined) return;
     function sync() {
       const index = studies.findIndex(
         (item) => "#" + item.id === location.hash,
@@ -228,25 +230,31 @@ export default function ProjectLab() {
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
-  }, []);
+  }, [fixed]);
   const current = studies[active];
   return (
     <div className="lab">
-      <div className="labTabs" role="group" aria-label="Choose a project demo">
-        {studies.map((item, i) => (
-          <button
-            aria-pressed={active === i}
-            key={item.id}
-            onClick={() => {
-              history.replaceState(null, "", "#" + item.id);
-              set(i);
-              copy("");
-            }}
-          >
-            {item.title}
-          </button>
-        ))}
-      </div>
+      {fixed === undefined && (
+        <div
+          className="labTabs"
+          role="group"
+          aria-label="Choose a project demo"
+        >
+          {studies.map((item, i) => (
+            <button
+              aria-pressed={active === i}
+              key={item.id}
+              onClick={() => {
+                history.replaceState(null, "", "#" + item.id);
+                set(i);
+                copy("");
+              }}
+            >
+              {item.title}
+            </button>
+          ))}
+        </div>
+      )}
       <div key={current.id} className="labContent">
         {active === 0 ? (
           <TrackerPreview />
@@ -256,6 +264,9 @@ export default function ProjectLab() {
           <WageDemo />
         )}
         <div className="lesson">
+          {fixed === undefined && (
+            <a href={"/projects/" + stories[active].slug}>Case study →</a>
+          )}
           <details>
             <summary>
               <BookOpen size={18} />
@@ -273,11 +284,11 @@ export default function ProjectLab() {
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(
-                  location.origin + "/#" + current.id,
+                  location.origin + "/labs#" + current.id,
                 );
                 copy("Link copied");
               } catch {
-                location.hash = current.id;
+                if (fixed === undefined) location.hash = current.id;
                 copy("Copy browser URL");
               }
             }}

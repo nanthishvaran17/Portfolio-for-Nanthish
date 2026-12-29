@@ -100,7 +100,7 @@ export default function CommandPalette({ onTriggerMatrix, onToggleSound }: Comma
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Toggle palette on Ctrl+K or Cmd+K
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'j') {
         e.preventDefault();
         setIsOpen(prev => !prev);
       }
@@ -157,7 +157,7 @@ export default function CommandPalette({ onTriggerMatrix, onToggleSound }: Comma
       >
         <Search className="w-3.5 h-3.5" />
         <span>Commands</span>
-        <kbd className="bg-cyber-panel border border-cyber-cyan/30 px-1.5 py-0.5 rounded text-[10px] text-cyber-cyan">⌘K</kbd>
+        <kbd className="bg-cyber-panel border border-cyber-cyan/30 px-1.5 py-0.5 rounded text-[10px] text-cyber-cyan">⌘J</kbd>
       </button>
     );
   }

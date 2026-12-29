@@ -1,0 +1,21 @@
+import ProjectLab from "@/components/ProjectLab";
+export const metadata = { title: "Student lab | Nanthish S" };
+export default function Lab() {
+  return (
+    <main className="folio wrap">
+      <span className="kicker">For students</span>
+      <h1>Learn by changing one thing.</h1>
+      <p>
+        Choose a demo, predict the result and change one input. Open the
+        exercise below each demo to check your thinking. Everything here uses
+        sample data.
+      </p>
+      <section className="blockSection" id="projects">
+        <ProjectLab />
+      </section>
+      <a className="nextStory" href="/projects">
+        Explore the project code and case studies →
+      </a>
+    </main>
+  );
+}

@@ -14,7 +14,7 @@ export default function BlogList() {
   const categories = [
     { label: 'ALL POSTS', value: 'all' },
     { label: 'CYBER SECURITY', value: 'cybersecurity' },
-    { label: 'ARTIFICIAL INTEL', value: 'ai' },
+    { label: 'AI', value: 'ai' },
     { label: 'FULL STACK', value: 'fullstack' }
   ];
 
@@ -59,7 +59,7 @@ export default function BlogList() {
         {/* Master Header */}
         <div className="space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyber-cyan/30 bg-cyber-cyan/5 w-fit">
-            <BookOpen className="w-3.5 h-3.5 text-cyber-cyan animate-pulse" />
+            <BookOpen className="w-3.5 h-3.5 text-cyber-cyan " />
             <span className="text-sm font-mono text-cyber-cyan uppercase tracking-widest font-semibold">
               Writing
             </span>
@@ -81,10 +81,10 @@ export default function BlogList() {
             <Search className="w-4 h-4 text-cyber-cyan shrink-0" />
             <input
               type="text"
-              placeholder="Search posts or tags..."
+              aria-label="Search articles" placeholder="Search posts or tags..."
               value={search}
               onChange={handleSearchChange}
-              className="w-full h-11 bg-transparent text-xs text-cyber-text outline-none border-none p-0 focus:ring-0 placeholder-cyber-slate font-mono"
+              className="w-full h-11 bg-transparent text-base text-cyber-text outline-none border-none p-0 focus:ring-0 placeholder-cyber-slate font-mono"
             />
           </div>
 
@@ -153,14 +153,14 @@ export default function BlogList() {
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-cyber-cyan/20 bg-cyber-cyan/5 hover:bg-cyber-cyan/15 text-cyber-cyan font-mono text-xs font-bold hover:scale-105 transition-all shrink-0 self-stretch md:self-center justify-center"
                   >
                     Read article
-                    <ChevronRight className="w-4 h-4 animate-pulse" />
+                    <ChevronRight className="w-4 h-4 " />
                   </Link>
                 </div>
               </motion.div>
             ))
           ) : (
             <div className="p-12 text-center text-xs text-cyber-slate font-mono border border-dashed border-cyber-cyan/15 rounded-xl">
-              [WARNING] No matches found. Adjust search filters.
+              No articles match. Try a different topic.
             </div>
           )}
         </div>

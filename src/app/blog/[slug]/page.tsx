@@ -171,7 +171,7 @@ export default function BlogPostDetail({ params }: PageProps) {
             className="inline-flex items-center gap-2 text-xs font-mono text-cyber-cyan hover:text-cyber-text transition-colors"
           >
             <ArrowLeft className="w-4 h-4 animate-bounce" />
-            RETURN TO PUBLICATIONS FEED
+            Back to writing
           </Link>
         </div>
 
