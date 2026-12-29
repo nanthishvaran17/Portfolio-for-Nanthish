@@ -5,7 +5,6 @@ import {
   Users,
   Layers,
   GraduationCap,
-  Copy,
   BookOpen,
   TerminalSquare,
 } from "lucide-react";
@@ -22,7 +21,7 @@ import { getAudioEnabled, setAudioEnabled } from "@/utils/audio";
 import { blogsData } from "@/data/portfolioData";
 
 const github = "https://github.com/nanthishvaran17";
-const linkedin = "https://www.linkedin.com/in/nanthish-s/";
+
 const experience = [
   [
     "2024 – 2028",
@@ -65,41 +64,7 @@ const groups = {
   "AI & data": ["OpenCV", "scikit-learn", "OCR", "PostgreSQL", "SQLite"],
   Tools: ["Git", "GitHub Actions", "Docker", "Nginx", "Postman"],
 };
-function ContactTimes() {
-  const [now, setNow] = useState<Date>();
-  useEffect(() => {
-    const update = () => setNow(new Date());
-    update();
-    const timer = setInterval(update, 15000);
-    return () => clearInterval(timer);
-  }, []);
-  return (
-    <dl className="zones" aria-label="Current local times">
-      {[
-        ["India (my time)", "Asia/Kolkata"],
-        ["Dubai, UAE", "Asia/Dubai"],
-        ["New York, US", "America/New_York"],
-        ["San Francisco, US", "America/Los_Angeles"],
-      ].map(([city, timeZone]) => (
-        <div key={city}>
-          <dt>{city}</dt>
-          <dd>
-            {now?.toLocaleTimeString("en-US", {
-              weekday: "short",
-              hour: "numeric",
-              minute: "2-digit",
-              timeZone,
-            }) ?? "—"}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 export default function Home() {
-  const [copyStatus, setCopyStatus] = useState("Copy email");
-
   const [matrix, rain] = useState(false);
   const [terminal, show] = useState(false);
   useEffect(() => {
@@ -247,41 +212,9 @@ export default function Home() {
           </a>
         ))}
       </section>
-      <section id="contact" className="wrap blockSection">
-        <span className="kicker">Internships & collaborations</span>
-        <h2>Get in touch</h2>
-        <div className="entry contact">
-          <div>
-            <p>
-              For internships or project collaborations, reach me by email or
-              LinkedIn.
-            </p>
-            <a href="mailto:nanthishvaran17@gmail.com">
-              nanthishvaran17@gmail.com
-            </a>
-            <button
-              className="row copy"
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(
-                    "nanthishvaran17@gmail.com",
-                  );
-                  setCopyStatus("Email copied");
-                } catch {
-                  setCopyStatus("Select the address above to copy");
-                }
-              }}
-            >
-              <Copy size={16} />
-              <span aria-live="polite">{copyStatus}</span>
-            </button>
-            <a href={linkedin}>LinkedIn →</a>
-            <a href={github}>GitHub →</a>
-            <ContactTimes />
-            <ChatBotWidget />
-          </div>
-          <Contact />
-        </div>
+      <section id="contact" className="wrap">
+        <Contact />
+        <ChatBotWidget />
       </section>
 
       <MatrixRain isActive={matrix} onClose={() => rain(false)} />

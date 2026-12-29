@@ -266,7 +266,6 @@ footer a,
   font-size: 14px;
 }
 .cards a,
-.contact a,
 details a {
   font-weight: 600;
 }
@@ -287,11 +286,6 @@ details a {
 .entry strong {
   color: var(--secondary);
 }
-.entry.contact {
-  grid-template-columns: 1fr 1.2fr;
-  gap: 40px;
-}
-.contact a,
 details a {
   display: block;
   margin: 14px 0;
@@ -351,13 +345,6 @@ input,
 textarea {
   background: var(--paper);
 }
-.contact form {
-  font: 16px var(--font-inter);
-}
-.contact label {
-  font-size: 14px;
-  text-transform: none;
-}
 @media (max-width: 900px) {
   .cards {
     grid-template-columns: 1fr;
@@ -411,8 +398,7 @@ textarea {
     padding: 12px;
   }
   .hero,
-  .entry,
-  .entry.contact {
+  .entry {
     grid-template-columns: 1fr;
     gap: 14px;
   }
@@ -549,8 +535,7 @@ nav [aria-current] {
 }
 .metric,
 .demo small,
-.dataRow,
-.zones {
+.dataRow {
   color: var(--muted);
   font-size: 14px;
 }
@@ -601,20 +586,6 @@ nav [aria-current] {
   border: 1px solid var(--line);
   padding: 8px 16px;
   border-radius: 28px;
-}
-.zones {
-  display: grid;
-  gap: 8px;
-  margin: 24px 0;
-}
-.zones div {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-}
-.zones dd {
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
 }
 @media (max-width: 850px) {
   .feature {

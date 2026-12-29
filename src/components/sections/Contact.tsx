@@ -1,185 +1,337 @@
 "use client";
-
-import React, { useState, useRef } from "react";
-
-import { Send, CheckCircle2, ShieldAlert } from "lucide-react";
+import { useState, useRef } from "react";
+import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Check,
+  Copy,
+  Download,
+  Github,
+  GraduationCap,
+  Linkedin,
+  Mail,
+  MessageCircle,
+  Send,
+  Users,
+  LoaderCircle,
+  ContactRound,
+} from "lucide-react";
 import { playKeyPress, playSuccess, playAlert } from "@/utils/audio";
+import "./postcard.css";
 
-export default function Contact() {
-  const formRef = useRef<HTMLFormElement | null>(null);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-  const [status, setStatus] = useState<
-    "idle" | "sending" | "success" | "error"
-  >("idle");
-  const [errorMessage, setErrorMessage] = useState("");
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-    playKeyPress();
-  };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      playAlert();
-      setStatus("error");
-      setErrorMessage("Please fill in all required fields.");
-      return;
-    }
-
-    setStatus("sending");
-    playKeyPress();
-
+const address = "nanthishvaran17@gmail.com";
+const linkedin = "https://www.linkedin.com/in/nanthish-s/";
+const github = "https://github.com/nanthishvaran17";
+const vcard =
+  "data:text/vcard;charset=utf-8," +
+  encodeURIComponent(
+    [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:S;Nanthish;;;",
+      "FN:Nanthish S",
+      "EMAIL;TYPE=INTERNET:" + address,
+      "URL:" + linkedin,
+      "URL:" + github,
+      "END:VCARD",
+      "",
+    ].join("\r\n"),
+  );
+const topics = [
+  {
+    title: "Say hello",
+    icon: MessageCircle,
+    subject: "Hello Nanthish",
+    prompt: "What caught your eye in my work?",
+    link: "Explore projects",
+    href: "/projects",
+    color: "#125eda",
+  },
+  {
+    title: "Hiring",
+    icon: BriefcaseBusiness,
+    subject: "Internship opportunity",
+    prompt: "What’s the role, where is it based and when does it start?",
+    link: "Recruiter brief",
+    href: "/profile",
+    color: "#6842c6",
+  },
+  {
+    title: "Build",
+    icon: Users,
+    subject: "Project collaboration",
+    prompt: "Who are we building for, and what would you like me to work on?",
+    link: "Try my demos",
+    href: "/labs",
+    color: "#00756c",
+  },
+  {
+    title: "Campus",
+    icon: GraduationCap,
+    subject: "Student workshop",
+    prompt: "Tell me about your campus, audience and preferred workshop date.",
+    link: "My journey",
+    href: "/journey",
+    color: "#ad4160",
+  },
+];
+export default function Contact({
+  standalone = false,
+}: {
+  standalone?: boolean;
+}) {
+  const Title = standalone ? "h1" : "h2";
+  const [index, choose] = useState(0);
+  const topic = topics[index];
+  const [subject, setSubject] = useState(topic.subject);
+  const [message, write] = useState("");
+  const [status, set] = useState<"idle" | "sending" | "success" | "error">(
+    "idle",
+  );
+  const [copy, notify] = useState("");
+  const reset = useRef<ReturnType<typeof setTimeout>>();
+  const busy = status === "sending";
+  async function copyEmail() {
     try {
-      const response = await fetch(
-        "https://formsubmit.co/ajax/nanthishvaran17@gmail.com",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name: formData.name,
-            email: formData.email,
-            subject: formData.subject || "Secure Contact Form Submission",
-            message: formData.message,
-          }),
-        },
-      );
-
-      if (!response.ok || String((await response.json()).success) !== "true") {
-        throw new Error("Failed to transmit message payload.");
-      }
-
-      setStatus("success");
-      playSuccess();
-      setFormData({ name: "", email: "", subject: "", message: "" });
-    } catch (err) {
-      playAlert();
-      setStatus("error");
-      setErrorMessage("Could not submit. Please email me directly.");
+      await navigator.clipboard.writeText(address);
+      notify("Email copied");
+    } catch {
+      notify("Select the email address to copy it manually.");
     }
-  };
-
+    clearTimeout(reset.current);
+    reset.current = setTimeout(() => notify(""), 3500);
+  }
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    set("sending");
+    playKeyPress();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/" + address, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: String(data.get("name")).trim(),
+          email: data.get("email"),
+          subject: subject.trim() || topic.subject,
+          message: message.trim(),
+          topic: topic.title,
+        }),
+        signal: controller.signal,
+      });
+      if (!response.ok || String((await response.json()).success) !== "true")
+        throw Error();
+      form.reset();
+      write("");
+      setSubject(topic.subject);
+      set("success");
+      playSuccess();
+    } catch {
+      set("error");
+      playAlert();
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  const mailto =
+    "mailto:" +
+    address +
+    "?subject=" +
+    encodeURIComponent(subject || topic.subject) +
+    "&body=" +
+    encodeURIComponent(message);
   return (
-    <form
-      ref={formRef}
-      onSubmit={handleSubmit}
-      className="space-y-4 text-xs font-mono"
+    <div
+      className="postcard"
+      style={{ "--accent": topic.color } as React.CSSProperties}
     >
-      {/* Status Banners */}
-      {status === "success" && (
-        <div className="p-4 rounded bg-green-500/10 border border-green-500/20 text-green-400 flex items-center gap-2">
-          <CheckCircle2 className="w-5 h-5 shrink-0" />
-          <span>Message submitted. Thank you!</span>
+      <div className="sender">
+        <div className="airmail">
+          <svg viewBox="0 0 430 150" aria-hidden="true">
+            <path
+              className="flightline"
+              d="M-5 113C112 164 152 10 77 51S108 181 256 75"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeDasharray="6 7"
+            />
+            <g key={index} className="paperjet">
+              <path
+                fill="var(--accent)"
+                d="M209 55 386 8 300 133 273 83 245 111 247 74Z"
+              />
+              <path fill="#94c4ff" d="M209 55 386 8 247 74Z" />
+              <path fill="#4a86f3" d="M247 74 386 8 263 85 245 111Z" />
+              <path fill="#fff" d="M263 85 386 8 267 92Z" />
+              <path fill="#102880" d="M245 111 263 85 271 94Z" />
+            </g>
+          </svg>
         </div>
-      )}
-      {status === "error" && (
-        <div className="p-4 rounded bg-red-500/10 border border-red-500/20 text-red-400 flex items-center gap-2">
-          <ShieldAlert className="w-5 h-5 shrink-0" />
-          <span>[ERROR] {errorMessage}</span>
+        <span className="hello">
+          <span lang="ta">வணக்கம்</span> · Nanthish S
+        </span>
+        <Title>
+          Let’s <em>talk.</em>
+        </Title>
+        <p>
+          Have a role in mind, a campus event coming up or a problem we could
+          solve together?
+        </p>
+        <div className="address">
+          <a href={"mailto:" + address}>{address}</a>
+          <button aria-label="Copy email" onClick={copyEmail}>
+            {copy === "Email copied" ? <Check /> : <Copy />}
+          </button>
         </div>
-      )}
-
-      {/* Name */}
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="name" className="text-cyber-slate font-bold uppercase">
-          Name*
-        </label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          required
-          value={formData.name}
-          onChange={handleChange}
-          placeholder="Enter name..."
-          className="w-full bg-cyber-panel border border-cyber-cyan/15 rounded-lg px-4 py-2.5 outline-none focus:border-cyber-cyan transition-colors text-cyber-text"
-        />
+        <span className="copyNotice" role="status">
+          {copy}
+        </span>
+        <div className="channels">
+          <a href={linkedin}>
+            <Linkedin />
+            LinkedIn
+          </a>
+          <a href={github}>
+            <Github />
+            GitHub
+          </a>
+          <a href={vcard} download="Nanthish-S.vcf">
+            <ContactRound />
+            Save contact
+          </a>
+          <a href="/resume.pdf" download>
+            <Download />
+            Résumé
+          </a>
+        </div>
       </div>
-
-      {/* Email */}
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="email" className="text-cyber-slate font-bold uppercase">
-          Email*
-        </label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          required
-          value={formData.email}
-          onChange={handleChange}
-          placeholder="Enter email..."
-          className="w-full bg-cyber-panel border border-cyber-cyan/15 rounded-lg px-4 py-2.5 outline-none focus:border-cyber-cyan transition-colors text-cyber-text"
-        />
-      </div>
-
-      {/* Subject */}
-      <div className="flex flex-col gap-1.5">
-        <label
-          htmlFor="subject"
-          className="text-cyber-slate font-bold uppercase"
-        >
-          Subject
-        </label>
-        <input
-          type="text"
-          id="subject"
-          name="subject"
-          value={formData.subject}
-          onChange={handleChange}
-          placeholder="Enter subject..."
-          className="w-full bg-cyber-panel border border-cyber-cyan/15 rounded-lg px-4 py-2.5 outline-none focus:border-cyber-cyan transition-colors text-cyber-text"
-        />
-      </div>
-
-      {/* Message */}
-      <div className="flex flex-col gap-1.5">
-        <label
-          htmlFor="message"
-          className="text-cyber-slate font-bold uppercase"
-        >
-          Message*
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          required
-          rows={4}
-          value={formData.message}
-          onChange={handleChange}
-          placeholder="Write message details..."
-          className="w-full bg-cyber-panel border border-cyber-cyan/15 rounded-lg px-4 py-2.5 outline-none focus:border-cyber-cyan transition-colors text-cyber-text resize-none"
-        />
-      </div>
-
-      {/* Submit */}
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="w-full inline-flex justify-center items-center gap-2 px-5 py-3 rounded-lg border border-cyber-cyan bg-cyber-cyan/10 hover:bg-cyber-cyan/20 text-cyber-cyan hover:scale-[1.02] active:scale-98 transition-all font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {status === "sending" ? (
-          <>
-            <span>Sending…</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-cyber-cyan animate-ping" />
-          </>
+      <form className="composer" onSubmit={submit}>
+        {status === "success" ? (
+          <div className="receipt" role="status">
+            <Check />
+            <strong>Thanks for reaching out!</strong>
+            <p>FormSubmit accepted your message.</p>
+            <button type="button" onClick={() => set("idle")}>
+              Write another message
+            </button>
+          </div>
         ) : (
-          <>
-            <span>Send message</span>
-            <Send className="w-3.5 h-3.5" />
-          </>
+          <fieldset disabled={busy}>
+            <legend>What’s on your mind?</legend>
+            <div className="intent">
+              {topics.map(({ title, icon: Icon }, i) => (
+                <button
+                  key={title}
+                  type="button"
+                  aria-pressed={index === i}
+                  onClick={() => {
+                    choose(i);
+                    if (subject === topic.subject || !subject.trim())
+                      setSubject(topics[i].subject);
+                    playKeyPress();
+                  }}
+                >
+                  <Icon />
+                  {title}
+                </button>
+              ))}
+            </div>
+            <div className="fields">
+              <label>
+                Name
+                <input
+                  name="name"
+                  required
+                  pattern=".*\S.*"
+                  autoComplete="name"
+                  placeholder="Your name"
+                  maxLength={90}
+                />
+              </label>
+              <label>
+                Email
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  maxLength={254}
+                />
+              </label>
+            </div>
+            <label>
+              Subject
+              <input
+                name="subject"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                maxLength={120}
+              />
+            </label>
+            <label>
+              Message
+              <textarea
+                required
+                rows={4}
+                name="message"
+                value={message}
+                onChange={(e) => {
+                  write(e.target.value);
+                  e.target.setCustomValidity(
+                    e.target.value.trim() ? "" : "Please enter a message.",
+                  );
+                }}
+                placeholder={topic.prompt}
+                maxLength={1200}
+              />
+            </label>
+            <div className="promptBar">
+              <a key={index} href={topic.href}>
+                {topic.link}
+                <ArrowUpRight />
+              </a>
+              <span>{message.length} / 1200</span>
+            </div>
+            {status === "error" && (
+              <p role="alert">
+                Couldn’t confirm submission. Your draft is here. Try your email
+                app instead.
+              </p>
+            )}
+            <div className="sendRow">
+              <button disabled={busy} type="submit">
+                {busy ? (
+                  <>
+                    <LoaderCircle className="animate-spin" />
+                    Sending…
+                  </>
+                ) : (
+                  <>
+                    Send message
+                    <Send />
+                  </>
+                )}
+              </button>
+              <a href={mailto}>
+                <Mail />
+                Email app
+              </a>
+            </div>
+            <small>
+              Sent via FormSubmit. Please leave out confidential details.
+            </small>
+          </fieldset>
         )}
-      </button>
-    </form>
+      </form>
+    </div>
   );
 }

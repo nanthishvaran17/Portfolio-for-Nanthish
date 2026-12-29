@@ -43,7 +43,7 @@ const results = [
           ? "certifications IBM HarvardX NPTEL"
           : "",
   ]),
-  ["Get in touch", "/contact", "Contact", "email LinkedIn collaboration"],
+  ["Contact Nanthish", "/contact", "Contact", "email LinkedIn collaboration"],
   [
     "Career & Education Advisor",
     "/projects/career-advisory",
