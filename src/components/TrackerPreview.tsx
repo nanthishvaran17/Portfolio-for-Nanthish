@@ -24,8 +24,9 @@ export default function TrackerPreview() {
         </strong>
         <h3>Nandha LeetCode Tracker</h3>
         <p>
-          I led a three-person team building a contest tracker for around 650
-          students across three departments.
+          I led a three-person team and designed the system architecture. The
+          project’s GitHub page now reports over 1,500 active students across at
+          least eight departments.
         </p>
         <p>
           When a submission can’t be verified, the tracker marks it as pending.

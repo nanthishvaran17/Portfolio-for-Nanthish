@@ -178,7 +178,7 @@ export default function Terminal({ onTriggerMatrix, compact = false }: TerminalP
       onClick={focusInput}
       className={`w-full ${
         compact ? 'h-64' : 'h-80 md:h-[400px]'
-      } rounded-xl border border-cyber-cyan/15 bg-cyber-panel shadow-lg shadow-black/60 flex flex-col overflow-hidden font-mono text-xs md:text-sm text-cyan-400 select-none terminal-scanlines`}
+      } rounded-xl border border-cyber-cyan/15 bg-cyber-panel shadow-lg shadow-blue-400/10 flex flex-col overflow-hidden font-mono text-xs md:text-sm text-cyber-text select-none terminal-scanlines`}
     >
       {/* Terminal Title Bar */}
       <div className="w-full h-8 bg-cyber-panel border-b border-cyber-cyan/15 px-3 flex justify-between items-center select-none shrink-0">
@@ -202,8 +202,8 @@ export default function Terminal({ onTriggerMatrix, compact = false }: TerminalP
           let colorClass = 'text-cyber-text';
           if (line.type === 'input') colorClass = 'text-cyber-cyan font-bold';
           if (line.type === 'error') colorClass = 'text-red-400 font-bold';
-          if (line.type === 'success') colorClass = 'text-green-400 font-medium';
-          if (line.type === 'system') colorClass = 'text-purple-400 font-medium';
+          if (line.type === 'success') colorClass = 'text-cyber-cyan font-medium';
+          if (line.type === 'system') colorClass = 'text-cyber-violet font-medium';
 
           return (
             <div key={idx} className={`${colorClass} whitespace-pre-wrap leading-relaxed`}>

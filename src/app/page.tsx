@@ -2,48 +2,27 @@
 import { useEffect, useState } from "react";
 import {
   ArrowDown,
-  ArrowUpRight,
   Download,
   Github,
   Linkedin,
   MapPin,
   Copy,
-  GraduationCap,
-  Recycle,
   BookOpen,
   TerminalSquare,
 } from "lucide-react";
 import TrackerPreview from "@/components/TrackerPreview";
+import Image from "next/image";
+import ProjectLibrary from "@/components/ProjectLibrary";
 import Contact from "@/components/sections/Contact";
 import Terminal from "@/components/ui/Terminal";
 import CommandPalette from "@/components/ui/CommandPalette";
 import MatrixRain from "@/components/ui/MatrixRain";
 import ChatBotWidget from "@/components/ui/ChatBotWidget";
 import { getAudioEnabled, setAudioEnabled } from "@/utils/audio";
-import { blogsData, skillsData } from "@/data/portfolioData";
+import { blogsData } from "@/data/portfolioData";
 
 const github = "https://github.com/nanthishvaran17";
 const linkedin = "https://www.linkedin.com/in/nanthish-s/";
-const work = [
-  {
-    icon: GraduationCap,
-    title: "Career & Education Advisor",
-    label: "First prize · Innovation Day 2026",
-    copy: "Students start with their interests and skills, explore career paths and find scholarships that fit their plans.",
-    stack: "React · Node.js · SQLite",
-    link: "/projects/career-advisory",
-    action: "Read case study",
-  },
-  {
-    icon: Recycle,
-    title: "Smart E-Waste Exchange",
-    label: "Sustainability · Team project",
-    copy: "A marketplace concept that helps people list unused electronics and connect with others who can reuse or recycle them.",
-    stack: "Web development · Product design",
-    link: "/#contact",
-    action: "Ask about the project",
-  },
-];
 const experience = [
   [
     "2024 – 2028",
@@ -52,8 +31,13 @@ const experience = [
   ],
   [
     "2026",
+    "Innovation Day · First prize",
+    "Our Career & Education Advisor won the AI for Education category. We connected career suggestions with aptitude tests and scholarship searches.",
+  ],
+  [
+    "2026",
     "IEEE Student Branch Chair",
-    "I work with student volunteers and faculty to organise technical events and hands-on workshops.",
+    "I’ve helped organise six events with student volunteers and faculty, including hands-on workshops at Nandha Engineering College.",
   ],
   [
     "Jun – Jul 2026",
@@ -62,11 +46,24 @@ const experience = [
   ],
 ];
 const groups = {
-  programming: "Programming",
-  security: "Cyber security",
-  web: "Web development",
-  ai: "AI & data",
-  tools: "Developer tools",
+  Programming: ["Python", "Java", "TypeScript", "JavaScript", "SQL", "Kotlin"],
+  "Cyber security": [
+    "Network security",
+    "Linux",
+    "Wireshark",
+    "Burp Suite",
+    "OWASP Top 10",
+  ],
+  "Web & mobile": [
+    "React",
+    "Next.js",
+    "FastAPI",
+    "Node.js",
+    "Android",
+    "Jetpack Compose",
+  ],
+  "AI & data": ["OpenCV", "scikit-learn", "OCR", "PostgreSQL", "SQLite"],
+  Tools: ["Git", "GitHub Actions", "Docker", "Nginx", "Postman"],
 };
 function ContactTimes() {
   const [now, setNow] = useState<Date>();
@@ -105,7 +102,6 @@ export default function Home() {
   const [first, welcome] = useState(false);
   const [matrix, rain] = useState(false);
   const [terminal, show] = useState(false);
-  const [repos, setRepos] = useState<{ name: string; html_url: string }[]>([]);
   useEffect(() => {
     try {
       if (!localStorage.getItem("visited") && !location.hash) {
@@ -113,14 +109,6 @@ export default function Home() {
         localStorage.setItem("visited", "1");
       }
     } catch {}
-    fetch(
-      "https://api.github.com/users/nanthishvaran17/repos?sort=updated&per_page=3",
-    )
-      .then((r) => (r.ok ? r.json() : []))
-      .then((data) => {
-        if (Array.isArray(data)) setRepos(data);
-      })
-      .catch(() => {});
   }, []);
   return (
     <main className="home">
@@ -135,12 +123,13 @@ export default function Home() {
               Nanthish S<span>.</span>
             </h1>
             <h2>
-              Cyber Security student
-              <br /> & full-stack developer.
+              Cyber Security student. <br />
+              <span>Full-stack developer.</span>
             </h2>
             <p>
-              {first && "Welcome! "}I build software for students and faculty,
-              from contest tracking to career guidance.
+              I’m a third-year student at Nandha Engineering College. I build
+              tools for faculty who mentor students and foremen who manage wages
+              in Tamil.
             </p>
             <div className="row actions">
               <a className="pill" href="#projects">
@@ -163,72 +152,40 @@ export default function Home() {
               </span>
             </div>
           </div>
-          <div className={"art " + (first ? "welcome" : "")} aria-hidden="true">
-            <svg viewBox="0 0 540 520">
-              <defs>
-                <linearGradient id="glass" x1="0" x2=".9" y1=".1" y2=".8">
-                  {[
-                    "#c9faff",
-                    "#50ccff",
-                    "#1069fa",
-                    "#1828b2",
-                    "#7761ff",
-                    "#d5cfff",
-                  ].map((c, i) => (
-                    <stop key={c} offset={i / 5} stopColor={c} />
-                  ))}
-                </linearGradient>
-              </defs>
-              {Array.from({ length: 96 }, (_, i) => (
-                <rect
-                  key={i}
-                  x="108"
-                  y="98"
-                  width="324"
-                  height="324"
-                  rx="98"
-                  transform={
-                    "rotate(" +
-                    (i * 1.18 - 65) +
-                    " 270 260) translate(" +
-                    (i - 48) * 1.55 +
-                    " 0)"
-                  }
-                  fill="url(#glass)"
-                  fillOpacity=".048"
-                  stroke={i % 4 === 0 ? "#ffffff" : "url(#glass)"}
-                  strokeOpacity=".65"
-                  strokeWidth="1.45"
-                />
-              ))}
-            </svg>
+          <div className={"phones " + (first ? "welcome" : "")}>
+            <a
+              href={github + "/Mestri-Ledger"}
+              aria-label="Explore Mestri Ledger on GitHub"
+            >
+              <Image
+                priority
+                width={540}
+                height={1140}
+                src="/mestri.png"
+                alt="Tamil voice entry on Mestri Ledger"
+              />
+            </a>
+            <a
+              href={github + "/cybertrack-nexus"}
+              aria-label="Explore CyberTrack Nexus on GitHub"
+            >
+              <Image
+                priority
+                width={390}
+                height={866}
+                src="/nexus.png"
+                alt="CyberTrack Nexus faculty dashboard with sample data"
+              />
+            </a>
           </div>
         </div>
       </div>
       <section className="wrap blockSection" id="projects">
         <h2>Selected projects</h2>
         <TrackerPreview />
-        <div className="cards">
-          {work.map(({ icon: Icon, ...w }) => (
-            <article key={w.title}>
-              <Icon size={32} />
-              <small>{w.label}</small>
-              <h3>{w.title}</h3>
-              <p>{w.copy}</p>
-              <small>{w.stack}</small>
-              <a href={w.link}>
-                {w.action} <ArrowUpRight />
-              </a>
-            </article>
-          ))}
-        </div>
+        <ProjectLibrary />
         <details id="github">
           <summary>GitHub & coding profiles</summary>
-          {repos.map((r) => (
-            <a key={r.name} href={r.html_url}>
-              {r.name} ↗
-            </a>
-          ))}
           <a href={github}>All repositories ↗</a>
           <a href="https://leetcode.com/u/nanthishvaran_07/">LeetCode ↗</a>
           <a href="https://www.hackerrank.com/profile/nanthishvaran17">
@@ -242,7 +199,7 @@ export default function Home() {
           <div
             className="entry"
             key={name}
-            id={["education", "achievements", "internship"][i]}
+            id={["education", "achievements", "leadership", "internship"][i]}
           >
             <strong>{year}</strong>
             <div>
@@ -261,15 +218,14 @@ export default function Home() {
       </section>
       <section className="wrap blockSection" id="skills">
         <h2>Skills & tools</h2>
-        {Object.entries(groups).map(([key, label]) => (
-          <div className="entry" key={key}>
+        {Object.entries(groups).map(([label, items]) => (
+          <div className="entry" key={label}>
             <strong>{label}</strong>
-            <p>
-              {skillsData
-                .filter((s) => s.category === key)
-                .map((s) => s.name)
-                .join("  ·  ")}
-            </p>
+            <div className="stack">
+              {items.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </div>
           </div>
         ))}
         <div className="row utilities">

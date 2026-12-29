@@ -18,11 +18,13 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{const t=localStorage.getItem('appearance');if(t)document.documentElement.dataset.theme=t}catch{}",
+              "try{if(localStorage.getItem('portfolio-theme-v2')==='dark')document.documentElement.dataset.theme='dark'}catch{}",
           }}
         />
         <Header />
-        <div id="content" tabIndex={-1}>{children}</div>
+        <div id="content" tabIndex={-1}>
+          {children}
+        </div>
       </body>
     </html>
   );

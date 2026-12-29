@@ -163,7 +163,7 @@ export default function CommandPalette({ onTriggerMatrix, onToggleSound }: Comma
   }
 
   return (
-    <div className="fixed inset-0 w-full h-full z-50 flex items-start justify-center pt-24 px-4 bg-black/60 backdrop-blur-sm select-none">
+    <div className="fixed inset-0 w-full h-full z-50 flex items-start justify-center pt-24 px-4 bg-blue-900/25 backdrop-blur-sm select-none">
       <div
         onClick={() => setIsOpen(false)}
         className="absolute inset-0"
@@ -210,7 +210,7 @@ export default function CommandPalette({ onTriggerMatrix, onToggleSound }: Comma
                 className={`flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-all duration-150 font-mono text-xs ${
                   idx === selectedIndex
                     ? 'bg-cyber-cyan/15 text-cyber-cyan border-l-4 border-cyber-cyan shadow-sm shadow-cyber-cyan/5'
-                    : 'text-cyber-slate hover:text-cyber-text hover:bg-black/10 border-l-4 border-transparent'
+                    : 'text-cyber-slate hover:text-cyber-text hover:bg-blue-400/10 border-l-4 border-transparent'
                 }`}
               >
                 <div className="flex items-center gap-3">

@@ -40,7 +40,7 @@ export default function Header() {
     root.dataset.theme =
       getComputedStyle(root).colorScheme === "dark" ? "light" : "dark";
     try {
-      localStorage.setItem("appearance", root.dataset.theme);
+      localStorage.setItem("portfolio-theme-v2", root.dataset.theme);
     } catch {}
   }
   return (

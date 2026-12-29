@@ -35,7 +35,7 @@ export default function BlogPostDetail({ params }: PageProps) {
           const content = codeContent.join('\n');
           codeContent = [];
           return (
-            <pre key={idx} className="p-4 rounded-lg bg-black/80 font-mono text-[11px] text-green-400 border border-cyber-cyan/15 overflow-x-auto my-4 leading-relaxed">
+            <pre key={idx} className="p-4 rounded-lg bg-cyber-bg font-mono text-sm text-cyber-text border border-cyber-cyan/15 overflow-x-auto my-4 leading-relaxed">
               <code>{content}</code>
             </pre>
           );
