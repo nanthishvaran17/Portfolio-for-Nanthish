@@ -167,7 +167,7 @@ export default memo(function Valley() {
           ))}
         </g>
         {fields.map((row, i) => (
-          <g key={i}>
+          <g key={i} className={"hills hills"+i}>
             <path
               d={ridge(row, 83 + i * 172, 5 + i)}
               fill={"var(--land" + i + ")"}

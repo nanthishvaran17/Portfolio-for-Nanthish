@@ -632,15 +632,13 @@ body:has(.trial[open]) {
   .valleyActions {
     animation-delay: 0.25s;
   }
-  .cover :is(img, .secret, .chartPrint, .payPrint, .tryNow),
-  .studioStrip img {
+  .cover :is(img, .secret, .chartPrint, .payPrint, .tryNow) {
     transition: transform 0.48s cubic-bezier(0.2, 0.8, 0.25, 1);
   }
   .cover:hover :is(.chartPrint, .payPrint, img) {
     transform: scale(1.07) rotate(-3deg);
   }
-  .cover:hover .secret,
-  .studioStrip:hover img {
+  .cover:hover .secret {
     transform: translateY(-7px) rotate(-8deg);
   }
   .cover:hover .payPrint i {
@@ -649,11 +647,192 @@ body:has(.trial[open]) {
   .cover:hover .tryNow {
     transform: translateY(-4px);
   }
-  @supports (animation-timeline: view()) {
-    .design {
-      animation: arrive linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30%;
+}
+.cubeSpace {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 64px;
+  perspective: 320px;
+  flex-shrink: 0;
+}
+.signatureCube {
+  width: 36px;
+  height: 36px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(-18deg) rotateY(-27deg);
+}
+.signatureCube i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, #65e8fa, #2766da 80%);
+  color: white;
+  border: 1px solid #bbfaffaa;
+  border-radius: 4px;
+  font: 800 20px/1 monospace;
+  transform: rotateY(var(--angle, 0deg)) translateZ(18px);
+}
+.signatureCube i:nth-child(2) {
+  --angle: 90deg;
+  background: #1a4fba;
+  font-size: 15px;
+}
+.signatureCube i:nth-child(3) {
+  --angle: 180deg;
+}
+.signatureCube i:nth-child(4) {
+  --angle: 270deg;
+  background: #1262c8;
+}
+.signatureCube i:nth-child(5) {
+  transform: rotateX(90deg) translateZ(18px);
+  background: #73dcfa;
+}
+.signatureCube i:nth-child(6) {
+  transform: rotateX(-90deg) translateZ(18px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .valley {
+    transform-origin: center bottom;
+    transform: scale(calc(1 + var(--depth, 0) * 0.12));
+  }
+  .orb {
+    translate: 0 calc(var(--depth, 0) * -135px);
+  }
+  .hills {
+    translate: 0 calc(var(--depth, 0) * var(--drift, 12px));
+  }
+  .hills0 {
+    --drift: 74px;
+  }
+  .hills1 {
+    --drift: 52px;
+  }
+  .hills2 {
+    --drift: 36px;
+  }
+  .hills3 {
+    --drift: 20px;
+  }
+  .welcome h1 span {
+    display: inline-block;
+    animation: punctuation 0.86s 0.42s both;
+  }
+  @keyframes punctuation {
+    0% {
+      transform: translateY(-65%) rotate(-90deg);
+      opacity: 0;
     }
+    55% {
+      transform: translateY(0);
+    }
+    74% {
+      transform: translateY(-15%);
+    }
+  }
+  .landscape .onStage {
+    animation: unfold 0.75s cubic-bezier(0.18, 0.78, 0.22, 1) backwards;
+  }
+  @media (min-width: 801px) {
+    .design.onStage:nth-child(2),
+    .signOff div.onStage:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+    .design.onStage:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0.12;
+      transform: perspective(950px) translateY(48px) rotateX(14deg) scale(0.92);
+    }
+    75% {
+      opacity: 1;
+      transform: perspective(950px) translateY(-3px) rotateX(-1deg) scale(1.003);
+    }
+  }
+  .design.onStage .chartPrint i {
+    animation: tilePop 0.48s cubic-bezier(0.18, 0.82, 0.32, 1.5) backwards;
+  }
+  .design.onStage .secret,
+  .design.onStage .tryNow {
+    animation: tilePop 0.45s 0.54s cubic-bezier(0.18, 0.82, 0.32, 1.45)
+      backwards;
+  }
+  @keyframes tilePop {
+    from {
+      opacity: 0;
+      scale: 0.35;
+    }
+  }
+  .design.onStage .payPrint i {
+    animation: wavePay 0.4s ease-in-out 2 alternate;
+  }
+  .design.onStage .cover:hover .payPrint i {
+    animation-iteration-count: infinite;
+  }
+  .cover {
+    transition:
+      transform 0.35s ease,
+      box-shadow 0.35s;
+  }
+  .cover:hover {
+    transform: perspective(850px) rotateX(var(--lift, 0deg))
+      rotateY(var(--turn, 0deg));
+    box-shadow: 0 20px 35px #113a721f;
+  }
+  .cover:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at var(--shine, 50% 50%),
+      #ffffff42,
+      transparent 55%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .cover:hover:after {
+    opacity: 1;
+  }
+  .trial[open] {
+    animation: openSample 0.48s cubic-bezier(0.2, 0.84, 0.3, 1.18);
+  }
+  .trial[open]::backdrop {
+    animation: veil 0.3s ease;
+  }
+  @keyframes veil {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes openSample {
+    from {
+      opacity: 0.1;
+      transform: perspective(900px) translateY(36px) rotateX(-16deg) scale(0.8);
+    }
+  }
+  .studioStrip.onStage .signatureCube {
+    animation: spinCube 1.55s ease-out;
+  }
+  @keyframes spinCube {
+    from {
+      transform: rotateX(-198deg) rotateY(-387deg);
+    }
+  }
+  .signatureCube {
+    transition: transform 0.85s cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+  .studioStrip:is(:hover, :focus-visible) .signatureCube {
+    transform: rotateX(20deg) rotateY(-205deg);
+  }
+  .landscape :is(.pill, .watch, .stationBar button, .cover):active {
+    scale: 0.96;
   }
 }

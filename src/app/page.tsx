@@ -17,6 +17,7 @@ import {
 import Image from "next/image";
 import Film from "@/components/Film";
 import { Pocket } from "@/components/Pocket";
+import { useHomeMotion } from "@/components/useHomeMotion";
 import Valley from "@/components/Valley";
 import { Highlights } from "@/components/Honors";
 import { projects } from "@/data/projects";
@@ -61,6 +62,7 @@ export default function Home() {
   const [ta, tamil] = useState(false),
     [paused, pause] = useState(true),
     [selected, pick] = useState(2);
+  useHomeMotion(paused);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const sync = () => {
@@ -91,8 +93,8 @@ export default function Home() {
           </h1>
           <p>
             {ta
-              ? "தருமபுரியைச் சேர்ந்த சைபர் பாதுகாப்பு மாணவன். என் கல்லூரிக்கும், கட்டுமானத் தொழிலாளர்களுக்கும் மென்பொருள் உருவாக்குகிறேன்."
-              : "I study Cyber Security in Erode. I build apps for my classmates and for construction crews back home."}
+              ? "நான் சைபர் பாதுகாப்பு படிக்கிறேன். யாருக்கு உதவி தேவை என்பதை ஆசிரியர்கள் அறியவும், தங்கள் கூலியைத் தொழிலாளர்கள் சரிபார்க்கவும் செயலிகள் உருவாக்குகிறேன்."
+              : "I’m a cybersecurity student. My code helps teachers spot who needs support and workers check what they’re owed."}
           </p>
           <div className="valleyActions">
             <a className="pill" href="#projects">
@@ -142,6 +144,23 @@ export default function Home() {
               <article key={i} className="design" data-id={i}>
                 <button
                   className="cover"
+                  onPointerMove={(e) => {
+                    if (e.pointerType !== "mouse") return;
+                    const el = e.currentTarget;
+                    const r = el.parentElement!.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width;
+                    const y = (e.clientY - r.top) / el.offsetHeight;
+                    el.style.setProperty("--turn", (x - 0.5) * 14 + "deg");
+                    el.style.setProperty("--lift", (0.5 - y) * 12 + "deg");
+                    el.style.setProperty(
+                      "--shine",
+                      x * 100 + "% " + y * 100 + "%",
+                    );
+                  }}
+                  onPointerLeave={(e) => {
+                    for (const key of ["--turn", "--lift", "--shine"])
+                      e.currentTarget.style.removeProperty(key);
+                  }}
                   onClick={() => {
                     pick(i);
                     dialog.current?.showModal();
@@ -158,7 +177,13 @@ export default function Home() {
                       <span>Students attended</span>
                       <div>
                         {Array.from({ length: 60 }, (_, j) => (
-                          <i key={j} />
+                          <i
+                            key={j}
+                            style={{
+                              animationDelay:
+                                (j % 10) * 30 + Math.floor(j / 10) * 40 + "ms",
+                            }}
+                          />
                         ))}
                       </div>
                     </div>
@@ -206,7 +231,13 @@ export default function Home() {
           })}
         </div>
         <a className="studioStrip" href="/studio">
-          <Image src="/nanthish.webp" alt="" width={64} height={64} />
+          <div className="cubeSpace" aria-hidden="true">
+            <div className="signatureCube">
+              {["N", "</>", "S", ">_", "✦", "✦"].map((face, i) => (
+                <i key={i}>{face}</i>
+              ))}
+            </div>
+          </div>
           <b>{ta ? "ஸ்டுடியோ" : "Explore the studio"}</b>
           <span>3D showcase · Skills · Terminal</span>
           <ChevronRight />
