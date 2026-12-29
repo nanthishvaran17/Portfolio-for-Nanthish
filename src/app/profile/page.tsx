@@ -80,7 +80,7 @@ export default function Profile() {
             <p>{body}</p>
             <div className="evidence">
               <strong>{tools}</strong>
-              <a href={"/#" + id}>Try demo →</a>
+              <a href={"/labs#" + id}>Try demo →</a>
             </div>
           </article>
         ))}

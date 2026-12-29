@@ -47,7 +47,11 @@ export default function ProjectLibrary() {
     (p) =>
       (!only || saved.includes(p[1])) &&
       (category === "All" || p[2] === category) &&
-      p.join(" ").toLowerCase().includes(query.trim().toLowerCase()),
+      query
+        .trim()
+        .toLowerCase()
+        .split(/\s+/)
+        .every((term) => p.join(" ").toLowerCase().includes(term)),
   );
   return (
     <div className="library" id="library">
@@ -144,8 +148,9 @@ export default function ProjectLibrary() {
           </table>
         </div>
       )}
-      <span className="sr-only" aria-live="polite">
-        {matches.length} matching projects
+      <span className="matchTotal" aria-live="polite">
+        {matches.length} {matches.length === 1 ? "project" : "projects"}{" "}
+        {query || only || category !== "All" ? "found" : "in the library"}
       </span>
       <div className="cards">
         {matches

@@ -1,5 +1,12 @@
 export const projects = [
   [
+    "Leetcodeurl-s",
+    "Nandha LeetCode Tracker",
+    "Education",
+    "Faculty can distinguish verified attendance from missing evidence and compare weekly contest results.",
+    "Python · FastAPI · PostgreSQL · React · Docker",
+  ],
+  [
     "cybertrack-nexus",
     "CyberTrack Nexus",
     "Education",

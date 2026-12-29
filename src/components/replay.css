@@ -1,0 +1,279 @@
+.replay {
+  --signal: #135dd7;
+  --beam: #00afce;
+  margin: 36px 0 60px;
+}
+.replay[data-project="1"] {
+  --signal: #6543ce;
+  --beam: #be75ff;
+}
+.replay[data-project="2"] {
+  --signal: #007868;
+  --beam: #10c89c;
+}
+.replayTabs,
+.cases,
+.transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.replay button,
+.replaySource {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 24px;
+  padding: 9px 15px;
+  gap: 7px;
+  font-weight: 650;
+  font-size: 14px;
+  transition:
+    background 0.28s,
+    transform 0.28s,
+    color 0.28s;
+}
+.replay button:hover {
+  transform: translateY(-2px);
+}
+.replay button:active {
+  transform: scale(0.97);
+}
+.replay button[aria-pressed="true"],
+.transport button:first-child {
+  color: white;
+  background: var(--signal);
+}
+.replayPanel {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  background: var(--surface);
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px #1538760c;
+  border: 1px solid var(--line);
+}
+.machine {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  background:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--beam) 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(var(--line) 1px, transparent 1px) 0 0/19px 19px,
+    var(--paper);
+  min-height: 470px;
+}
+.level {
+  width: 100%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 130px;
+  --face: var(--haze);
+}
+.level[data-lit="true"] {
+  --face: var(--signal);
+}
+.level span {
+  position: absolute;
+  right: 5%;
+  bottom: 0;
+  font: 600 13px var(--font-inter);
+  color: var(--muted);
+}
+.plate {
+  display: grid;
+  place-items: center;
+  width: 138px;
+  height: 138px;
+  background: linear-gradient(
+    130deg,
+    color-mix(in srgb, var(--face) 66%, white),
+    var(--face) 68%
+  );
+  border-radius: 32px;
+  border: 2px solid #ffffff99;
+  box-shadow:
+    6px 6px var(--face),
+    12px 12px var(--face),
+    27px 27px 28px #15387627;
+  transform: scaleY(0.59) rotate(45deg);
+  transition:
+    transform 0.48s cubic-bezier(0.2, 0.85, 0.25, 1.35),
+    box-shadow 0.45s;
+}
+.level[data-active="true"] .plate {
+  transform: translateY(-12px) scaleY(0.63) rotate(45deg) scale(1.12);
+  box-shadow:
+    5px 5px var(--signal),
+    11px 11px var(--signal),
+    14px 14px var(--beam),
+    25px 25px 42px color-mix(in srgb, var(--beam) 51%, transparent);
+}
+.plate svg {
+  width: 58px;
+  height: 58px;
+  transform: rotate(-45deg) scaleY(1.24);
+}
+.level[data-lit="true"] svg {
+  color: white;
+}
+.wiring {
+  position: absolute;
+  top: calc(50% - 137px);
+  height: 274px;
+  width: 4px;
+  border-radius: 5px;
+  background: var(--line);
+  overflow: hidden;
+}
+.wiring:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, var(--beam), transparent);
+  height: 32%;
+  animation: wire 2s linear infinite;
+}
+@keyframes wire {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(340%);
+  }
+}
+.inspector {
+  padding: clamp(20px, 3vw, 42px);
+  min-width: 0;
+}
+.folio .inspector h2 {
+  font-size: clamp(23px, 2.1vw, 30px);
+  margin: 0 0 18px;
+}
+.cases button,
+.transport button,
+.trace button {
+  background: var(--paper);
+}
+.trace {
+  display: grid;
+  gap: 6px;
+  margin: 22px 0 14px;
+  animation: traceIn 0.45s ease both;
+}
+@keyframes traceIn {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+.trace button {
+  border-radius: 12px;
+  justify-content: space-between;
+  text-align: left;
+}
+.trace span {
+  min-width: 54px;
+  opacity: 0.9;
+  font-size: 13px;
+}
+.trace strong {
+  flex: 1;
+}
+.transport svg {
+  width: 16px;
+  height: 16px;
+}
+.insight {
+  margin-top: 20px;
+  min-height: 114px;
+}
+.folio .insight p {
+  font-size: 16px;
+  margin: 6px 0;
+}
+.replaySource {
+  color: var(--primary);
+  justify-content: start;
+  padding: 0;
+}
+@media (max-width: 850px) {
+  .replayPanel {
+    grid-template-columns: 1fr;
+  }
+  .machine {
+    min-height: 160px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .level {
+    height: 120px;
+    padding-bottom: 24px;
+  }
+  .level span {
+    right: auto;
+    font-size: 11px;
+  }
+  .plate {
+    width: clamp(50px, 13vw, 78px);
+    height: clamp(50px, 13vw, 78px);
+    border-radius: 17px;
+  }
+  .plate svg {
+    width: 30px;
+    height: 30px;
+  }
+  .wiring {
+    transform: rotate(-90deg);
+    height: 66vw;
+    top: calc(50% - 33vw - 10px);
+    left: 50%;
+  }
+  .replay button {
+    font-size: 13px;
+    padding: 9px 11px;
+  }
+  .trace button svg {
+    display: none;
+  }
+  .replayTabs button,
+  .cases button {
+    flex: 1;
+  }
+  .replayTabs,
+  .cases {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .replayTabs button,
+  .cases button {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+  .transport {
+    gap: 5px;
+  }
+  .transport button {
+    flex: auto;
+  }
+  .inspector {
+    padding: 18px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay *,
+  .wiring:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

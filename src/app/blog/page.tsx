@@ -15,7 +15,7 @@ export default function BlogList() {
     { label: 'ALL POSTS', value: 'all' },
     { label: 'CYBER SECURITY', value: 'cybersecurity' },
     { label: 'AI', value: 'ai' },
-    { label: 'FULL STACK', value: 'fullstack' }
+
   ];
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -39,7 +39,7 @@ export default function BlogList() {
   });
 
   return (
-    <div className="min-h-screen bg-cyber-bg text-cyber-text font-sans selection:bg-cyber-cyan/35 relative z-10 py-16 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-cyber-bg text-cyber-text font-sans selection:bg-cyber-cyan/35 relative z-10 py-16 px-4 sm:px-6 lg:px-8">
       
       {/* Background ambient radial glows */}
       <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-cyber-cyan/5 to-transparent pointer-events-none" />
@@ -66,10 +66,10 @@ export default function BlogList() {
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold font-display leading-tight">
-            Security & Tech Blog
+            Security & AI notes
           </h1>
           <p className="text-sm text-cyber-slate font-sans max-w-xl">
-            Writing about secure programming models, ethical scripting concepts, and AI integrations.
+            Notes from my Cyber Security coursework and experiments with developer tools.
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export default function BlogList() {
           <div className="md:col-span-6 flex items-center gap-3 px-4 border border-cyber-cyan/15 rounded-lg bg-cyber-panel">
             <Search className="w-4 h-4 text-cyber-cyan shrink-0" />
             <input
-              type="text"
+              type="search"
               aria-label="Search articles" placeholder="Search posts or tags..."
               value={search}
               onChange={handleSearchChange}
@@ -93,6 +93,7 @@ export default function BlogList() {
             {categories.map(c => (
               <button
                 key={c.value}
+                aria-pressed={activeFilter===c.value}
                 onClick={() => handleFilterClick(c.value)}
                 className={`px-3 py-2 border rounded-lg cursor-pointer transition-all duration-200 ${
                   activeFilter === c.value
@@ -166,6 +167,6 @@ export default function BlogList() {
         </div>
 
       </div>
-    </div>
+    </main>
   );
 }

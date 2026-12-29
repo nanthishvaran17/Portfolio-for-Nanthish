@@ -717,6 +717,7 @@ nav [aria-current] {
   gap: 12px;
   box-shadow: 0 5px 14px #3250a008;
 }
+.matchTotal { display:block; margin:14px 0; color:var(--muted); font-size:14px; font-weight:600 }
 .library article strong {
   font-size: 14px;
   color: var(--secondary);
@@ -1438,3 +1439,13 @@ nav [aria-current] {
     font-size: 9pt;
   }
 }
+.readingMenu {padding:18px 22px;border:1px solid var(--line);background:var(--surface);border-radius:20px}
+.readingMenu div {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.readingMenu a,.readingMenu button,.lesson>a {display:inline-flex;align-items:center;min-height:44px;color:var(--primary);font-weight:600}
+.readingMenu a {display:flex;border-bottom:1px solid var(--line)}
+.readingMenu a:last-child {border:none}
+.readingMenu button{padding:6px 13px;border-radius:32px;background:var(--paper)}
+.readingMenu [aria-pressed=true]{background:var(--primary);color:var(--surface)}
+.readingLarge :is(p,li){font-size:1.32rem;line-height:1.8}
+.readingLarge pre {font-size:1.08rem}
+.lesson {flex-wrap:wrap}

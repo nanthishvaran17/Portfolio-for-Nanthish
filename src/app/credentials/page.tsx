@@ -12,7 +12,7 @@ const courses = [
     "IBM",
     "Python 101 for Data Science",
     "Python and data handling",
-    "/projects?find=Python",
+    "/projects?find=Python#library",
     "Find Python projects",
   ],
   [
@@ -26,7 +26,7 @@ const courses = [
     "NPTEL",
     "Renewable Energy Engineering",
     "Solar, wind and biomass energy systems",
-    "/projects?find=Solar",
+    "/projects?find=Solar#library",
     "View the solar UI concept",
   ],
 ];

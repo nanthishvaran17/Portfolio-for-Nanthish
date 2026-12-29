@@ -14,6 +14,7 @@ interface PageProps {
 }
 
 export default function BlogPostDetail({ params }: PageProps) {
+  const [large,resize]=React.useState(false);
   const post = blogsData.find(b => b.slug === params.slug);
 
   if (!post) {
@@ -54,16 +55,10 @@ export default function BlogPostDetail({ params }: PageProps) {
       const trimmed = line.trim();
 
       // 2. Headings
-      if (trimmed.startsWith('# ')) {
-        return (
-          <h1 key={idx} className="text-2xl sm:text-3xl font-extrabold font-display text-cyber-text pt-6 pb-2">
-            {trimmed.replace('# ', '')}
-          </h1>
-        );
-      }
+      if (trimmed.startsWith('# ')) return null;
       if (trimmed.startsWith('## ')) {
         return (
-          <h2 key={idx} className="text-lg sm:text-xl font-bold font-display text-cyber-cyan pt-5 pb-1.5">
+          <h2 id={"section-"+idx} key={idx} className="text-lg sm:text-xl font-bold font-display text-cyber-cyan pt-5 pb-1.5">
             {trimmed.replace('## ', '')}
           </h2>
         );
@@ -109,7 +104,7 @@ export default function BlogPostDetail({ params }: PageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-cyber-bg text-cyber-text font-sans selection:bg-cyber-cyan/35 relative z-10 py-16 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-cyber-bg text-cyber-text font-sans selection:bg-cyber-cyan/35 relative z-10 py-16 px-4 sm:px-6 lg:px-8">
       
       {/* Background ambient radial glows */}
       <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-cyber-cyan/5 to-transparent pointer-events-none" />
@@ -156,9 +151,13 @@ export default function BlogPostDetail({ params }: PageProps) {
           </div>
         </div>
 
-        {/* Article Parsed Body */}
+        <div className="readingMenu">
+          <div><strong>In this article</strong>
+          <button aria-pressed={large} onClick={()=>resize(!large)}>Larger text</button></div>
+          {post.content.split("\n").map((line,i)=>line.startsWith("## ")?<a href={"#section-"+i} key={i}>{line.slice(3)}</a>:null)}
+        </div>
         <div className="cyber-panel p-6 sm:p-8 rounded-xl border border-cyber-cyan/15 bg-cyber-panel-glow">
-          <div className="space-y-1">
+          <div className={large?"space-y-1 readingLarge":"space-y-1"}>
             {renderMarkdown(post.content)}
           </div>
         </div>
@@ -176,6 +175,6 @@ export default function BlogPostDetail({ params }: PageProps) {
         </div>
 
       </div>
-    </div>
+    </main>
   );
 }

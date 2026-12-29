@@ -245,7 +245,7 @@ export default function ProjectLab({ fixed }: { fixed?: number }) {
               aria-pressed={active === i}
               key={item.id}
               onClick={() => {
-                history.replaceState(null, "", "#" + item.id);
+                history.replaceState(history.state, "", "#" + item.id);
                 set(i);
                 copy("");
               }}
@@ -267,6 +267,7 @@ export default function ProjectLab({ fixed }: { fixed?: number }) {
           {fixed === undefined && (
             <a href={"/projects/" + stories[active].slug}>Case study →</a>
           )}
+          <a href={"/systems?demo=" + current.id}>Replay the logic →</a>
           <details>
             <summary>
               <BookOpen size={18} />

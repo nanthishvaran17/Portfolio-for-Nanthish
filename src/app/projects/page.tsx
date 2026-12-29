@@ -9,9 +9,12 @@ export default function Work() {
       <span className="kicker">Engineering portfolio</span>
       <h1>From problem to product.</h1>
       <p>
-        Explore the decisions behind three applications, or search the full
-        collection by skill and purpose.
+        Explore three interactive case studies, or search the full collection by
+        skill and purpose.
       </p>
+      <a className="back" href="/projects/career-advisory">
+        Innovation Day winner · Career &amp; Education Advisor →
+      </a>
       <div className="caseList">
         {stories.map((s, i) => (
           <Link key={s.id} href={"/projects/" + s.slug}>

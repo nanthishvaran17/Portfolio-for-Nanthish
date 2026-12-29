@@ -18,6 +18,7 @@ import CommandPalette from "@/components/ui/CommandPalette";
 import MatrixRain from "@/components/ui/MatrixRain";
 import ChatBotWidget from "@/components/ui/ChatBotWidget";
 import { getAudioEnabled, setAudioEnabled } from "@/utils/audio";
+import { projects } from "@/data/projects";
 import { blogsData } from "@/data/portfolioData";
 
 const github = "https://github.com/nanthishvaran17";
@@ -100,7 +101,7 @@ export default function Home() {
           <a href="/projects">
             <Layers />
             <span>
-              <b>20</b>Projects showcased
+              <b>{projects.length}</b>Projects showcased
             </span>
           </a>
           <a href="#achievements">

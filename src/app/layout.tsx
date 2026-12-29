@@ -32,6 +32,7 @@ export default function RootLayout({
             <a href="/">Nanthish S</a>
             <a href="/projects">Work</a>
             <a href="/labs">Student lab</a>
+            <a href="/systems">Engineering replay</a>
             <a href="/profile">Recruiter brief</a>
             <a href="/contact">Contact</a>
             <a href="#">Back to top ↑</a>

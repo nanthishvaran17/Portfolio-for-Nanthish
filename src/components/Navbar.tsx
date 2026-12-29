@@ -25,6 +25,12 @@ const nav = [
 ];
 const results = [
   [
+    "Engineering replay",
+    "/systems",
+    "Interactive",
+    "system design architecture walkthrough data flow logic simulation",
+  ],
+  [
     "Inside my notebook",
     "/#thinking",
     "Interactive",

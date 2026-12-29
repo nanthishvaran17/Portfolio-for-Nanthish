@@ -10,6 +10,9 @@ export default function Lab() {
         exercise below each demo to check your thinking. Everything here uses
         sample data.
       </p>
+      <a className="back" href="/systems">
+        Follow a decision step by step →
+      </a>
       <section className="blockSection" id="projects">
         <ProjectLab />
       </section>
