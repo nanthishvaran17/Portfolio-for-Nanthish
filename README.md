@@ -13,6 +13,14 @@ Cyber Security student and full-stack developer at Nandha Engineering College, E
 - Open Skills for the interactive terminal, or press Ctrl+K or ⌘K on the home page for quick navigation.
 - First-time visitors see a short greeting and an animated SVG. Reduced motion preferences are respected. No account is required.
 
+## Interactive project preview
+
+![Sample tracker dashboard](docs/tracker.webp)
+
+[Mobile dark mode](docs/tracker-mobile.webp) · Choose a week and switch between attendance and problem counts. All three examples use fictional data. Pending checks remain separate from absences.
+
+The contact section shows local times for India, Dubai, New York and San Francisco. Visitors can copy the email address or open the portfolio FAQ.
+
 ## Design
 
 | Role | Light | Dark |

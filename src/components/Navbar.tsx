@@ -3,6 +3,31 @@ import { useState, useEffect } from "react";
 import { Moon, Sun, Menu, X, ArrowUpRight } from "lucide-react";
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState("");
+  useEffect(() => {
+    const sections = Array.from(
+      document.querySelectorAll("main.home > section[id]"),
+    );
+    function update() {
+      const visible = sections.filter(
+        (el) => el.getBoundingClientRect().top <= window.innerHeight * 0.35,
+      );
+      setCurrent(
+        location.pathname.startsWith("/blog")
+          ? "writing"
+          : location.pathname.startsWith("/projects")
+            ? "projects"
+            : visible[visible.length - 1]?.id || "",
+      );
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
   useEffect(() => {
     const close = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
@@ -20,15 +45,38 @@ export default function Header() {
   }
   return (
     <header className="mast">
+      <a className="skip" href="#content">
+        Skip to content
+      </a>
       <div className="wrap row">
         <a className="brand row" href="/" onClick={() => setOpen(false)}>
           <b>N</b> Nanthish S
         </a>
         <nav className={open ? "expanded" : ""} onClick={() => setOpen(false)}>
-          <a href="/#projects">Projects</a>
-          <a href="/#about">About</a>
-          <a href="/#skills">Skills</a>
-          <a href="/blog">Writing</a>
+          <a
+            aria-current={current === "projects" ? "location" : undefined}
+            href="/#projects"
+          >
+            Projects
+          </a>
+          <a
+            aria-current={current === "about" ? "location" : undefined}
+            href="/#about"
+          >
+            About
+          </a>
+          <a
+            aria-current={current === "skills" ? "location" : undefined}
+            href="/#skills"
+          >
+            Skills
+          </a>
+          <a
+            aria-current={current === "writing" ? "location" : undefined}
+            href="/blog"
+          >
+            Writing
+          </a>
         </nav>
         <button
           onClick={toggle}

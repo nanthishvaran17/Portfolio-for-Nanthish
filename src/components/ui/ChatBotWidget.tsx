@@ -18,7 +18,15 @@ export default function ChatBotWidget() {
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const close = (e:KeyboardEvent) => {if(e.key==="Escape")setIsOpen(false)};
+    window.addEventListener("keydown", close);
+    return ()=>window.removeEventListener("keydown", close);
+  },[isOpen]);
+
   const quickQuestions = [
+    'Show me the tracker',
     'Tell me about your Career Advisory System',
     'What security tools do you know?',
     'Are you available for internships?',
@@ -39,7 +47,8 @@ export default function ChatBotWidget() {
 
   useEffect(() => {
     if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+      const log = messagesEndRef.current.parentElement;
+      if (log) log.scrollTop = log.scrollHeight;
     }
   }, [messages, isTyping]);
 
@@ -63,7 +72,9 @@ export default function ChatBotWidget() {
       let botResponse = '';
       const prompt = text.toLowerCase();
 
-      if (prompt.includes('career') || prompt.includes('advisory') || prompt.includes('education')) {
+      if (prompt.includes('tracker') || prompt.includes('leetcode') || prompt.includes('project')) {
+        botResponse = 'Nanthish led the team behind Nandha LeetCode Tracker. Try the sample dashboard under Selected projects to see how it handles attendance and problem solving.';
+      } else if (prompt.includes('career') || prompt.includes('advisory') || prompt.includes('education')) {
         botResponse = 'Nanthish designed the AI-based Career Advisory System. It helps students explore careers and scholarships based on their interests and skills.';
       } else if (prompt.includes('security') || prompt.includes('tool') || prompt.includes('kali') || prompt.includes('nmap')) {
         botResponse = 'Nanthish has experience in network penetration testing, cryptography, and traffic inspection. His security stack includes Kali Linux, Nmap, Wireshark, Burp Suite, and OWASP Top 10 guidelines.';
@@ -96,7 +107,7 @@ export default function ChatBotWidget() {
   };
 
   return (
-    <div className="fixed bottom-4 right-[4vw] z-40 select-none">
+    <div className={isOpen ? "fixed bottom-4 right-[4vw] z-40" : "faqLauncher"}>
       {/* Floating Toggle Button */}
       {!isOpen && (
         <button
@@ -104,27 +115,27 @@ export default function ChatBotWidget() {
             setIsOpen(true);
             playSuccess();
           }}
-          className="w-14 h-14 rounded-full bg-cyber-bg border border-cyber-cyan/30 text-cyber-cyan shadow-lg hover:shadow-cyber-cyan/20 flex items-center justify-center hover:scale-105 hover:bg-cyber-cyan/5 hover:border-cyber-cyan transition-all duration-200"
+          className="row copy"
           title="Ask portfolio FAQ"
           aria-label="Toggle portfolio FAQ"
         >
-          <Bot className="w-6 h-6 animate-pulse" />
+          <Bot size={20} /> Ask about my work
         </button>
       )}
 
       {/* Chat Window Panel */}
       {isOpen && (
         <div className="w-80 max-w-[90vw] md:w-96 h-[480px] max-h-[85dvh] rounded-xl border border-cyber-cyan/30 bg-cyber-panel-glow shadow-2xl overflow-hidden flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-200">
-          
+
           {/* Header */}
           <div className="px-4 py-3 bg-cyber-panel border-b border-cyber-cyan/15 flex justify-between items-center">
             <div className="flex items-center gap-2">
-              <Bot className="w-5 h-5 text-cyber-cyan shrink-0 animate-bounce" />
+              <Bot className="w-5 h-5 text-cyber-cyan shrink-0 " />
               <div>
-                <h3 className="text-xs font-mono font-bold text-cyber-text tracking-wider uppercase">Portfolio FAQ</h3>
+                <h3 className="text-sm font-sans font-bold text-cyber-text tracking-wider uppercase">Portfolio FAQ</h3>
                 <div className="flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3 text-green-400" />
-                  <span className="text-[9px] font-mono text-green-400 uppercase tracking-widest">Secure Link</span>
+                  <ShieldCheck className="w-3 h-3 text-cyber-slate" />
+                  <span className="text-sm font-sans text-cyber-slate uppercase tracking-widest">Local answers</span>
                 </div>
               </div>
             </div>
@@ -133,7 +144,7 @@ export default function ChatBotWidget() {
                 setIsOpen(false);
                 playKeyPress();
               }}
-              className="text-cyber-slate hover:text-red-400 transition-colors p-1"
+              aria-label="Close FAQ" className="text-cyber-slate hover:text-red-400 transition-colors p-1"
             >
               <X className="w-4 h-4" />
             </button>
@@ -147,7 +158,7 @@ export default function ChatBotWidget() {
                 className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-lg p-2.5 text-xs font-mono leading-relaxed ${
+                  className={`max-w-[85%] rounded-lg p-2.5 text-sm font-sans leading-relaxed ${
                     msg.sender === 'user'
                       ? 'bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/25 rounded-tr-none'
                       : 'bg-cyber-panel border border-cyber-slate/15 text-cyber-text rounded-tl-none'
@@ -160,14 +171,14 @@ export default function ChatBotWidget() {
 
             {isTyping && (
               <div className="flex justify-start">
-                <div className="bg-cyber-panel border border-cyber-slate/15 rounded-lg rounded-tl-none p-2.5 text-xs font-mono text-cyber-cyan flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyber-cyan animate-bounce" style={{ animationDelay: '0ms' }} />
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyber-cyan animate-bounce" style={{ animationDelay: '150ms' }} />
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyber-cyan animate-bounce" style={{ animationDelay: '300ms' }} />
+                <div className="bg-cyber-panel border border-cyber-slate/15 rounded-lg rounded-tl-none p-2.5 text-sm font-sans text-cyber-cyan flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyber-cyan " style={{ animationDelay: '0ms' }} />
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyber-cyan " style={{ animationDelay: '150ms' }} />
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyber-cyan " style={{ animationDelay: '300ms' }} />
                 </div>
               </div>
             )}
-            
+
             <div ref={messagesEndRef} />
           </div>
 
@@ -177,7 +188,7 @@ export default function ChatBotWidget() {
               <button
                 key={idx}
                 onClick={() => handleSendMessage(q)}
-                className="text-[9px] font-mono border border-cyber-cyan/20 rounded-full px-2 py-1 text-cyber-cyan bg-cyber-cyan/5 hover:bg-cyber-cyan/15 hover:border-cyber-cyan transition-colors shrink-0"
+                className="text-sm font-sans border border-cyber-cyan/20 rounded-full px-2 py-1 text-cyber-cyan bg-cyber-cyan/5 hover:bg-cyber-cyan/15 hover:border-cyber-cyan transition-colors shrink-0"
               >
                 {q}
               </button>
@@ -188,14 +199,14 @@ export default function ChatBotWidget() {
           <div className="p-3 bg-cyber-panel border-t border-cyber-cyan/15 flex items-center gap-2">
             <input
               type="text"
-              placeholder="Ask a question..."
+              autoFocus aria-label="Ask a question" placeholder="Ask a question..."
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="flex-1 bg-cyber-panel text-xs text-cyber-text border border-cyber-cyan/15 rounded-lg px-3 py-2 outline-none focus:border-cyber-cyan/50 font-mono"
+              className="flex-1 min-w-0 bg-cyber-panel text-base text-cyber-text border border-cyber-cyan/15 rounded-lg px-3 py-2 outline-none focus:border-cyber-cyan/50 font-mono"
             />
             <button
-              onClick={() => handleSendMessage(inputValue)}
+              aria-label="Send question" onClick={() => handleSendMessage(inputValue)}
               className="p-2 rounded-lg bg-cyber-cyan/15 hover:bg-cyber-cyan/25 border border-cyber-cyan/25 text-cyber-cyan hover:scale-105 transition-all"
             >
               <Send className="w-3.5 h-3.5" />

@@ -22,7 +22,7 @@ export default function RootLayout({
           }}
         />
         <Header />
-        {children}
+        <div id="content" tabIndex={-1}>{children}</div>
       </body>
     </html>
   );

@@ -7,12 +7,13 @@ import {
   Github,
   Linkedin,
   MapPin,
-  BarChart3,
+  Copy,
   GraduationCap,
   Recycle,
   BookOpen,
   TerminalSquare,
 } from "lucide-react";
+import TrackerPreview from "@/components/TrackerPreview";
 import Contact from "@/components/sections/Contact";
 import Terminal from "@/components/ui/Terminal";
 import CommandPalette from "@/components/ui/CommandPalette";
@@ -24,15 +25,6 @@ import { blogsData, skillsData } from "@/data/portfolioData";
 const github = "https://github.com/nanthishvaran17";
 const linkedin = "https://www.linkedin.com/in/nanthish-s/";
 const work = [
-  {
-    icon: BarChart3,
-    title: "Nandha LeetCode Tracker",
-    label: "Lead developer · System architecture",
-    copy: "How do you tell a missed contest from a failed data sync? I led a three-person team building a tracker that keeps those cases separate for around 650 students across three departments.",
-    stack: "FastAPI · React · PostgreSQL",
-    link: github + "/Leetcodeurl-s",
-    action: "View on GitHub",
-  },
   {
     icon: GraduationCap,
     title: "Career & Education Advisor",
@@ -76,7 +68,40 @@ const groups = {
   ai: "AI & data",
   tools: "Developer tools",
 };
+function ContactTimes() {
+  const [now, setNow] = useState<Date>();
+  useEffect(() => {
+    const update = () => setNow(new Date());
+    update();
+    const timer = setInterval(update, 15000);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <dl className="zones" aria-label="Current local times">
+      {[
+        ["India (my time)", "Asia/Kolkata"],
+        ["Dubai, UAE", "Asia/Dubai"],
+        ["New York, US", "America/New_York"],
+        ["San Francisco, US", "America/Los_Angeles"],
+      ].map(([city, timeZone]) => (
+        <div key={city}>
+          <dt>{city}</dt>
+          <dd>
+            {now?.toLocaleTimeString("en-US", {
+              weekday: "short",
+              hour: "numeric",
+              minute: "2-digit",
+              timeZone,
+            }) ?? "—"}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export default function Home() {
+  const [copyStatus, setCopyStatus] = useState("Copy email");
   const [first, welcome] = useState(false);
   const [matrix, rain] = useState(false);
   const [terminal, show] = useState(false);
@@ -114,8 +139,8 @@ export default function Home() {
               <br /> & full-stack developer.
             </h2>
             <p>
-              {first && "Welcome! "}I build software for students and faculty, from contest tracking
-              to career guidance.
+              {first && "Welcome! "}I build software for students and faculty,
+              from contest tracking to career guidance.
             </p>
             <div className="row actions">
               <a className="pill" href="#projects">
@@ -182,6 +207,7 @@ export default function Home() {
       </div>
       <section className="wrap blockSection" id="projects">
         <h2>Selected projects</h2>
+        <TrackerPreview />
         <div className="cards">
           {work.map(({ icon: Icon, ...w }) => (
             <article key={w.title}>
@@ -258,7 +284,7 @@ export default function Home() {
         </div>
         {terminal && <Terminal onTriggerMatrix={() => rain(true)} />}
       </section>
-      <section className="wrap blockSection">
+      <section className="wrap blockSection" id="writing">
         <h2>Writing</h2>
         {blogsData.map((post) => (
           <a className="entry" key={post.slug} href={"/blog/" + post.slug}>
@@ -281,8 +307,26 @@ export default function Home() {
             <a href="mailto:nanthishvaran17@gmail.com">
               nanthishvaran17@gmail.com
             </a>
+            <button
+              className="row copy"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(
+                    "nanthishvaran17@gmail.com",
+                  );
+                  setCopyStatus("Email copied");
+                } catch {
+                  setCopyStatus("Select the address above to copy");
+                }
+              }}
+            >
+              <Copy size={16} />
+              <span aria-live="polite">{copyStatus}</span>
+            </button>
             <a href={linkedin}>LinkedIn ↗</a>
             <a href={github}>GitHub ↗</a>
+            <ContactTimes />
+            <ChatBotWidget />
           </div>
           <Contact />
         </div>
@@ -290,7 +334,6 @@ export default function Home() {
       <footer className="wrap">
         © Nanthish S · <a href="#">Back to top ↑</a>
       </footer>
-      <ChatBotWidget />
       <MatrixRain isActive={matrix} onClose={() => rain(false)} />
     </main>
   );
