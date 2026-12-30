@@ -193,9 +193,20 @@
 .stationBar button:first-child {
   padding-inline: 16px;
 }
-.stationBar i {
-  width: 45px;
-  border-top: 1px dashed white;
+.stationBar a small {
+  padding: 3px 7px;
+  border-radius: 12px;
+  background: #ffffff24;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stationBar a svg:last-child {
+    transition: transform .25s ease;
+  }
+  .stationBar a:is(:hover, :focus-visible) svg:last-child {
+    transform: translateY(3px);
+  }
 }
 .stationBar :is(button, a):hover {
   background: #345778;
@@ -530,9 +541,6 @@ body:has(.trial[open]) {
   .stationBar button:first-child {
     padding-inline: 10px;
   }
-  .stationBar i {
-    width: 18px;
-  }
   .stationBar div {
     gap: 5px;
   }
@@ -568,19 +576,11 @@ body:has(.trial[open]) {
   }
 }
 @media (max-width: 370px) {
-  .stationBar a svg:last-child,
-  .stationBar i {
-    display: none;
-  }
-  .stationBar a i + svg {
+  .stationBar a svg:last-child {
     display: none;
   }
   .stationBar a {
     font-size: 11px;
-  }
-  .stationBar i {
-    display: block;
-    width: 8px;
   }
   .valleyActions .pill {
     padding-inline: 10px;

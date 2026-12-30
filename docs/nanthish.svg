@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 610" role="img" aria-labelledby="title desc">
 <title id="title">Nanthish S · Cybersecurity and full-stack development</title>
-<desc id="desc">A kite flies over the hills between Dharmapuri and Erode. Adapted from the portfolio’s Valley illustration.</desc>
+<desc id="desc">The Nanthish monogram above a kite flying over a mountain valley. Adapted from the portfolio’s Valley illustration.</desc>
 <style>
 :root {--land0: #e9ae95;
   --land1: #c5878b;
@@ -920,7 +920,13 @@ text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:var(--letter);text-ancho
 <circle class="firefly" fill="#ffed91" cx="239.1662073978997" cy="196" r="2.3" style="animation-delay:-2.817617304072537s">
 </circle>
 </g>
-<text x="800" y="81" font-size="25" font-weight="700" letter-spacing="5">DHARMAPURI  →  ERODE</text>
+<g transform="translate(800 68)">
+  <path d="M-130 0H-49M49 0H130" stroke="var(--letter)" stroke-width="2" opacity=".25"/>
+  <g transform="scale(1.42) translate(-21 -21)">
+    <path d="M5 33L12 8 28 33 36 8" stroke="var(--letter)" stroke-linejoin="round" stroke-linecap="round" stroke-width="6" fill="none"/>
+    <circle cx="37" cy="33" r="3" fill="#12a584"/>
+  </g>
+</g>
 <text x="800" y="222" font-weight="800" font-size="148" letter-spacing="-8">Nanthish S<tspan fill="var(--flare)">.</tspan></text>
 <path class="ink" pathLength="1" d="M787 249Q915 226 1123 238Q1010 237 930 251" stroke="var(--flare)" fill="none" stroke-width="5" stroke-linecap="round"/>
 <text x="800" y="307" font-size="35" font-weight="600">Cybersecurity · Full-stack development</text>

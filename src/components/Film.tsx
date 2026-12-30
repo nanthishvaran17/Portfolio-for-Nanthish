@@ -16,8 +16,8 @@ import Image from "next/image";
 const frames = [
   {
     tag: "Nanthish S · Nandha Engineering College",
-    title: "From Dharmapuri, Tamil Nadu.",
-    text: "I’m a third-year Cyber Security student. I build software for the people around me.",
+    title: "Who will use this?",
+    text: "I study cybersecurity. My projects start with questions from students, mentors and construction crews.",
     link: "/journey",
     cta: "My journey",
   },

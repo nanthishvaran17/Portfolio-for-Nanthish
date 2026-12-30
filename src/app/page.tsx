@@ -6,7 +6,7 @@ import {
   Download,
   Pause,
   Play,
-  MapPin,
+  Clapperboard,
   Github,
   Linkedin,
   Mail,
@@ -110,11 +110,10 @@ export default function Home() {
         </div>
         <div className="stationBar wrap">
           <a href="#ride">
-            <MapPin size={17} />
-            {ta ? "தருமபுரி" : "Dharmapuri"}
-            <i />
-            {ta ? "ஈரோடு" : "Erode"}
-            <ArrowUpRight size={15} />
+            <Clapperboard size={17} aria-hidden="true" />
+            {ta ? "என் கதை" : "My story"}
+            <small>{ta ? "42 வி" : "42s"}</small>
+            <ArrowDown size={15} aria-hidden="true" />
           </a>
           <div>
             <button

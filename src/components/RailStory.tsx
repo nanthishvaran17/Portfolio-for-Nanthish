@@ -4,11 +4,11 @@ import { Pause, Play, RotateCcw, ArrowUpRight } from "lucide-react";
 const stops = [
   [
     "Home",
-    "Dharmapuri district",
-    "Dharmapuri is home. When I build an app, I think about how someone here would use it on a phone, in Tamil.",
-    "வீடு",
-    "தருமபுரி மாவட்டம்",
-    "தருமபுரி என் சொந்த ஊர். இங்குள்ளவர்கள் தங்கள் கைப்பேசியில் தமிழில் எப்படி ஒரு செயலியைப் பயன்படுத்துவார்கள் என்று யோசித்தே அதை உருவாக்குகிறேன்.",
+    "Designing for Tamil speakers",
+    "When I design a screen, I ask whether someone could use it on a phone and hear the answer in Tamil.",
+    "தொடக்கம்",
+    "தமிழில் ஒரு செயலி",
+    "கைப்பேசியில் ஒரு செயலியைப் பயன்படுத்தும்போது பதிலைத் தமிழிலேயே கேட்க முடியுமா என்று யோசிப்பேன்.",
   ],
   [
     "Fields",
@@ -20,11 +20,11 @@ const stops = [
   ],
   [
     "College",
-    "Erode district",
-    "At Nandha Engineering College, I study Cyber Security and lead the team behind our coding contest tracker.",
+    "Checking attendance fairly",
+    "A student can enter a contest without solving a problem. I designed our tracker to record participation separately from the score.",
     "கல்லூரி",
-    "ஈரோடு மாவட்டம்",
-    "ஈரோடு நந்தா பொறியியல் கல்லூரியில் சைபர் பாதுகாப்பு படிக்கிறேன். நிரலாக்கப் போட்டிகளைக் கண்காணிக்கும் எங்கள் குழுவை வழிநடத்துகிறேன்.",
+    "வருகையும் மதிப்பெண்ணும்",
+    "ஒரு கேள்விக்கும் விடையளிக்காத மாணவரும் போட்டியில் பங்கேற்றிருக்கலாம். அதனால் வருகையையும் மதிப்பெண்ணையும் தனித்தனியாகப் பதிவு செய்கிறோம்.",
   ],
 ];
 const run = 42;
@@ -219,7 +219,7 @@ const Panorama = memo(function Panorama() {
             <use href="#worker" />
           </g>
         ))}
-        {["DHARMAPURI", "TAMIL NADU", "ERODE"].map((place, i) => (
+        {["HOME", "FIELDS", "COLLEGE"].map((place, i) => (
           <g key={place} transform={`translate(${514 + i * 1080} 254)`}>
             <path stroke="#374439" strokeWidth="5" d="M-61 0v78M61 0v78" />
             <rect
@@ -239,7 +239,7 @@ const Panorama = memo(function Panorama() {
               fontWeight="bold"
               y="8"
             >
-              {["தருமபுரி", "தமிழ்நாடு", "ஈரோடு"][i]}
+              {["தொடக்கம்", "வயல்கள்", "கல்லூரி"][i]}
             </text>
             <text
               textAnchor="middle"
@@ -327,9 +327,9 @@ export default function RailStory({
   return (
     <section className="railStory wrap" id="ride" ref={box}>
       <div className="railTitle">
-        <h2>{ta ? "என் பயணம்" : "Home to college"}</h2>
+        <h2>{ta ? "என் கதை" : "Why I build"}</h2>
         <a href="/journey">
-          {ta ? "என் கதை" : "My story"} <ArrowUpRight size={17} />
+          {ta ? "பயணம்" : "Timeline"} <ArrowUpRight size={17} />
         </a>
       </div>
       <div className="routeFrame">
@@ -377,7 +377,7 @@ export default function RailStory({
           >
             {
               [
-                ta ? "என் கதை" : "My roots",
+                ta ? "அறிமுகம்" : "About me",
                 ta ? "மேஸ்திரி" : "Mestri Ledger",
                 ta ? "டிராக்கர்" : "Tracker",
               ][stop]

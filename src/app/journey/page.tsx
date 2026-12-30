@@ -41,10 +41,10 @@ export default function Journey() {
   return (
     <main className="folio wrap">
       <span className="kicker">About Nanthish</span>
-      <h1>From Dharmapuri to Erode.</h1>
+      <h1>My path into engineering</h1>
       <p>
-        My path through Cyber Security, student leadership and software
-        development.
+        I study cybersecurity, chair our IEEE SMC student chapter and lead the
+        team behind Nandha LeetCode Tracker.
       </p>
       <div className="history">
         {entries.map(([year, title, text, url, label]) => (

@@ -1,5 +1,5 @@
 <a href="https://www.nanthishvaran.me/">
-  <img src="docs/nanthish.svg" width="100%" alt="Nanthish S — Cybersecurity and full-stack development. A kite flies over the hills between Dharmapuri and Erode.">
+  <img src="docs/nanthish.svg" width="100%" alt="Nanthish S — Cybersecurity and full-stack development. A kite flies over a mountain valley beneath the Nanthish monogram.">
 </a>
 
 <p align="center">
@@ -30,11 +30,17 @@ One of the hardest questions we faced sounded simple. *Did this student attend t
 
 [Browse all 22 projects](https://www.nanthishvaran.me/projects) · [Replay an engineering decision](https://www.nanthishvaran.me/systems) · [Try the student lab](https://www.nanthishvaran.me/labs)
 
-## From Dharmapuri to Erode
+## Why I build
 
-[![Illustrated train arriving at Nandha Engineering College in Erode](docs/college-trip.webp)](https://www.nanthishvaran.me/#ride)
+[![The College scene in the illustrated project story](docs/college-trip.webp)](https://www.nanthishvaran.me/#ride)
 
-The illustrated journey from my hometown to college has three stops. **Home** introduces Dharmapuri, **Fields** explains why Tamil matters in Mestri Ledger, and **College** leads to the contest tracker. [Take the 42-second ride](https://www.nanthishvaran.me/#ride) at half, normal or double speed, or jump directly to a stop.
+[Watch my 42-second story](https://www.nanthishvaran.me/#ride) or jump straight to one of three scenes.
+
+- **Home** — How would someone use this app on a phone in Tamil?
+- **Fields** — How can a worker check what’s still owed after an advance?
+- **College** — How do we recognise a student who competed but solved no problems?
+
+The train pauses at your chosen scene. You can resume at half, normal or double speed.
 
 <details>
 <summary><strong>See the mobile experience</strong> · English, தமிழ் and the career demo</summary>
