@@ -1,17 +1,39 @@
 export default function Footer() {
   return (
     <footer className="siteEnd">
-      <div className="wrap">
-        <a href="/">Nanthish S</a>
-        <a href="/#postcards">My postcards</a>
-        <a href="/#ride">Train journey</a>
-        <a href="/projects">Work</a>
-        <a href="/labs">Student lab</a>
-        <a href="/studio">Studio</a>
-        <a href="/systems">Engineering replay</a>
-        <a href="/profile">Recruiter brief</a>
-        <a href="/contact">Contact</a>
-        <a href="#top">Back to top ↑</a>
+      <div className="footerMap wrapFooter">
+        <div>
+          <a href="/" className="footName">
+            Nanthish S
+          </a>
+          <p>Cybersecurity &amp; full-stack development</p>
+          <a className="toTop" href="#top">
+            Back to top ↑
+          </a>
+        </div>
+        <div>
+          <strong>Explore</strong>
+          <a href="/projects">Projects</a>
+          <a href="/labs">Student lab</a>
+          <a href="/studio">Studio</a>
+          <a href="/systems">Engineering replay</a>
+        </div>
+        <div>
+          <strong>My story</strong>
+          <a href="/journey">Journey</a>
+          <a href="/#ride">Train journey</a>
+          <a href="/#postcards">Postcards</a>
+          <a href="/credentials">Awards</a>
+        </div>
+        <div>
+          <strong>Connect</strong>
+          <a href="/profile">Recruiter brief</a>
+          <a href="/resume.pdf" download>
+            Résumé ↓
+          </a>
+          <a href="/blog">Writing</a>
+          <a href="/contact">Contact</a>
+        </div>
       </div>
       <div className="endNotes">
         <span>
@@ -37,10 +59,10 @@ export default function Footer() {
             </a>
           </p>
           <p>
-            This browser remembers your theme, story language and saved
-            projects. Clearing site data removes those choices. Sending the
-            contact form shares your name, email, topic, subject and message
-            with FormSubmit for delivery. You can also{" "}
+            This browser remembers your theme, story language, saved projects
+            and sound preference. Clearing site data removes those choices.
+            Sending the contact form shares your name, email, topic, subject and
+            message with FormSubmit for delivery. You can also{" "}
             <a href="mailto:nanthishvaran17@gmail.com">email me directly</a>.
           </p>
         </details>

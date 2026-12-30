@@ -11,19 +11,17 @@ import {
   ArrowUpRight,
   ArrowRight,
 } from "lucide-react";
+import { destinations, currentSection } from "@/data/navigation";
 import { milestones } from "@/data/milestones";
 import { projects } from "@/data/projects";
 import { stories } from "@/data/stories";
 import { blogsData } from "@/data/portfolioData";
 
-const nav = [
-  ["Work", "/projects"],
-  ["Lab", "/labs"],
-  ["Journey", "/journey"],
-  ["Awards", "/credentials"],
-  ["Writing", "/blog"],
-  ["Recruiters", "/profile"],
-];
+const nav = destinations.filter((d) =>
+  ["Work", "Lab", "Journey", "Awards", "Writing", "Recruiters"].includes(
+    d.label,
+  ),
+);
 const results = [
   [
     "Postcards from Nanthish",
@@ -59,7 +57,13 @@ const results = [
     "thinking decisions attendance privacy wages",
   ],
   ["Nanthish S", "/", "Home", "Cyber Security Nandha Engineering College"],
-  ...nav.map(([title, url]) => [
+  [
+    "Four project demos",
+    "/projects#demos",
+    "Interactive",
+    "try samples interactive projects apps previews",
+  ],
+  ...nav.map(({ label: title, href: url }) => [
     title,
     url,
     "Page",
@@ -113,6 +117,17 @@ const results = [
 export default function Header() {
   const path = usePathname();
   const [open, menu] = useState(false);
+  const drawer = useRef<HTMLDialogElement>(null);
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    setDark(document.documentElement.dataset.theme === "dark");
+    const wide = matchMedia("(min-width: 961px)");
+    const reset = () => {
+      if (wide.matches) drawer.current?.close();
+    };
+    wide.addEventListener("change", reset);
+    return () => wide.removeEventListener("change", reset);
+  }, []);
   const [query, search] = useState("");
   const ref = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -137,37 +152,12 @@ export default function Header() {
         .every((q) => row.join(" ").toLowerCase().includes(q)),
     )
     .sort((a, b) => rank(a[0]) - rank(b[0]));
-  useEffect(() => {
-    if (!open) return;
-    const trigger = document.querySelector<HTMLButtonElement>(".mast .mobile");
-    const nav = document.querySelector("#mainNav");
-    function outside(event: Event) {
-      if (
-        event.target instanceof Node &&
-        !nav?.contains(event.target) &&
-        !trigger?.contains(event.target)
-      )
-        menu(false);
-    }
-    function escape(event: KeyboardEvent) {
-      if (event.key === "Escape") trigger?.focus();
-    }
-    document.addEventListener("pointerdown", outside);
-    document.addEventListener("focusin", outside);
-    document.addEventListener("keydown", escape);
-    nav?.querySelector("a")?.focus();
-    return () => {
-      document.removeEventListener("pointerdown", outside);
-      document.removeEventListener("focusin", outside);
-      document.removeEventListener("keydown", escape);
-    };
-  }, [open]);
   function close() {
     ref.current?.close();
-    menu(false);
+    drawer.current?.close();
   }
   function show() {
-    menu(false);
+    drawer.current?.close();
     search("");
     ref.current?.showModal();
     input.current?.focus();
@@ -175,7 +165,12 @@ export default function Header() {
   useEffect(() => {
     close();
     function keyboard(e: KeyboardEvent) {
-      if (document.querySelector("dialog[open]:not(.finder)")) return;
+      if (
+        document.querySelector(
+          "dialog[open]:not(.finder), .studioCommands[open]",
+        )
+      )
+        return;
       if (e.key === "Escape") close();
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -206,6 +201,7 @@ export default function Header() {
   function toggle() {
     const root = document.documentElement;
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    setDark(root.dataset.theme === "dark");
     try {
       localStorage.setItem("portfolio-theme-v2", root.dataset.theme);
     } catch {}
@@ -232,17 +228,13 @@ export default function Header() {
             </svg>
             Nanthish S
           </Link>
-          <nav id="mainNav" className={open ? "expanded" : ""}>
-            {nav.map(([label, url]) => (
+          <nav className="desktopLinks" aria-label="Main">
+            {nav.map(({ label, href: url }) => (
               <Link
                 key={url}
                 onClick={close}
                 href={url}
-                aria-current={
-                  path === url || path.startsWith(url + "/")
-                    ? "page"
-                    : undefined
-                }
+                aria-current={currentSection(path, url)}
               >
                 {label}
               </Link>
@@ -258,7 +250,8 @@ export default function Header() {
           </button>
           <button
             className="theme"
-            aria-label="Switch light or dark mode"
+            aria-label="Dark mode"
+            aria-pressed={dark}
             onClick={toggle}
           >
             <Moon size={19} />
@@ -270,7 +263,11 @@ export default function Header() {
           <button
             aria-controls="mainNav"
             className="mobile"
-            onClick={() => menu(!open)}
+            aria-haspopup="dialog"
+            onClick={() => {
+              drawer.current?.showModal();
+              menu(true);
+            }}
             aria-expanded={open}
             aria-label="Menu"
           >
@@ -278,6 +275,67 @@ export default function Header() {
           </button>
         </div>
       </header>
+      <dialog
+        id="mainNav"
+        ref={drawer}
+        aria-label="Site menu"
+        className="siteDrawer"
+        onClose={() => menu(false)}
+        onClick={(e) => {
+          if (e.target === drawer.current) close();
+        }}
+      >
+        <div>
+          <div className="drawerHeading">
+            <strong>Explore</strong>
+            <button aria-label="Close menu" onClick={close}>
+              <X size={22} />
+            </button>
+          </div>
+          <nav aria-label="All pages">
+            {destinations.map(({ label, href, icon: Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={close}
+                aria-current={currentSection(path, href)}
+              >
+                <Icon size={19} />
+                {label}
+                <ArrowRight size={16} />
+              </Link>
+            ))}
+          </nav>
+          <a className="drawerCV" href="/resume.pdf" download onClick={close}>
+            Download résumé <ArrowUpRight size={17} />
+          </a>
+        </div>
+      </dialog>
+      <nav className="quickNav" aria-label="Quick access">
+        {destinations.slice(0, 5).map(({ label, href, icon: Icon }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={currentSection(path, href)}
+            onClick={(e) => {
+              if (
+                location.pathname === href &&
+                !e.ctrlKey &&
+                !e.metaKey &&
+                !e.shiftKey &&
+                !location.search &&
+                !location.hash
+              ) {
+                e.preventDefault();
+                window.scrollTo({ top: 0 });
+              }
+            }}
+          >
+            <Icon size={20} aria-hidden="true" />
+            {label}
+          </Link>
+        ))}
+      </nav>
       <dialog
         ref={ref}
         className="finder"
@@ -309,7 +367,10 @@ export default function Header() {
               value={query}
               onChange={(e) => search(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter") ref.current?.querySelector("a")?.click();
+                if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  ref.current?.querySelector("a")?.click();
+                }
               }}
             />
             <button onClick={close} aria-label="Close search">
@@ -317,7 +378,9 @@ export default function Header() {
             </button>
           </div>
           <div className="found" key={query}>
-            <small aria-live="polite">{matches.length} results</small>
+            <small aria-live="polite">
+              {matches.length} {matches.length === 1 ? "result" : "results"}
+            </small>
             {matches.map(([title, url, type]) => (
               <a
                 key={url}

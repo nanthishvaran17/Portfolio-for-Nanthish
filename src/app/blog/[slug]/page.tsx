@@ -104,7 +104,7 @@ export default function BlogPostDetail({ params }: PageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-cyber-bg text-cyber-text font-sans selection:bg-cyber-cyan/35 relative z-10 py-16 px-4 sm:px-6 lg:px-8">
+    <main className="writingPage min-h-screen bg-cyber-bg text-cyber-text font-sans selection:bg-cyber-cyan/35 relative z-10 py-16 px-4 sm:px-6 lg:px-8">
       
       {/* Background ambient radial glows */}
       <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-cyber-cyan/5 to-transparent pointer-events-none" />
@@ -169,7 +169,7 @@ export default function BlogPostDetail({ params }: PageProps) {
             onClick={() => playKeyPress()}
             className="inline-flex items-center gap-2 text-xs font-mono text-cyber-cyan hover:text-cyber-text transition-colors"
           >
-            <ArrowLeft className="w-4 h-4 animate-bounce" />
+            <ArrowLeft className="w-4 h-4" />
             Back to writing
           </Link>
         </div>

@@ -74,10 +74,14 @@ The landscape has a pause control. The site respects reduced-motion preferences.
 
 ## Explore the site
 
+On phones, use the bottom bar for **Home**, **Work**, **Lab**, **Journey** and **Contact**. The menu opens all ten main destinations and a résumé download. On short landscape screens the menu keeps those links available while the bottom bar is hidden.
+
+[Ask about my work](https://www.nanthishvaran.me/contact) opens a contact page with a local FAQ. Try “tracker” for a link to the attendance demo or “hiring” for the recruiter brief.
+
 | Destination | What to do |
 | --- | --- |
 | [Project library](https://www.nanthishvaran.me/projects#library) | Search by technology, filter by category and save two projects to compare them. Use **Copy shortlist** to share your picks, or **Copy results link** to send a filtered view. Opening a shared link leaves your own bookmarks intact. |
-| [Studio](https://www.nanthishvaran.me/studio) | Open CyberTrack Nexus and switch between student and mentor views. Explore the 3D showcase, skills and terminal. |
+| [Studio](https://www.nanthishvaran.me/studio) | Open CyberTrack Nexus and switch between student and mentor views. Use **Commands** to find a section. Type `projects` into the local terminal to open the demos. |
 | [Journey](https://www.nanthishvaran.me/journey) · [Awards](https://www.nanthishvaran.me/credentials) | Follow my education, internship and IEEE work, then browse the milestone collection. |
 | [Writing](https://www.nanthishvaran.me/blog) | Search articles on cybersecurity and software development. |
 
@@ -125,12 +129,13 @@ python -m playwright install chromium
 python tests/smoke.py
 ```
 
-The script reads the sitemap, checks mobile and desktop layouts, exercises search, sharing and bookmarks, and simulates contact form responses locally. It sends no email.
+The script reads the sitemap, checks page titles, mobile and desktop layouts, the menu, keyboard navigation, FAQ, terminal, article search, sharing and bookmarks, and simulates contact form responses locally. It sends no email.
 
 ## Where to make changes
 
 | Area | Files |
 | --- | --- |
+| Navigation | [Navbar.tsx](src/components/Navbar.tsx) · [navigation.ts](src/data/navigation.ts) · [navigation.css](src/app/navigation.css) · [Footer.tsx](src/components/Footer.tsx) |
 | Homepage and featured work | [page.tsx](src/app/page.tsx) · [valley.css](src/app/valley.css) |
 | Landscape, motion and train | [Valley.tsx](src/components/Valley.tsx) · [useHomeMotion.ts](src/components/useHomeMotion.ts) · [RailStory.tsx](src/components/RailStory.tsx) |
 | Interactive examples | [Pocket.tsx](src/components/Pocket.tsx) · [CareerPreview.tsx](src/components/CareerPreview.tsx) · [Replay.tsx](src/components/Replay.tsx) |
@@ -146,4 +151,4 @@ The script reads the sitemap, checks mobile and desktop layouts, exercises searc
 
 © 2026 Nanthish S for my original writing and personal artwork. See the [font licence](public/type/OFL.txt) and [icon and software notices](public/notices.txt). Each project links to its own source and contributors.
 
-Theme, story language and saved projects are stored in the browser. The contact form sends the fields you submit to FormSubmit. You can also [email me directly](mailto:nanthishvaran17@gmail.com).
+Theme, story language, sound preference and saved projects are stored in the browser. The contact form sends the fields you submit to FormSubmit. You can also [email me directly](mailto:nanthishvaran17@gmail.com).

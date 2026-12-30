@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./studio.css";
 import "./signature.css";
+import "./navigation.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Navbar";
 
