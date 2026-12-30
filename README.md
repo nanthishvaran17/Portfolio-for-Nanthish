@@ -16,9 +16,9 @@ I’m a third-year cybersecurity student at Nandha Engineering College in Erode,
 
 One of the hardest questions we faced sounded simple. *Did this student attend the contest?* A student can participate without solving a problem. A request can also time out. Those two cases need different answers.
 
-**[Try it on the homepage](https://www.nanthishvaran.me/#projects)** → Open the Tracker demo and switch from **Timeout** to **0 solves**. The count changes from 24 present and one pending to 25 present. The example uses sample data.
+**[Open the Tracker demo](https://www.nanthishvaran.me/#try-tracker)** and switch from **Timeout** to **0 solves**. The count changes from 24 present and one pending to 25 present. The example uses sample data.
 
-## Three projects to try
+## Four projects to try
 
 [![Interactive project cards for the contest tracker, career advisor and Tamil wage ledger](docs/selected.webp)](https://www.nanthishvaran.me/#projects)
 
@@ -27,8 +27,13 @@ One of the hardest questions we faced sounded simple. *Did this student attend t
 | **[Nandha LeetCode Tracker](https://www.nanthishvaran.me/projects/contest-tracker)** | I separated attendance verification from problem counts so faculty can follow up on missing results. | [Source](https://github.com/nanthishvaran17/Leetcodeurl-s) |
 | **[Career & Education Advisor](https://www.nanthishvaran.me/projects/career-advisory)** | We connected career suggestions to aptitude tests and scholarship searches. Our team won **first prize in AI for Education** at Innovation Day 2026. | [Source](https://github.com/nanthishvaran17/Career-And-Guidence-Apps) |
 | **[Mestri Ledger](https://www.nanthishvaran.me/projects/mestri-ledger)** | I built a Tamil voice feature so a construction crew can hear the balance after shifts, advances and payments. | [Source](https://github.com/nanthishvaran17/Mestri-Ledger) |
+| **[CyberTrack Nexus](https://www.nanthishvaran.me/projects/cybertrack-nexus)** | I separated student feedback from private mentor notes. Try switching between the student and assigned mentor views. | [Source](https://github.com/nanthishvaran17/cybertrack-nexus) |
 
-[Compare the featured projects](https://www.nanthishvaran.me/projects?pick=Leetcodeurl-s&pick=Career-And-Guidence-Apps&pick=Mestri-Ledger#library) · [Browse all 22 projects](https://www.nanthishvaran.me/projects) · [Replay an engineering decision](https://www.nanthishvaran.me/systems) · [Try the student lab](https://www.nanthishvaran.me/labs)
+[Tracker](https://www.nanthishvaran.me/projects#try-tracker) · [Career Advisor](https://www.nanthishvaran.me/projects#try-career) · [Mestri Ledger](https://www.nanthishvaran.me/projects#try-ledger) · [CyberTrack Nexus](https://www.nanthishvaran.me/projects#try-nexus)
+
+Switch between the four examples in the demo window. **Copy link** opens the selected demo with fresh sample data. **Ask me** opens a message with the project name in the subject. You can edit it before sending.
+
+[Compare the featured projects](https://www.nanthishvaran.me/projects?pick=Leetcodeurl-s&pick=Career-And-Guidence-Apps&pick=Mestri-Ledger&pick=cybertrack-nexus#library) · [Browse all 22 projects](https://www.nanthishvaran.me/projects) · [Replay an engineering decision](https://www.nanthishvaran.me/systems) · [Try the student lab](https://www.nanthishvaran.me/labs)
 
 ## Postcards from Nanthish
 
@@ -105,7 +110,7 @@ npm start
 | Check | Expected behavior |
 | --- | --- |
 | Switch the introduction to Tamil and back | The introduction and featured project descriptions change language. |
-| Try each featured demo | The attendance count, example career path and wage balance respond to input. Escape closes each dialog. |
+| Try each featured demo | Change the attendance result, career interest, shift count and mentor role. Reset the example or press Escape to return to the card. |
 | Choose a journey chapter, then pause and resume | The story and scenery match the chapter. The distance stays fixed while paused and continues on play. |
 | Enable reduced motion before reloading | The landscape starts paused. The controls remain available. |
 | Save two projects and reload | The saved items remain available for comparison when local storage is enabled. |
@@ -129,7 +134,7 @@ The script reads the sitemap, checks mobile and desktop layouts, exercises searc
 | Homepage and featured work | [page.tsx](src/app/page.tsx) · [valley.css](src/app/valley.css) |
 | Landscape, motion and train | [Valley.tsx](src/components/Valley.tsx) · [useHomeMotion.ts](src/components/useHomeMotion.ts) · [RailStory.tsx](src/components/RailStory.tsx) |
 | Interactive examples | [Pocket.tsx](src/components/Pocket.tsx) · [CareerPreview.tsx](src/components/CareerPreview.tsx) · [Replay.tsx](src/components/Replay.tsx) |
-| Projects and case studies | [projects.ts](src/data/projects.ts) · [stories.ts](src/data/stories.ts) · [Career Advisor page](src/app/projects/career-advisory/page.tsx) |
+| Projects and case studies | [Demo window](src/components/DemoWindow.tsx) · [projects.ts](src/data/projects.ts) · [stories.ts](src/data/stories.ts) · [Career Advisor page](src/app/projects/career-advisory/page.tsx) |
 | Credentials and writing | [milestones.ts](src/data/milestones.ts) · [portfolioData.ts](src/data/portfolioData.ts) |
 | Theme, résumé and README artwork | [globals.css](src/app/globals.css) · [resume.pdf](public/resume.pdf) · [nanthish.svg](docs/nanthish.svg) |
 

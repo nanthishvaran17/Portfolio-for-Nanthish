@@ -1,3 +1,4 @@
+import { askAbout } from "@/data/demos";
 export const metadata = { title: "Career & Education Advisor | Nanthish S" };
 export default function Study() {
   return (
@@ -32,7 +33,11 @@ export default function Study() {
         do immediately.
       </p>
       <br />
-      <a href="/#contact">Discuss this project ↗</a>
+      <a href="/projects#try-career">Try the career demo ↗</a>
+      <br />
+      <a href={askAbout("Career & Education Advisor")}>
+        Discuss this project ↗
+      </a>
     </main>
   );
 }

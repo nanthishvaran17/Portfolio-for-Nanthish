@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Compass, GraduationCap, X, ArrowUpRight } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 
 const paths = [
   [
@@ -35,18 +35,11 @@ export function CareerArt() {
     </span>
   );
 }
-export function CareerPreview({ close }: { close: () => void }) {
+export function CareerPreview() {
   const [active, set] = useState(0);
   const [, role, exercise, study] = paths[active];
   return (
     <div className="careerPreview">
-      <div>
-        <Compass />
-        <strong>Career &amp; Education Advisor</strong>
-        <button aria-label="Close advisor" onClick={close}>
-          <X />
-        </button>
-      </div>
       <h3>What do you enjoy?</h3>
       <div className="interests">
         {paths.map(([interest], i) => (
@@ -68,9 +61,6 @@ export function CareerPreview({ close }: { close: () => void }) {
         </section>
       </div>
       <p>Interactive example with three preset paths.</p>
-      <a href="/projects/career-advisory">
-        Read the case study <ArrowUpRight size={17} />
-      </a>
     </div>
   );
 }

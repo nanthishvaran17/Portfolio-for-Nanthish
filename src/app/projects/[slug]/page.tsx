@@ -1,3 +1,4 @@
+import { askAbout } from "@/data/demos";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { stories, sourceRoot } from "@/data/stories";
@@ -41,6 +42,7 @@ export default function Story({ params }: Props) {
             <Github size={17} />
             Source code
           </a>
+          <a href={askAbout(item.name)}>Discuss this project ↗</a>
           <a href="#projects">
             <Play size={17} />
             Try the demo

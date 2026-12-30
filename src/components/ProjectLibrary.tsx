@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { projects } from "@/data/projects";
+import { askAbout, demos } from "@/data/demos";
 import { stories } from "@/data/stories";
 const categories = [
   "All",
@@ -24,12 +25,12 @@ const categories = [
 function projectKey([repo, title]: string[]) {
   return repo || title.toLowerCase().replace(/ /g, "-");
 }
-function projectLink([repo, , group]: string[]) {
+function projectLink([repo, title, group]: string[]) {
   const story = stories.find((s) => s.repo === repo);
   if (story) return "/projects/" + story.slug;
   if (repo === "Career-And-Guidence-Apps") return "/projects/career-advisory";
   if (repo) return "https://github.com/nanthishvaran17/" + repo;
-  return group === "IoT" ? "/credentials#robotics" : "/contact";
+  return group === "IoT" ? "/credentials#robotics" : askAbout(title);
 }
 
 export default function ProjectLibrary() {
@@ -284,7 +285,9 @@ export default function ProjectLibrary() {
                   )}
                 </button>
               </div>
-              <h3>{title}</h3>
+              <h3>
+                <a href={projectLink([repo, title, group])}>{title}</a>
+              </h3>
               <p>{description}</p>
               <small>{tools}</small>
               <div className="row">
@@ -299,20 +302,23 @@ export default function ProjectLibrary() {
                     Workshop story <ArrowUpRight />
                   </a>
                 ) : (
-                  <a href="/contact">
+                  <a href={askAbout(title)}>
                     Ask me about it <ArrowUpRight />
                   </a>
                 )}
-                {stories
-                  .filter((s) => s.repo === repo)
-                  .map((s) => (
-                    <a key={repo} href={"/projects/" + s.slug}>
-                      Case study →
+                {demos
+                  .filter((d) => d.repo === repo)
+                  .map((d) => (
+                    <a
+                      className="launchDemo"
+                      key={d.id}
+                      aria-haspopup="dialog"
+                      href={"#try-" + d.id}
+                    >
+                      Try demo ↗
                     </a>
                   ))}
-                {repo === "Career-And-Guidence-Apps" && (
-                  <a href="/projects/career-advisory">Case study →</a>
-                )}
+                {repo && <a href={askAbout(title)}>Ask me</a>}
               </div>
             </article>
           ))}

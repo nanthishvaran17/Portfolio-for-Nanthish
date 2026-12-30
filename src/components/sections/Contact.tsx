@@ -1,6 +1,7 @@
 "use client";
 import { linkedin } from "@/data/milestones";
-import { useState, useRef } from "react";
+import { projects } from "@/data/projects";
+import { useState, useRef, useEffect } from "react";
 import {
   ArrowUpRight,
   BriefcaseBusiness,
@@ -85,6 +86,15 @@ export default function Contact({
   const [index, choose] = useState(0);
   const topic = topics[index];
   const [subject, setSubject] = useState(topic.subject);
+  const [project, setProject] = useState("");
+  useEffect(() => {
+    const name = new URLSearchParams(location.search).get("project");
+    if (name && projects.some((p) => p[1] === name)) {
+      setProject(name);
+      choose(2);
+      setSubject("About " + name);
+    }
+  }, []);
   const [message, write] = useState("");
   const [status, set] = useState<"idle" | "sending" | "success" | "error">(
     "idle",
@@ -214,7 +224,7 @@ export default function Contact({
           </a>
         </div>
       </div>
-      <form className="composer" onSubmit={submit}>
+      <form id="message" className="composer" onSubmit={submit}>
         {status === "success" ? (
           <div className="receipt" role="status">
             <Check />
@@ -235,8 +245,16 @@ export default function Contact({
                   aria-pressed={index === i}
                   onClick={() => {
                     choose(i);
-                    if (subject === topic.subject || !subject.trim())
-                      setSubject(topics[i].subject);
+                    if (
+                      subject === topic.subject ||
+                      subject === "About " + project ||
+                      !subject.trim()
+                    )
+                      setSubject(
+                        i === 2 && project
+                          ? "About " + project
+                          : topics[i].subject,
+                      );
                     playKeyPress();
                   }}
                 >

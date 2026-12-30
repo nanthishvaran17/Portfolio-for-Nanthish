@@ -176,15 +176,30 @@ function Attend() {
 }
 export function Pocket({
   current,
+  embedded = false,
   close,
   open,
 }: {
   current: number;
+  embedded?: boolean;
   close: () => void;
   open: (n: number) => void;
 }) {
   const { Icon, story } = apps[current];
   const [reset, clear] = useState(0);
+  if (embedded)
+    return (
+      <div className="pocket" data-app={current}>
+        <div className="example">
+          {current === 0 ? <Access /> : current === 1 ? <Pay /> : <Attend />}
+        </div>
+        {
+          <a className="openLab" href={"/labs#" + story.id}>
+            Open full demo <ArrowUpRight size={16} />
+          </a>
+        }
+      </div>
+    );
   return (
     <div className="pocket" data-app={current}>
       <div className="pocketTop">

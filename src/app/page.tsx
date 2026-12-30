@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -13,16 +13,17 @@ import {
   ChevronRight,
   Volume2,
 } from "lucide-react";
-import { CareerArt, CareerPreview } from "@/components/CareerPreview";
+import { CareerArt } from "@/components/CareerPreview";
 import Film from "@/components/Film";
-import { Pocket } from "@/components/Pocket";
+import { DemoWindow } from "@/components/DemoWindow";
+import { demos, askAbout } from "@/data/demos";
 import { useHomeMotion } from "@/components/useHomeMotion";
 import RailStory from "@/components/RailStory";
 import Postcards from "@/components/Postcards";
 import Valley from "@/components/Valley";
 import { Highlights } from "@/components/Honors";
 import { projects } from "@/data/projects";
-import { stories } from "@/data/stories";
+
 import { linkedin } from "@/data/milestones";
 import "./valley.css";
 
@@ -61,10 +62,9 @@ const copy = [
 ];
 export default function Home() {
   const [ta, tamil] = useState(false),
-    [paused, pause] = useState(true),
-    [selected, pick] = useState(2);
+    [paused, pause] = useState(true);
   useHomeMotion(paused);
-  const dialog = useRef<HTMLDialogElement>(null);
+
   useEffect(() => {
     try {
       tamil(localStorage.getItem("story-language") === "ta");
@@ -141,7 +141,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section id="projects" className="wrap workGallery">
+      <section id="projects" tabIndex={-1} className="wrap workGallery">
         <div className="spread">
           <h2>{ta ? "என் படைப்புகள்" : "Selected work"}</h2>
           <a href="/projects">
@@ -151,12 +151,12 @@ export default function Home() {
         </div>
         <div className="designs">
           {[2, 0, 1].map((i, n) => {
-            const slug = ["career-advisory", stories[2].slug, stories[0].slug][
-              i
-            ];
+            const { slug, id, repo, name } = demos[n];
             return (
               <article key={i} className="design" data-id={i}>
-                <button
+                <a
+                  href={"#try-" + id}
+                  aria-haspopup="dialog"
                   className="cover"
                   onPointerMove={(e) => {
                     if (e.pointerType !== "mouse") return;
@@ -175,10 +175,6 @@ export default function Home() {
                     for (const key of ["--turn", "--lift", "--shine"])
                       e.currentTarget.style.removeProperty(key);
                   }}
-                  onClick={() => {
-                    pick(i === 0 ? 3 : i);
-                    dialog.current?.showModal();
-                  }}
                   aria-label={"Try " + copy[i][0]}
                 >
                   <span className="sequence">0{n + 1} / 03</span>
@@ -186,11 +182,11 @@ export default function Home() {
                     <div className="chartPrint">
                       <small>CONTEST REPORT / SAMPLE</small>
                       <b>
-                        48 <em>of 60</em>
+                        24 <em>of 30</em>
                       </b>
-                      <span>Students attended</span>
+                      <span>Present · 1 pending</span>
                       <div>
-                        {Array.from({ length: 60 }, (_, j) => (
+                        {Array.from({ length: 30 }, (_, j) => (
                           <i
                             key={j}
                             style={{
@@ -226,10 +222,10 @@ export default function Home() {
                   )}
                   <span className="tryNow">
                     <Play size={13} fill="currentColor" />
-                    {ta ? "செய்து பார்" : "Try demo"}
+                    {ta ? "முயன்று பாருங்கள்" : "Try demo"}
                   </span>
-                </button>
-                <a href={"/projects/" + slug}>
+                </a>
+                <a className="caseName" href={"/projects/" + slug}>
                   {copy[i][0]}
                   <ArrowUpRight size={19} />
                 </a>
@@ -242,6 +238,15 @@ export default function Home() {
                   ][i].map((tool) => (
                     <span key={tool}>{tool}</span>
                   ))}
+                </div>
+                <div className="workLinks">
+                  <a href={"/projects/" + slug}>
+                    {ta ? "விரிவாக" : "Case study"} <ArrowUpRight size={16} />
+                  </a>
+                  <a href={askAbout(name)}>
+                    <Mail size={15} />
+                    {ta ? "கேள்வி கேட்க" : "Ask about it"}
+                  </a>
                 </div>
                 <details className="reason">
                   <summary>
@@ -262,12 +267,7 @@ export default function Home() {
                           ])[i]
                     }
                   </p>
-                  <a
-                    href={
-                      "https://github.com/nanthishvaran17/" +
-                      projects[[4, 2, 0][i]][0]
-                    }
-                  >
+                  <a href={"https://github.com/nanthishvaran17/" + repo}>
                     <Github size={16} /> {ta ? "குறியீடு" : "View source"} ↗
                   </a>
                 </details>
@@ -287,25 +287,8 @@ export default function Home() {
           <span>3D showcase · Skills · Terminal</span>
           <ChevronRight />
         </a>
-        <dialog
-          className="trial"
-          aria-label="Interactive sample"
-          ref={dialog}
-          onClick={(e) => {
-            if (e.target === dialog.current) dialog.current.close();
-          }}
-        >
-          {selected === 3 ? (
-            <CareerPreview close={() => dialog.current?.close()} />
-          ) : (
-            <Pocket
-              current={selected}
-              close={() => dialog.current?.close()}
-              open={pick}
-            />
-          )}
-        </dialog>
       </section>
+      <DemoWindow />
       <RailStory ta={ta} paused={paused} />
       <Postcards ta={ta} paused={paused} />
       <Highlights />
