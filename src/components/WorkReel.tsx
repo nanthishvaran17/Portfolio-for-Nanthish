@@ -1,4 +1,6 @@
 "use client";
+import { useTamil } from "./useTamil";
+import { tamilProject } from "@/data/tamil";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -97,6 +99,7 @@ const entries = [
 ];
 const fragment = (n: number) => collectionHash(entries[n].title);
 export default function WorkReel() {
+  const [ta, toggle] = useTamil();
   const [index, set] = useState(0);
   const [reverse, turn] = useState(false);
   const [notice, report] = useState("");
@@ -275,7 +278,12 @@ export default function WorkReel() {
             </small>
             <h3>{title}</h3>
           </div>
-          <p>{body}</p>
+          <p>{ta ? tamilProject(title) || body : body}</p>
+          {tamilProject(title) && (
+            <button className="langPick" onClick={toggle}>
+              {ta ? "English" : "தமிழ்"}
+            </button>
+          )}
           <strong>{tools}</strong>
           <div className="reelLinks">
             {demo && (

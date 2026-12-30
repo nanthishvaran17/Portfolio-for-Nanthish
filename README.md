@@ -5,6 +5,8 @@
 <p align="center">
   <strong><a href="https://www.nanthishvaran.me/">Open portfolio</a></strong> &nbsp; · &nbsp;
   <a href="https://www.nanthishvaran.me/profile#impact">30-second recruiter brief</a> &nbsp; · &nbsp;
+  <a href="https://www.nanthishvaran.me/desk">Interactive desk</a> &nbsp; · &nbsp;
+  <a href="public/nanthish-kit.pdf">Recruiter kit</a> &nbsp; · &nbsp;
   <a href="public/resume.pdf">Résumé</a> &nbsp; · &nbsp;
   <a href="https://www.linkedin.com/in/nanthish-s-7a0a87365/">LinkedIn</a> &nbsp; · &nbsp;
   <a href="https://www.nanthishvaran.me/contact">Contact</a>
@@ -163,3 +165,14 @@ The script reads the sitemap, checks page titles, mobile and desktop layouts, th
 © 2026 Nanthish S for my original writing and personal artwork. See the [font licence](public/type/OFL.txt) and [icon and software notices](public/notices.txt). Each project links to its own source and contributors.
 
 Theme, story language, sound preference and saved projects are stored in the browser. The contact form sends the fields you submit to FormSubmit. You can also [email me directly](mailto:nanthishvaran17@gmail.com).
+
+
+### Inside the desk
+
+Open [my workspace](https://www.nanthishvaran.me/desk) and choose an object, use the keyboard or swipe sideways. The laptop explains three engineering decisions. The passport links to eight stops in my story. The star hides a note.
+
+- [Public GitHub activity](https://www.nanthishvaran.me/desk#github) samples up to 100 recent public events and 100 recently pushed repositories. The server caches successful responses for ten minutes. Push events are different from commits and private contributions.
+- [Ask Nanthish](https://www.nanthishvaran.me/desk#ask) matches questions to authored answers and sources locally. If a compatible on-device language model is already available, it can select a topic for unmatched English questions. No external model key is required.
+- [Credentials](https://www.nanthishvaran.me/desk#awards) lists records, issuer names and available IDs. Issuer links are provided for individual checks.
+- The desk, train chapters and project descriptions have English and Tamil versions. The footer opens a Tamil summary for each page. Additional text translation depends on a compatible English-to-Tamil model already installed in the browser.
+- Sound starts muted. Low-power mode limits automatic motion. Local time selects the initial day or night palette until a visitor chooses a theme.

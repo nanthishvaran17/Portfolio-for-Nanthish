@@ -5,8 +5,35 @@ export default function PageMotion() {
   const path = usePathname();
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
+    function magnet(event: PointerEvent) {
+      if (
+        media.matches ||
+        event.pointerType !== "mouse" ||
+        document.documentElement.dataset.lite === "1"
+      )
+        return;
+      const button = (event.target as Element)?.closest<HTMLElement>(
+        ".valleyActions .pill,.signOff .pill,.kitLink",
+      );
+      if (!button) return;
+      const r = button.getBoundingClientRect();
+      button.style.translate =
+        (event.clientX - r.left - r.width / 2) * 0.08 +
+        "px " +
+        (event.clientY - r.top - r.height / 2) * 0.14 +
+        "px";
+    }
+    function reset(event: PointerEvent) {
+      const button = (event.target as Element)?.closest<HTMLElement>(
+        ".valleyActions .pill,.signOff .pill,.kitLink",
+      );
+      if (button && !button.contains(event.relatedTarget as Node | null))
+        button.style.removeProperty("translate");
+    }
     if (!("IntersectionObserver" in window) || !Element.prototype.animate)
       return;
+    document.addEventListener("pointermove", magnet);
+    document.addEventListener("pointerout", reset);
     const seen = new WeakSet<Element>();
     const running = new Set<Animation>();
     const observer = new IntersectionObserver(
@@ -19,6 +46,7 @@ export default function PageMotion() {
           if (
             seen.has(el) ||
             media.matches ||
+            document.documentElement.dataset.lite === "1" ||
             el.matches(":focus-within") ||
             el.getBoundingClientRect().top < 60
           )
@@ -72,6 +100,8 @@ export default function PageMotion() {
     media.addEventListener("change", cancel);
     return () => {
       media.removeEventListener("change", cancel);
+      document.removeEventListener("pointermove", magnet);
+      document.removeEventListener("pointerout", reset);
       observer.disconnect();
       changes.disconnect();
       cancel();

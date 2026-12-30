@@ -14,6 +14,9 @@ export default function Credentials() {
         Explore my team projects, coursework and IEEE chapter work. Open a card
         for dates, credential IDs where available and related projects.
       </p>
+      <a className="back" href="/desk#awards">
+        Credential wall and issuer links ↗
+      </a>
       <Honors />
       <a className="nextStory" href={linkedin}>
         My LinkedIn profile ↗

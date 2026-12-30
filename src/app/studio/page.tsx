@@ -72,6 +72,11 @@ export default function Studio() {
         </div>
         {terminal && <Terminal onTriggerMatrix={() => rain(true)} />}
       </section>
+      <div className="wrap">
+        <a className="back" href="/desk#github">
+          Explore GitHub activity ↗
+        </a>
+      </div>
       <details className="wrap blockSection" id="github">
         <summary>GitHub &amp; coding profiles</summary>
         <a href="https://github.com/nanthishvaran17">All repositories →</a>

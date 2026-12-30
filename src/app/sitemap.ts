@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/systems",
     "/credentials",
     "/journey",
+    "/desk",
     "/studio",
     "/blog",
     "/contact",

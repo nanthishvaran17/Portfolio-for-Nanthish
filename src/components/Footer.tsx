@@ -1,3 +1,4 @@
+import TamilReader from "./TamilReader";
 export default function Footer() {
   return (
     <footer className="siteEnd">
@@ -7,6 +8,7 @@ export default function Footer() {
             Nanthish S
           </a>
           <p>Cybersecurity &amp; full-stack development</p>
+          <TamilReader />
           <a className="toTop" href="#top">
             Back to top ↑
           </a>
@@ -16,6 +18,8 @@ export default function Footer() {
           <a href="/projects">Projects</a>
           <a href="/labs">Student lab</a>
           <a href="/studio">Studio</a>
+          <a href="/desk">Interactive desk</a>
+          <a href="/desk#ask">Ask Nanthish</a>
           <a href="/systems">Engineering replay</a>
         </div>
         <div>
@@ -59,10 +63,10 @@ export default function Footer() {
             </a>
           </p>
           <p>
-            This browser remembers your theme, story language, saved projects
-            and sound preference. Clearing site data removes those choices.
-            Sending the contact form shares your name, email, topic, subject and
-            message with FormSubmit for delivery. You can also{" "}
+            This browser remembers your theme, story language, saved projects,
+            sound and low-power preferences. Clearing site data removes those
+            choices. Sending the contact form shares your name, email, topic,
+            subject and message with FormSubmit for delivery. You can also{" "}
             <a href="mailto:nanthishvaran17@gmail.com">email me directly</a>.
           </p>
         </details>

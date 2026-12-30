@@ -39,7 +39,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('portfolio-theme-v2')==='dark')document.documentElement.dataset.theme='dark'}catch{}",
+              "try{const d=document.documentElement.dataset,h=new Date().getHours();d.theme=localStorage.getItem('portfolio-theme-v2')||((h<6||h>=18)?'dark':'light');d.lite=localStorage.getItem('lite')||'0'}catch{}",
           }}
         />
         <Header />

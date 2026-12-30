@@ -24,6 +24,21 @@ const nav = destinations.filter((d) =>
 );
 const results = [
   [
+    "Interactive desk",
+    "/desk",
+    "Explore",
+    "workspace 3D architecture sound low power language",
+  ],
+  ["Ask Nanthish", "/desk#ask", "Explore", "questions answers"],
+  [
+    "GitHub activity",
+    "/desk#github",
+    "Explore",
+    "repositories languages pushes",
+  ],
+  ["Milestone passport", "/desk#passport", "Explore", "stamps"],
+  ["Recruiter kit", "/desk#kit", "Recruiters", "download PDF"],
+  [
     "30-second brief",
     "/profile#impact",
     "Recruiters",
@@ -325,6 +340,9 @@ export default function Header() {
               </Link>
             ))}
           </nav>
+          <a className="drawerCV" href="/desk" onClick={close}>
+            Interactive desk <ArrowRight size={17} />
+          </a>
           <a className="drawerCV" href="/resume.pdf" download onClick={close}>
             Download résumé <ArrowUpRight size={17} />
           </a>

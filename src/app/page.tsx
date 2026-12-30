@@ -77,7 +77,8 @@ export default function Home() {
     sync();
     window.addEventListener("hashchange", sync);
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const change = () => pause(motion.matches);
+    const change = () =>
+      pause(motion.matches || document.documentElement.dataset.lite === "1");
     change();
     motion.addEventListener("change", change);
     return () => {
@@ -95,7 +96,15 @@ export default function Home() {
             {ta ? "மென்பொருள் உருவாக்கம்" : "Full-stack development"}
           </div>
           <h1>
-            Nanthish S<span>.</span>
+            <b className="nameReveal">
+              Nanthish S<span>.</span>
+            </b>
+            <svg className="handName" viewBox="0 0 440 96" aria-hidden="true">
+              <path
+                pathLength="1"
+                d="M9 80 Q31 -20 37 25 L52 77 Q67 6 84 11 M104 51 C90 29 66 80 84 76 Q99 71 105 45 Q94 100 129 46 L121 76 Q148 29 145 55 T161 69 Q192 1 177 22 T174 74 L195 58 M153 43 L202 39 M192 76 Q226 -6 210 19 L191 75 Q220 29 216 58 T235 66 Q249 29 238 60 T270 49 Q278 32 267 45 T268 65 Q266 81 252 73 L288 58 Q317 -6 303 17 L282 76 Q314 27 309 61 T335 62 M247 32 l2 -3 M409 21 C396 -3 331 29 369 43 S405 73 366 79 Q333 80 346 66 M416 74 l1 -1"
+              />
+            </svg>
             <svg className="inkStroke" viewBox="0 0 288 20" aria-hidden="true">
               <path d="M4 15 Q90 -1 282 9 Q196 8 137 17" pathLength="1" />
             </svg>
@@ -142,10 +151,16 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <a className="briefEntry" href="/profile#impact">
-        {ta ? "30 விநாடிகளில் என் பணி" : "Hiring? See my work in 30 seconds"}
-        <ArrowUpRight size={18} aria-hidden />
-      </a>
+      <div className="entryPair">
+        <a className="briefEntry" href="/desk">
+          {ta ? "என் மேசையைப் பாருங்கள்" : "Explore my 3D desk"}{" "}
+          <ArrowUpRight size={18} aria-hidden />
+        </a>
+        <a className="briefEntry" href="/profile#impact">
+          {ta ? "30 விநாடிகளில் என் பணி" : "Hiring? See my work in 30 seconds"}
+          <ArrowUpRight size={18} aria-hidden />
+        </a>
+      </div>
       <section id="projects" tabIndex={-1} className="wrap workGallery">
         <div className="spread">
           <h2>{ta ? "என் படைப்புகள்" : "Selected work"}</h2>

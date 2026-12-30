@@ -288,7 +288,7 @@ def check(browser):
     print("22 projects, two articles, demo return, five time zones and date rollover passed")
 
     visit("/")
-    page.locator(".briefEntry").click()
+    page.locator('.briefEntry[href="/profile#impact"]').click()
     brief = page.locator("#impact")
     for role, option, outcome, slug, fragment in [
         ("Full-stack", "Verified entry", "Attended", "contest-tracker", "tracker"),

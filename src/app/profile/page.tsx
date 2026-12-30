@@ -40,6 +40,9 @@ export default function Profile() {
     <main className="brief wrap">
       <ProfileTools />
       <Impact />
+      <a className="meetingJump kitDownload" download href="/nanthish-kit.pdf">
+        Recruiter kit · 2-page PDF ↓
+      </a>{" "}
       <a className="meetingJump" href="#meeting">
         Plan a call · India, UAE or US ↓
       </a>

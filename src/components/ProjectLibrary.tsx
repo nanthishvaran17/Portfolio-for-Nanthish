@@ -1,4 +1,6 @@
 "use client";
+import { useTamil } from "./useTamil";
+import { tamilProject } from "@/data/tamil";
 import { useState, useEffect } from "react";
 import {
   ArrowUpRight,
@@ -35,6 +37,7 @@ function projectLink([repo, title, group]: string[]) {
 }
 
 export default function ProjectLibrary() {
+  const [ta, toggleTamil] = useTamil();
   const [category, select] = useState("All");
   const [query, search] = useState("");
   const [all, expand] = useState(false);
@@ -92,7 +95,9 @@ export default function ProjectLibrary() {
       (!shared.length || shared.includes(p[1])) &&
       (!only || saved.includes(p[1])) &&
       (category === "All" || p[2] === category) &&
-      terms.every((term) => p.join(" ").toLowerCase().includes(term)),
+      terms.every((term) =>
+        (p.join(" ") + " " + tamilProject(p[1])).toLowerCase().includes(term),
+      ),
   );
   function reset() {
     setShared([]);
@@ -139,13 +144,18 @@ export default function ProjectLibrary() {
         </div>
       )}
       <div className="catalogHead">
-        <h3>Project library</h3>
+        <h3>{ta ? "திட்டத் தொகுப்பு" : "Project library"}</h3>
+        <button className="langPick" onClick={toggleTamil}>
+          {ta ? "English" : "தமிழ்"}
+        </button>
         <label>
           <Search size={18} />
           <input
             type="search"
             aria-label="Search projects"
-            placeholder="Search projects or tools"
+            placeholder={
+              ta ? "திட்டம் அல்லது கருவி" : "Search projects or tools"
+            }
             value={query}
             onChange={(e) => {
               search(e.target.value);
@@ -255,7 +265,9 @@ export default function ProjectLibrary() {
                     <th scope="row">
                       <a href={projectLink([repo, title, group])}>{title} ↗</a>
                     </th>
-                    <td>{description}</td>
+                    <td>
+                      {ta ? tamilProject(title) || description : description}
+                    </td>
                     <td>{tools}</td>
                   </tr>
                 ))}
@@ -306,7 +318,7 @@ export default function ProjectLibrary() {
               <h3>
                 <a href={projectLink([repo, title, group])}>{title}</a>
               </h3>
-              <p>{description}</p>
+              <p>{ta ? tamilProject(title) || description : description}</p>
               <small>{tools}</small>
               <div className="row">
                 {repo ? (
