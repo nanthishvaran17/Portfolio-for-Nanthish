@@ -22,6 +22,7 @@ import RailStory from "@/components/RailStory";
 import Postcards from "@/components/Postcards";
 import Valley from "@/components/Valley";
 import { Highlights } from "@/components/Honors";
+import { blogsData } from "@/data/portfolioData";
 import { projects } from "@/data/projects";
 
 import { linkedin } from "@/data/milestones";
@@ -275,6 +276,25 @@ export default function Home() {
             );
           })}
         </div>
+        <a className="collectionStrip" href="/projects#collection">
+          <span className="fan" aria-hidden="true">
+            <i />
+            <i />
+            <i>N.</i>
+          </span>
+          <span>
+            <b>{ta ? "என் தொகுப்பு" : "Explore my collection"}</b>
+            <small>
+              {ta
+                ? "திட்டங்கள் மற்றும் கட்டுரைகள்"
+                : projects.length +
+                  " projects · " +
+                  blogsData.length +
+                  " articles"}
+            </small>
+          </span>
+          <ArrowUpRight />
+        </a>
         <a className="studioStrip" href="/studio">
           <div className="cubeSpace" aria-hidden="true">
             <div className="signatureCube">
@@ -312,6 +332,10 @@ export default function Home() {
           </a>
           <a href="/profile">
             Recruiter brief <ArrowUpRight size={16} />
+          </a>
+          <a href="/profile#meeting">
+            {ta ? "அழைப்பைத் திட்டமிட" : "Plan a call"}{" "}
+            <ArrowUpRight size={16} />
           </a>
           <a href="/resume.pdf" download>
             <Download size={16} />

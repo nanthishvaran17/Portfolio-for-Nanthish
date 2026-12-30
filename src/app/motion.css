@@ -1,0 +1,521 @@
+.collectionStrip,
+.reelHead,
+.collectionShortcuts,
+.reelControls,
+.reelLinks,
+.reelLinks :is(a, button),
+.suggestMeeting,
+.meetingJump,
+.nextReading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.collectionStrip {
+  padding: 20px clamp(16px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  margin: 10px 0 18px;
+  background: linear-gradient(110deg, var(--surface), var(--haze));
+  gap: 22px;
+}
+.collectionStrip > svg {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.collectionStrip b,
+.collectionStrip small {
+  display: block;
+}
+.collectionStrip b {
+  font-size: clamp(17px, 2vw, 23px);
+  letter-spacing: -0.04em;
+}
+.collectionStrip small {
+  margin-top: 3px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.fan {
+  display: grid;
+  place-items: center;
+  min-width: 60px;
+  height: 66px;
+  perspective: 350px;
+}
+.fan i {
+  grid-area: 1/1;
+  width: 40px;
+  height: 54px;
+  border-radius: 8px;
+  background: #fdac82;
+  box-shadow: 0 5px 10px #15336020;
+  transform: rotate(-16deg) translateX(-9px);
+  transform-origin: 50% 90%;
+}
+.fan i:nth-child(2) {
+  background: #72debd;
+  transform: rotate(16deg) translateX(9px);
+}
+.fan i:last-child {
+  position: relative;
+  z-index: 2;
+  background: #1559cc;
+  color: white;
+  transform: none;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 21px;
+}
+.collectionShortcuts,
+.nextReading {
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+.folio .collectionShortcuts a,
+.meetingJump,
+.reelHead a,
+.nextReading a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  font-weight: 700;
+  color: var(--primary);
+}
+.workReel,
+.meetingBox,
+.nextReading {
+  border-radius: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: clamp(18px, 3vw, 36px);
+  margin: 48px 0 0;
+  box-shadow: 0 18px 55px #17335a08;
+}
+.reelHead {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.reelHead small,
+.meetingBox > small,
+.nextReading small,
+.reelCopy small {
+  font-weight: 750;
+  color: var(--secondary);
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  letter-spacing: 0.025em;
+}
+.reelControls {
+  margin: 20px 0 14px;
+}
+.reelControls button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  flex: none;
+}
+.reelControls select,
+.meetingFields :is(input, select),
+.reelCopy input {
+  width: 100%;
+  min-width: 0;
+  background: var(--paper);
+  border-radius: 15px;
+  padding: 12px;
+  color: var(--ink);
+  font-size: 16px;
+  border: 1px solid var(--line);
+  height: 48px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+.reelTrack {
+  height: 4px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--line);
+}
+.reelTrack i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #138ade, #7956db, #11bfa0);
+}
+.reelStage {
+  --accent: #144d88;
+  --pastel: #a4e9e5;
+  display: grid;
+  grid-template-columns: 41% 1fr;
+  gap: clamp(22px, 4vw, 52px);
+  margin-top: 24px;
+  touch-action: pan-y pinch-zoom;
+}
+.reelStage[data-palette="1"] {
+  --accent: #4a328c;
+  --pastel: #e1c9ff;
+}
+.reelStage[data-palette="2"] {
+  --accent: #843921;
+  --pastel: #ffce96;
+}
+.reelStage[data-palette="3"] {
+  --accent: #126155;
+  --pastel: #b1edc4;
+}
+.reelStage[data-palette="4"] {
+  --accent: #833161;
+  --pastel: #ffd4df;
+}
+.reelPrint {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 65% 0%, #ffffffad, transparent 65%),
+    var(--pastel);
+  color: var(--accent);
+  perspective: 850px;
+  min-height: 320px;
+}
+.reelPrint > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.reelStack {
+  width: min(45%, 165px);
+  aspect-ratio: 0.76;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--pitch, 4deg)) rotateY(var(--yaw, -12deg))
+    rotateZ(-7deg);
+}
+.reelStack:after,
+.reelStack:before,
+.reelStack > div {
+  position: absolute;
+  inset: 0;
+  border-radius: 14%;
+  background: var(--accent);
+  box-shadow: 0 16px 30px #11284325;
+}
+.reelStack:before,
+.reelStack:after {
+  content: "";
+  transform: translate3d(17%, 2%, -42px) rotate(23deg);
+}
+.reelStack:after {
+  transform: translate3d(-13%, 1%, -22px) rotate(-12deg);
+  background: color-mix(in srgb, var(--accent) 55%, white);
+}
+.reelStack > div {
+  padding: 13%;
+  background: linear-gradient(150deg, white, #ffffffbe), var(--pastel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 14px;
+}
+.reelStack svg {
+  width: 60%;
+  height: auto;
+  margin: auto;
+}
+.reelStack span {
+  font-family: monospace;
+  letter-spacing: 0.1em;
+}
+.reelCopy {
+  align-self: center;
+  min-width: 0;
+}
+.reelCopy h3 {
+  font-size: clamp(24px, 2.9vw, 36px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+}
+.folio .reelCopy p,
+.meetingBox p {
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 450;
+  color: var(--muted);
+  margin: 14px 0;
+}
+.reelCopy strong {
+  font-size: 14px;
+  font-weight: 600;
+  display: block;
+}
+.reelLinks {
+  margin-top: 18px;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.reelLinks :is(a, button),
+.brief .suggestMeeting {
+  min-height: 44px;
+  color: var(--primary);
+  font-size: 14px;
+  gap: 6px;
+  font-weight: 700;
+}
+.folio .reelLinks a:first-child,
+.brief .suggestMeeting {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0 16px;
+  border-radius: 28px;
+  width: fit-content;
+}
+.folio .lifeLine {
+  margin-left: 10px;
+  position: relative;
+}
+.lifeLine article {
+  padding-left: clamp(24px, 4vw, 48px);
+  position: relative;
+  border-left: 2px solid var(--line);
+}
+.lifeLine article:before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 42px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 4px solid var(--primary);
+  background: var(--paper);
+  box-shadow: 0 0 0 6px var(--haze);
+}
+.lifeLine article:nth-child(even):before {
+  border-color: var(--secondary);
+}
+.lifeLine article:last-child:before {
+  background: #24c19b;
+}
+.meetingJump {
+  margin: 8px 0 14px;
+}
+.meetingBox h2 {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+.meetingFields,
+.flightCard {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1.25fr 1fr 1fr;
+}
+.meetingFields label {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+.meetingFields :is(select, input) {
+  margin-top: 6px;
+  display: block;
+}
+.flightCard {
+  grid-template-columns: 1fr minmax(90px, 0.5fr) 1fr;
+  align-items: center;
+  padding: 24px;
+  background: var(--paper);
+  border-radius: 20px;
+  margin: 18px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.flightCard b {
+  display: block;
+  font-size: 18px;
+}
+.flightCard span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 2px dashed var(--primary);
+  height: 0;
+}
+.flightCard svg {
+  box-sizing: content-box;
+  padding: 6px;
+  background: var(--paper);
+  color: var(--primary);
+  transform: rotate(45deg);
+}
+.meetingBox p:last-child {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+.nextReading {
+  justify-content: space-between;
+}
+.nextReading a:first-child {
+  display: block;
+  max-width: 42ch;
+}
+@media (max-width: 760px) {
+  .reelStage,
+  .meetingFields,
+  .flightCard {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .reelPrint {
+    min-height: 0;
+    height: 186px;
+  }
+  .reelStack {
+    width: 100px;
+  }
+  .reelStack > div {
+    font-size: 11px;
+  }
+  .reelHead a {
+    font-size: 14px;
+  }
+  .reelControls {
+    margin: 8px 0;
+    gap: 6px;
+  }
+  .reelControls button {
+    width: 44px;
+    height: 44px;
+  }
+  .reelControls select {
+    font-size: 16px;
+    padding: 6px;
+  }
+  .reelStage {
+    margin-top: 16px;
+  }
+  .lifeLine article:before {
+    top: 28px;
+  }
+  .flightCard {
+    padding: 16px;
+  }
+  .flightCard span {
+    margin: 6px 0;
+  }
+  .collectionStrip {
+    gap: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reelTrack i {
+    transition: width 0.5s ease;
+  }
+  .reelStack,
+  .fan i,
+  .collectionStrip > svg,
+  .lifeLine article:before {
+    transition: transform 0.45s cubic-bezier(0.18, 0.8, 0.2, 1.3);
+  }
+  .collectionStrip:is(:focus-visible, :hover) .fan i:first-child {
+    transform: rotate(-32deg) translateX(-14px);
+  }
+  .collectionStrip:is(:focus-visible, :hover) .fan i:nth-child(2) {
+    transform: rotate(32deg) translateX(14px);
+  }
+  .collectionStrip:is(:focus-visible, :hover) > svg {
+    transform: translate(3px, -3px);
+  }
+  .lifeLine article:is(:hover, :focus-within):before {
+    transform: scale(1.3);
+  }
+  .reelCopy {
+    animation: turnLeaf 0.45s ease-out;
+  }
+  .reelStage[data-reverse="true"] {
+    --offset: -14px;
+  }
+  .reelPrint {
+    animation: tintIn 0.45s ease-out;
+  }
+  .reelStack > div {
+    animation: foldIn 0.65s cubic-bezier(0.19, 0.85, 0.28, 1);
+  }
+  .reelStack svg path {
+    stroke-dasharray: 120;
+    animation: penLine 1s ease backwards;
+  }
+  .flightCard svg {
+    animation: flight 0.75s ease-out;
+  }
+  .quickNav [aria-current] svg {
+    animation: quickPop 0.38s ease-out;
+  }
+  .reelControls button:active {
+    scale: 0.92;
+  }
+  @keyframes quickPop {
+    50% {
+      transform: translateY(-3px) scale(1.1);
+    }
+  }
+  @keyframes flight {
+    from {
+      transform: translateX(-80%) rotate(45deg);
+      opacity: 0;
+    }
+  }
+  @keyframes foldIn {
+    from {
+      transform: translate3d(-18px, 22px, 75px) rotateY(-60deg) rotateZ(-14deg);
+      opacity: 0.25;
+    }
+  }
+  @keyframes turnLeaf {
+    from {
+      transform: translateX(var(--offset, 14px));
+      opacity: 0.4;
+    }
+  }
+  @keyframes tintIn {
+    from {
+      opacity: 0.6;
+    }
+  }
+  @keyframes penLine {
+    from {
+      stroke-dashoffset: 120;
+    }
+  }
+}
+@media print {
+  .meetingBox,
+  .meetingJump {
+    display: none !important;
+  }
+}
+.library .cardCap a.viewCard {
+  display: inline-flex;
+  align-items: center;
+  color: var(--secondary);
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.viewCard:hover {
+  text-decoration: underline;
+}

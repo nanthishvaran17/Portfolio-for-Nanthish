@@ -18,6 +18,14 @@ One of the hardest questions we faced sounded simple. *Did this student attend t
 
 **[Open the Tracker demo](https://www.nanthishvaran.me/#try-tracker)** and switch from **Timeout** to **0 solves**. The count changes from 24 present and one pending to 25 present. The example uses sample data.
 
+## Flip through my collection
+
+[Browse 22 projects and two articles](https://www.nanthishvaran.me/projects#collection). Swipe across the card, use the arrows or pick an item from the list. Copy a link to that item and open a demo, case study, repository, workshop or article where available.
+
+[Follow my journey](https://www.nanthishvaran.me/journey) through nine chapters, from growing up in Dharmapuri to my goals for graduation in 2028. The site uses short scroll and card animations and respects the browser’s reduced-motion preference.
+
+[Plan a call](https://www.nanthishvaran.me/profile#meeting) with a suggested date and time in India. Compare it with Dubai, New York, Chicago, Denver or San Francisco. The email draft includes both local dates and times. Sending it requests a meeting. I’ll confirm separately.
+
 ## Four projects to try
 
 [![Interactive project cards for the contest tracker, career advisor and Tamil wage ledger](docs/selected.webp)](https://www.nanthishvaran.me/#projects)
@@ -117,6 +125,8 @@ npm start
 | Try each featured demo | Change the attendance result, career interest, shift count and mentor role. Reset the example or press Escape to return to the card. |
 | Choose a journey chapter, then pause and resume | The story and scenery match the chapter. The distance stays fixed while paused and continues on play. |
 | Enable reduced motion before reloading | The landscape starts paused. The controls remain available. |
+| Open the collection | All 24 items are selectable. Switching from the last to the first wraps around. |
+| Suggest a meeting | Changing the city or date updates the converted time. A blank date hides the email link. |
 | Save two projects and reload | The saved items remain available for comparison when local storage is enabled. |
 
 ### Browser checks
@@ -136,6 +146,7 @@ The script reads the sitemap, checks page titles, mobile and desktop layouts, th
 | Area | Files |
 | --- | --- |
 | Navigation | [Navbar.tsx](src/components/Navbar.tsx) · [navigation.ts](src/data/navigation.ts) · [navigation.css](src/app/navigation.css) · [Footer.tsx](src/components/Footer.tsx) |
+| Motion and collection | [PageMotion.tsx](src/components/PageMotion.tsx) · [WorkReel.tsx](src/components/WorkReel.tsx) · [Meeting.tsx](src/components/Meeting.tsx) · [motion.css](src/app/motion.css) |
 | Homepage and featured work | [page.tsx](src/app/page.tsx) · [valley.css](src/app/valley.css) |
 | Landscape, motion and train | [Valley.tsx](src/components/Valley.tsx) · [useHomeMotion.ts](src/components/useHomeMotion.ts) · [RailStory.tsx](src/components/RailStory.tsx) |
 | Interactive examples | [Pocket.tsx](src/components/Pocket.tsx) · [CareerPreview.tsx](src/components/CareerPreview.tsx) · [Replay.tsx](src/components/Replay.tsx) |

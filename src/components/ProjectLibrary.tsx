@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 
+import { collectionHash } from "@/data/collection";
 import { projects } from "@/data/projects";
 import { askAbout, demos } from "@/data/demos";
 import { stories } from "@/data/stories";
@@ -272,7 +273,24 @@ export default function ProjectLibrary() {
           .map(([repo, title, group, description, tools]) => (
             <article key={title}>
               <div className="cardCap">
-                <strong>{group}</strong>
+                <a
+                  className="viewCard"
+                  href={collectionHash(title)}
+                  aria-label={"Show " + title + " in collection"}
+                  onClick={(e) => {
+                    if (
+                      location.hash === e.currentTarget.hash &&
+                      !e.metaKey &&
+                      !e.ctrlKey &&
+                      !e.shiftKey
+                    ) {
+                      e.preventDefault();
+                      document.getElementById("collection")?.scrollIntoView();
+                    }
+                  }}
+                >
+                  {group} <ArrowUpRight size={14} />
+                </a>
                 <button
                   aria-label={"Save " + title}
                   aria-pressed={saved.includes(title)}

@@ -3,6 +3,8 @@ import "./globals.css";
 import "./studio.css";
 import "./signature.css";
 import "./navigation.css";
+import PageMotion from "@/components/PageMotion";
+import "./motion.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Navbar";
 
@@ -41,6 +43,7 @@ export default function RootLayout({
           }}
         />
         <Header />
+        <PageMotion />
         <div id="content" tabIndex={-1}>
           {children}
         </div>

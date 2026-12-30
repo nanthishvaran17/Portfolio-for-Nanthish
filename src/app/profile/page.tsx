@@ -1,5 +1,6 @@
 import { linkedin } from "@/data/milestones";
 import { ArrowUpRight, Download, Mail } from "lucide-react";
+import Meeting from "@/components/Meeting";
 import ProfileTools from "./ProfileTools";
 
 export const metadata = {
@@ -37,6 +38,9 @@ export default function Profile() {
   return (
     <main className="brief wrap">
       <ProfileTools />
+      <a className="meetingJump" href="#meeting">
+        Plan a call · India, UAE or US ↓
+      </a>
       <div className="sheet">
         <div className="sheetTop">
           <div>
@@ -117,6 +121,7 @@ export default function Profile() {
           </a>
         </div>
       </div>
+      <Meeting />
     </main>
   );
 }

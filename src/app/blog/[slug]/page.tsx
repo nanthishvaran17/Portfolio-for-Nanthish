@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { collectionHash } from "@/data/collection";
 import { blogsData } from '@/data/portfolioData';
 import { ArrowLeft, Calendar, User, Tag, ShieldCheck } from 'lucide-react';
 import { playKeyPress } from '@/utils/audio';
@@ -21,6 +22,7 @@ export default function BlogPostDetail({ params }: PageProps) {
     notFound();
   }
 
+  const nextPost = blogsData[(blogsData.indexOf(post)+1)%blogsData.length];
   // A simple markdown parsing renderer helper for visual beauty
   const renderMarkdown = (markdown: string) => {
     const lines = markdown.split('\n');
@@ -162,6 +164,7 @@ export default function BlogPostDetail({ params }: PageProps) {
           </div>
         </div>
 
+        <div className="nextReading"><Link href={"/blog/"+nextPost.slug}><small>Next article →</small>{nextPost.title}</Link><a href={"/projects"+collectionHash(post.title)}>View in collection ↗</a></div>
         {/* Footer Back Link */}
         <div className="pt-6 text-center">
           <Link

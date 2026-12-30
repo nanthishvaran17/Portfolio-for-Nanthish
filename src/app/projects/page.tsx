@@ -9,6 +9,7 @@ import {
 import { demos } from "@/data/demos";
 import { projects } from "@/data/projects";
 import { DemoWindow } from "@/components/DemoWindow";
+import WorkReel from "@/components/WorkReel";
 import ProjectLibrary from "@/components/ProjectLibrary";
 export const metadata = { title: "Project library | Nanthish S" };
 export default function Work() {
@@ -19,9 +20,12 @@ export default function Work() {
       <p>
         Test a decision with sample data, then read how I built the project.
       </p>
-      <a className="back" href="#library">
-        Browse all {projects.length} projects ↓
-      </a>
+      <div className="collectionShortcuts">
+        <a href="#collection">Flip through the collection →</a>
+        <a className="back" href="#library">
+          Browse all {projects.length} projects ↓
+        </a>
+      </div>
       <div className="demoGrid" id="demos" tabIndex={-1}>
         {demos.map((d, i) => {
           const Icon = [BarChart3, Compass, Wallet, ShieldCheck][i];
@@ -63,6 +67,7 @@ export default function Work() {
         })}
       </div>
       <DemoWindow />
+      <WorkReel />
       <section className="blockSection">
         <ProjectLibrary />
       </section>
