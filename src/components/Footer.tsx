@@ -1,80 +1,49 @@
-'use client';
-
-import { linkedin } from "@/data/milestones";
-import React from 'react';
-import { ArrowUp, Github, Linkedin, Mail, Shield } from 'lucide-react';
-import { playKeyPress } from '@/utils/audio';
-
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    playKeyPress();
-  };
-
   return (
-    <footer className="w-full border-t border-cyber-cyan/15 bg-black/60 backdrop-blur-md select-none shrink-0 py-8 relative z-20 font-mono text-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-        
-        {/* Left: Branding & Encryption Notice */}
-        <div className="flex flex-col gap-2 text-center md:text-left">
-          <div className="text-cyber-text font-bold tracking-wider">
-            NANTHISH S // III YEAR CSE (CYBER SECURITY)
-          </div>
-          <div className="flex items-center justify-center md:justify-start gap-1.5 text-[10px] text-cyber-slate">
-            <Shield className="w-3.5 h-3.5 text-cyber-cyan animate-pulse" />
-            <span>ENCRYPTED PORTFOLIO FEED // TLS v1.3</span>
-          </div>
-        </div>
-
-        {/* Center: Social Links */}
-        <div className="flex gap-4">
-          <a
-            href="https://github.com/nanthishvaran17"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => playKeyPress()}
-            className="w-8 h-8 rounded-lg border border-cyber-cyan/20 bg-cyber-panel hover:bg-cyber-cyan/15 hover:border-cyber-cyan text-cyber-cyan flex items-center justify-center transition-all duration-200"
-            title="GitHub Link"
-            aria-label="GitHub Profile"
-          >
-            <Github className="w-4 h-4" />
-          </a>
-          <a
-            href={linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => playKeyPress()}
-            className="w-8 h-8 rounded-lg border border-cyber-cyan/20 bg-cyber-panel hover:bg-cyber-cyan/15 hover:border-cyber-cyan text-cyber-cyan flex items-center justify-center transition-all duration-200"
-            title="LinkedIn Link"
-            aria-label="LinkedIn Profile"
-          >
-            <Linkedin className="w-4 h-4" />
-          </a>
-          <a
-            href="mailto:nanthishvaran17@gmail.com"
-            onClick={() => playKeyPress()}
-            className="w-8 h-8 rounded-lg border border-cyber-cyan/20 bg-cyber-panel hover:bg-cyber-cyan/15 hover:border-cyber-cyan text-cyber-cyan flex items-center justify-center transition-all duration-200"
-            title="Email Address"
-            aria-label="Email Nanthish"
-          >
-            <Mail className="w-4 h-4" />
-          </a>
-        </div>
-
-        {/* Right: Scroll to Top & Copyright */}
-        <div className="flex flex-col sm:flex-row items-center gap-4">
-          <span className="text-[10px] text-cyber-slate text-center sm:text-right">
-            © {new Date().getFullYear()} NANTHISH_S. ALL RIGHTS SECURED.
-          </span>
-          <button
-            onClick={scrollToTop}
-            className="p-2 rounded-lg border border-cyber-cyan/20 bg-cyber-panel hover:bg-cyber-cyan/15 hover:border-cyber-cyan text-cyber-cyan flex items-center justify-center transition-all duration-200"
-            title="Back to Top"
-            aria-label="Scroll Back to Top"
-          >
-            <ArrowUp className="w-4 h-4 animate-bounce" />
-          </button>
-        </div>
+    <footer className="siteEnd">
+      <div className="wrap">
+        <a href="/">Nanthish S</a>
+        <a href="/#postcards">My postcards</a>
+        <a href="/#ride">Train journey</a>
+        <a href="/projects">Work</a>
+        <a href="/labs">Student lab</a>
+        <a href="/studio">Studio</a>
+        <a href="/systems">Engineering replay</a>
+        <a href="/profile">Recruiter brief</a>
+        <a href="/contact">Contact</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+      <div className="endNotes">
+        <span>
+          © {new Date().getFullYear()} Nanthish S · Tamil Nadu, India
+        </span>
+        <details id="credits">
+          <summary>Credits &amp; privacy</summary>
+          <p>
+            My writing and personal artwork © Nanthish S. Project teams and
+            third-party creators retain their own credits.{" "}
+            <a href="mailto:nanthishvaran17@gmail.com?subject=Portfolio%20credit">
+              Ask about reuse or correct a credit
+            </a>
+            .
+          </p>
+          <p>
+            Type by the{" "}
+            <a href="/type/OFL.txt">Plus Jakarta Sans Project Authors</a>. Icons
+            by Lucide contributors and Cole Bemis.{" "}
+            <a href="/notices.txt">Icon and software licences</a> ·{" "}
+            <a href="https://github.com/nanthishvaran17/Portfolio-for-Nanthish">
+              Site source
+            </a>
+          </p>
+          <p>
+            This browser remembers your theme, story language and saved
+            projects. Clearing site data removes those choices. Sending the
+            contact form shares your name, email, topic, subject and message
+            with FormSubmit for delivery. You can also{" "}
+            <a href="mailto:nanthishvaran17@gmail.com">email me directly</a>.
+          </p>
+        </details>
       </div>
     </footer>
   );

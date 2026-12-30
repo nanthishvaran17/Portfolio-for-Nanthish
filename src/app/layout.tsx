@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./studio.css";
 import "./signature.css";
+import Footer from "@/components/Footer";
 import Header from "@/components/Navbar";
 
 export const metadata: Metadata = {
@@ -31,7 +32,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>
+      <body id="top">
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -42,18 +43,7 @@ export default function RootLayout({
         <div id="content" tabIndex={-1}>
           {children}
         </div>
-        <footer className="siteEnd">
-          <div className="wrap">
-            <a href="/">Nanthish S</a>
-            <a href="/projects">Work</a>
-            <a href="/labs">Student lab</a>
-            <a href="/studio">Studio</a>
-            <a href="/systems">Engineering replay</a>
-            <a href="/profile">Recruiter brief</a>
-            <a href="/contact">Contact</a>
-            <a href="#">Back to top ↑</a>
-          </div>
-        </footer>
+        <Footer />
       </body>
     </html>
   );

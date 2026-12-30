@@ -1482,3 +1482,40 @@ nav [aria-current] {
 @media(max-width:520px){
  .library .shareTools button{font-size:13px;padding:8px 10px}
 }
+
+.endNotes {
+  width: min(1120px, 89%);
+  margin: 24px auto 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 8px 24px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.endNotes span,
+.endNotes summary {
+  padding: 10px 0;
+}
+.endNotes summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 700;
+}
+.endNotes details {
+  max-width: 64ch;
+}
+.endNotes p {
+  margin: 0 0 14px;
+}
+.siteEnd .endNotes p a {
+  display: inline;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: inherit;
+  margin: 0;
+}

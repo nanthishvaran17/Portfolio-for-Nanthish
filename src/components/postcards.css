@@ -1,0 +1,163 @@
+.postcards {
+  padding: clamp(46px, 7vw, 96px) 0;
+}
+.postHead,
+.postHead div,
+.postNote a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.postHead {
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.postHead h2 {
+  font-size: clamp(26px, 3.2vw, 43px);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.24;
+}
+.postHead div {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 4px;
+  background: var(--surface);
+}
+.postHead button {
+  min-height: 44px;
+  padding: 0 clamp(10px, 1.6vw, 22px);
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.postHead button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.postSheet {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  background: #fff9ec;
+  color: #193854;
+  padding: 13px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px #17294312;
+  border: 1px solid #b4894c4d;
+}
+.postArt {
+  min-height: 295px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(#ffc393, #ffddac);
+  color: #195955;
+}
+.postSheet[data-card="1"] .postArt {
+  background: linear-gradient(#7ddaff, #fff4c3);
+  color: #205375;
+}
+.postSheet[data-card="2"] .postArt {
+  background: linear-gradient(#60538e, #ff987d);
+  color: #252d55;
+}
+.postArt svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.postArt span {
+  position: absolute;
+  bottom: 16px;
+  left: 18px;
+  background: #fff9ec;
+  padding: 4px 10px;
+  letter-spacing: 0.12em;
+  font: 700 13px monospace;
+  transform: rotate(-4deg);
+  border: 1px dashed;
+  border-radius: 5px;
+}
+.postNote {
+  align-self: center;
+  padding: clamp(20px, 4vw, 54px);
+}
+.postNote small {
+  color: #984120;
+  font-size: 14px;
+  font-weight: 700;
+}
+.postNote h3 {
+  font:
+    700 clamp(25px, 2.7vw, 38px) / 1.15 Georgia,
+    serif;
+  margin: 12px 0;
+}
+.postNote p {
+  line-height: 1.7;
+  font-size: 16px;
+  color: inherit;
+}
+.postNote a {
+  width: fit-content;
+  font-weight: 700;
+  color: #174e9f;
+  gap: 5px;
+  margin-top: 18px;
+  min-height: 44px;
+}
+.postNote a:hover {
+  text-decoration: underline;
+}
+.postcards:lang(ta) :is(h2, h3) {
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+[data-theme="dark"] .postSheet {
+  background: #213e5e;
+  color: #fff3d6;
+  border-color: #ffffff30;
+}
+[data-theme="dark"] .postNote small {
+  color: #ffc08d;
+}
+[data-theme="dark"] .postNote a {
+  color: #a3e9ff;
+}
+@media (max-width: 740px) {
+  .postSheet {
+    grid-template-columns: 1fr;
+    padding: 9px;
+  }
+  .postArt {
+    min-height: 0;
+    aspect-ratio: 1.56;
+  }
+  .postNote {
+    padding: 20px 10px 6px;
+  }
+  .postHead button {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .postcards[data-still="false"] .postSheet {
+    animation: turnPost 0.55s ease-out;
+  }
+  .postcards[data-still="false"] .postKite {
+    animation: flyPost 4s ease-in-out infinite alternate;
+  }
+}
+@keyframes turnPost {
+  from {
+    transform: perspective(900px) rotateX(-9deg) translateY(10px);
+    opacity: 0.5;
+  }
+}
+@keyframes flyPost {
+  to {
+    transform: translate(14px, -10px);
+  }
+}

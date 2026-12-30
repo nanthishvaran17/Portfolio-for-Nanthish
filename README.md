@@ -30,6 +30,12 @@ One of the hardest questions we faced sounded simple. *Did this student attend t
 
 [Compare the featured projects](https://www.nanthishvaran.me/projects?pick=Leetcodeurl-s&pick=Career-And-Guidence-Apps&pick=Mestri-Ledger#library) · [Browse all 22 projects](https://www.nanthishvaran.me/projects) · [Replay an engineering decision](https://www.nanthishvaran.me/systems) · [Try the student lab](https://www.nanthishvaran.me/labs)
 
+## Postcards from Nanthish
+
+[Open the three illustrated postcards](https://www.nanthishvaran.me/#postcards) in English or Tamil. At home, I think about how a worker hears a wage balance. On campus, I think about what a missing contest result means for a classmate. At IEEE workshops, I think about the first ten minutes for a beginner.
+
+[Try a half shift in the wage calculator](https://www.nanthishvaran.me/projects/mestri-ledger#projects). A half shift at ₹501 earns ₹250.50 before deductions. The demo shows the amount in Tamil and offers playback when the browser reports a local Tamil voice.
+
 ## My journey
 
 [![The campus chapter of the illustrated journey](docs/college-trip.webp)](https://www.nanthishvaran.me/#ride)
@@ -130,3 +136,9 @@ The script reads the sitemap, checks mobile and desktop layouts, exercises searc
 ---
 
 **Nanthish S** · [GitHub](https://github.com/nanthishvaran17) · [LinkedIn](https://www.linkedin.com/in/nanthish-s-7a0a87365/) · [nanthishvaran.me](https://www.nanthishvaran.me/)
+
+## Credits and privacy
+
+© 2026 Nanthish S for my original writing and personal artwork. See the [font licence](public/type/OFL.txt) and [icon and software notices](public/notices.txt). Each project links to its own source and contributors.
+
+Theme, story language and saved projects are stored in the browser. The contact form sends the fields you submit to FormSubmit. You can also [email me directly](mailto:nanthishvaran17@gmail.com).

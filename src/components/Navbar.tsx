@@ -26,6 +26,12 @@ const nav = [
 ];
 const results = [
   [
+    "Postcards from Nanthish",
+    "/#postcards",
+    "Interactive",
+    "Tamil home campus IEEE story",
+  ],
+  [
     "Project library",
     "/projects#library",
     "Explore",

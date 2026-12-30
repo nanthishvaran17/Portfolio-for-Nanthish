@@ -18,6 +18,7 @@ import Film from "@/components/Film";
 import { Pocket } from "@/components/Pocket";
 import { useHomeMotion } from "@/components/useHomeMotion";
 import RailStory from "@/components/RailStory";
+import Postcards from "@/components/Postcards";
 import Valley from "@/components/Valley";
 import { Highlights } from "@/components/Honors";
 import { projects } from "@/data/projects";
@@ -306,6 +307,7 @@ export default function Home() {
         </dialog>
       </section>
       <RailStory ta={ta} paused={paused} />
+      <Postcards ta={ta} paused={paused} />
       <Highlights />
       <section id="contact" className="wrap signOff">
         <div>

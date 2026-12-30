@@ -37,7 +37,7 @@ def check(browser):
     assert sitemap.ok
     routes = [urlsplit(e.text).path for e in ElementTree.fromstring(sitemap.body()).iterfind(".//{*}loc")]
     assert len(set(routes)) == len(routes) >= 16
-    for resource in ["/icon.svg", "/portfolio-preview.jpg", "/robots.txt", "/resume.pdf"]:
+    for resource in ["/notices.txt", "/type/OFL.txt", "/icon.svg", "/portfolio-preview.jpg", "/robots.txt", "/resume.pdf"]:
         response = context.request.get(ROOT + resource)
         assert response.ok, resource
         if resource.endswith("pdf"):
@@ -50,6 +50,14 @@ def check(browser):
     page.reload()
     expect(page.locator(".welcome")).to_have_attribute("lang", "ta")
     button("Toggle story language").click()
+    cards = page.locator("#postcards")
+    for i, link in enumerate(["/projects/mestri-ledger#projects", "/projects/contest-tracker", "/credentials#smc"]):
+        cards.locator("button").nth(i).click()
+        expect(cards.locator("a")).to_have_attribute("href", link)
+    page.locator("#credits summary").click()
+    expect(page.locator("#credits")).to_contain_text("FormSubmit")
+    page.locator("#credits summary").click()
+    print("Postcard destinations and credits passed")
     # The illustrated trip starts paused when reduced motion is requested.
     story = page.locator("#ride")
     story.scroll_into_view_if_needed()
@@ -145,9 +153,19 @@ def check(browser):
     assert requests == ["POST", "POST"]
     print("Contact validation, simulated failure, draft retention and retry passed")
 
+    visit("/projects/mestri-ledger#projects")
+    for field, value in zip(page.locator(".wages input").all(), ["0.5", "501", "0", "0", "0"]):
+        field.fill(value)
+    expect(page.locator(".balance b")).to_have_text("₹250.50")
+    expect(page.locator(".demo [lang=ta]")).to_contain_text("250 ரூபாய் 50 பைசா")
+    page.locator(".wages input").last.fill("500")
+    expect(page.locator(".balance b")).to_have_text("₹249.50")
+    expect(page.locator(".demo [lang=ta]")).to_contain_text("கூடுதலாக")
+    print("Half shifts, credit and Tamil balance passed")
     for path in routes:
         visit(path)
-        for width in (360, 1280):
+        expect(page.locator(".endNotes span")).to_contain_text("Nanthish S")
+        for width in (320, 390, 1280):
             page.set_viewport_size({"width": width, "height": 844})
             page.evaluate("document.fonts.ready")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (path, width)

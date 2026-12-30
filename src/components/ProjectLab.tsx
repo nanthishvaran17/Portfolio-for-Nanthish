@@ -131,12 +131,46 @@ const initial = [6, 1100, 1000, 100, 3000];
 const rupee = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "INR",
-  maximumFractionDigits: 0,
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
 });
 function WageDemo() {
   const [values, set] = useState(initial);
+  const [spoken, announce] = useState("");
+  const [voice, chooseVoice] = useState<SpeechSynthesisVoice>();
+  useEffect(() => {
+    if (!window.speechSynthesis) return;
+    const engine = window.speechSynthesis;
+    const update = () =>
+      chooseVoice(
+        engine
+          .getVoices()
+          .find((v) => v.localService && /^ta(-|_|$)/i.test(v.lang)),
+      );
+    update();
+    engine.addEventListener("voiceschanged", update);
+    return () => engine.removeEventListener("voiceschanged", update);
+  }, []);
   const [days, rate, advance, cost, paid] = values;
   const due = days * rate - advance - cost - paid;
+  const tamilBalance =
+    (due < 0 ? "கூடுதலாக வழங்கிய தொகை " : "கொடுக்க வேண்டிய தொகை ") +
+    Math.floor(Math.abs(due)) +
+    " ரூபாய்" +
+    (due % 1 ? " 50 பைசா" : "");
+  useEffect(() => {
+    announce("");
+  }, [due]);
+  function readBalance() {
+    if (!voice) return;
+    const phrase = new SpeechSynthesisUtterance(tamilBalance);
+    phrase.voice = voice;
+    phrase.lang = voice.lang;
+    phrase.onerror = () =>
+      announce("Audio unavailable. The Tamil balance is shown above.");
+    const engine = window.speechSynthesis;
+    if (!engine.speaking && !engine.pending) engine.speak(phrase);
+  }
   return (
     <div className="feature">
       <div className="story">
@@ -207,7 +241,18 @@ function WageDemo() {
           <span>{due < 0 ? "Credit" : "Balance due"}</span>
           <b>{rupee.format(Math.abs(due))}</b>
         </div>
-        <small>Sample calculation · Whole rupees · Up to seven shifts</small>
+        <p lang="ta" className="py-3 text-sm">
+          {tamilBalance}
+        </p>
+        {voice && (
+          <button className="row py-3" onClick={readBalance}>
+            Listen in Tamil
+          </button>
+        )}
+        <small role="status">
+          {spoken || (!voice ? "Audio needs an on-device Tamil voice." : "")}
+        </small>
+        <small>Sample calculation · Up to seven shifts</small>
       </div>
     </div>
   );
