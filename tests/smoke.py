@@ -1,0 +1,147 @@
+"""Run against a local production build. No message leaves the browser."""
+import os
+from urllib.parse import urlsplit
+from xml.etree import ElementTree
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = os.environ.get("PORTFOLIO_URL", "http://127.0.0.1:3000").rstrip("/")
+assert urlsplit(ROOT).hostname in ("localhost", "127.0.0.1")
+
+
+def check(browser):
+    context = browser.new_context(
+        reduced_motion="reduce", viewport={"width": 390, "height": 844},
+        permissions=["clipboard-read", "clipboard-write"], service_workers="block"
+    )
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(25000)
+    expect.set_options(timeout=12000)
+
+    def button(name):
+        return page.get_by_role("button", name=name, exact=True)
+
+    def visit(path):
+        response = page.goto(ROOT + path)
+        assert response and response.ok, path
+
+    def copy(label):
+        button(label).click()
+        expect(page.locator(".shareFeedback")).to_contain_text("copied")
+        return page.evaluate("navigator.clipboard.readText()")
+
+    # The route list comes from the actual build.
+    sitemap = context.request.get(ROOT + "/sitemap.xml")
+    assert sitemap.ok
+    routes = [urlsplit(e.text).path for e in ElementTree.fromstring(sitemap.body()).iterfind(".//{*}loc")]
+    assert len(set(routes)) == len(routes) >= 16
+    for resource in ["/icon.svg", "/portfolio-preview.jpg", "/robots.txt", "/resume.pdf"]:
+        response = context.request.get(ROOT + resource)
+        assert response.ok, resource
+        if resource.endswith("pdf"):
+            assert response.body().startswith(b"%PDF")
+    print("Sitemap, icon, preview, robots and PDF passed")
+    visit("/")
+    expect(page.locator('meta[property="og:image"]')).to_have_attribute(
+        "content", "https://www.nanthishvaran.me/portfolio-preview.jpg")
+    button("Toggle story language").click()
+    page.reload()
+    expect(page.locator(".welcome")).to_have_attribute("lang", "ta")
+    button("Toggle story language").click()
+    button("Menu").click()
+    expect(page.locator("#mainNav")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(button("Menu")).to_be_focused()
+    button("Menu").click()
+    page.mouse.click(12, 680)
+    expect(page.locator("#mainNav")).to_be_hidden()
+    page.keyboard.press("Control+k")
+    search = page.locator(".finder input")
+    search.fill("Career & Education Advisor")
+    expect(page.locator(".found a")).to_have_count(1)
+    search.fill("Coding profiles")
+    search.press("Enter")
+    expect(page.locator("#github")).to_have_attribute("open", "")
+    print("Menu, keyboard search, saved language and coding profile link passed")
+
+    visit("/projects")
+    button("Save Nandha LeetCode Tracker").click()
+    button("Save Mestri Ledger").click()
+    page.reload()
+    button("Compare saved").click()
+    expect(page.locator(".comparison tbody tr")).to_have_count(2)
+    shortlist = copy("Copy shortlist")
+    assert "pick=" in shortlist
+    page.evaluate("localStorage.removeItem('portfolio-favorites')")
+    page.goto(shortlist)
+    expect(page.locator(".sharedView")).to_be_visible()
+    expect(page.locator(".cards article")).to_have_count(2)
+    expect(page.locator(".comparison tbody tr")).to_have_count(2)
+    assert page.evaluate("localStorage.getItem('portfolio-favorites')") is None
+    button("Browse all projects").click()
+    button("IoT").click()
+    page.get_by_label("Search projects", exact=True).fill("robotic")
+    filtered = copy("Copy results link")
+    assert "category=IoT" in filtered and "find=robotic" in filtered
+    page.goto(filtered)
+    expect(page.locator(".cards article")).to_have_count(1)
+    button("Reset filters").click()
+    button("Show all 22 projects").click()
+    expect(page.locator(".cards article")).to_have_count(22)
+    button("Save PUMS").click()
+    button("Save Robits Automatic Car").click()
+    button("Compare saved").click()
+    expect(page.locator(".comparison a").first).to_have_attribute("href", "/credentials#robotics")
+    print("Bookmarks, comparison, shared links, reset and workshop links passed")
+
+    # Block all off-site requests before exercising the contact form.
+    requests = []
+
+    def intercept(route):
+        if route.request.url.startswith(ROOT + "/"):
+            route.continue_()
+        elif route.request.url.startswith("https://formsubmit.co/ajax/"):
+            requests.append(route.request.method)
+            route.fulfill(status=503 if len(requests) == 1 else 200,
+                          headers={"access-control-allow-origin": "*"},
+                          json={"success": len(requests) > 1})
+        else:
+            route.abort()
+
+    page.route("**/*", intercept)
+    visit("/contact")
+    button("Hiring").click()
+    form = page.locator(".composer")
+    form.locator("[name=name]").fill("Example Visitor")
+    form.locator("[name=email]").fill("test@example.com")
+    message = form.locator("textarea")
+    message.fill("  ")
+    button("Send message").click()
+    assert not requests
+    message.fill("Local portfolio smoke test")
+    button("Send message").click()
+    expect(form.locator("[role=alert]")).to_be_visible()
+    expect(message).to_have_value("Local portfolio smoke test")
+    button("Send message").click()
+    expect(form.locator(".receipt")).to_be_visible()
+    assert requests == ["POST", "POST"]
+    print("Contact validation, simulated failure, draft retention and retry passed")
+
+    for path in routes:
+        visit(path)
+        for width in (360, 1280):
+            page.set_viewport_size({"width": width, "height": 844})
+            page.evaluate("document.fonts.ready")
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (path, width)
+        print("Layout OK", path)
+    assert not errors, errors
+    context.close()
+
+
+if __name__ == "__main__":
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
+        check(browser)
+        browser.close()

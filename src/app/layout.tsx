@@ -5,6 +5,21 @@ import "./signature.css";
 import Header from "@/components/Navbar";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.nanthishvaran.me"),
+  authors: [{ name: "Nanthish S" }],
+  openGraph: {
+    siteName: "Nanthish S",
+    type: "website",
+    images: [
+      {
+        url: "/portfolio-preview.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Nanthish S | Cybersecurity and full-stack development",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image", images: ["/portfolio-preview.jpg"] },
   title: "Nanthish S | Cyber Security & Full-Stack Development",
   description:
     "Projects, experience and technical writing by Nanthish S, a Cyber Security student at Nandha Engineering College in Erode, India.",

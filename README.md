@@ -28,7 +28,7 @@ One of the hardest questions we faced sounded simple. *Did this student attend t
 | **[Career & Education Advisor](https://www.nanthishvaran.me/projects/career-advisory)** | We connected career suggestions to aptitude tests and scholarship searches. Our team won **first prize in AI for Education** at Innovation Day 2026. | [Source](https://github.com/nanthishvaran17/Career-And-Guidence-Apps) |
 | **[Mestri Ledger](https://www.nanthishvaran.me/projects/mestri-ledger)** | I built a Tamil voice feature so a construction crew can hear the balance after shifts, advances and payments. | [Source](https://github.com/nanthishvaran17/Mestri-Ledger) |
 
-[Browse all 22 projects](https://www.nanthishvaran.me/projects) · [Replay an engineering decision](https://www.nanthishvaran.me/systems) · [Try the student lab](https://www.nanthishvaran.me/labs)
+[Compare the featured projects](https://www.nanthishvaran.me/projects?pick=Leetcodeurl-s&pick=Career-And-Guidence-Apps&pick=Mestri-Ledger#library) · [Browse all 22 projects](https://www.nanthishvaran.me/projects) · [Replay an engineering decision](https://www.nanthishvaran.me/systems) · [Try the student lab](https://www.nanthishvaran.me/labs)
 
 ## Why I build
 
@@ -61,7 +61,7 @@ The career demo lets visitors explore three preset interests. [Read the case stu
 ![Daytime view of the portfolio](docs/desktop.webp)
 ![Night view of the portfolio](docs/night.webp)
 
-The landscape has a pause control. The site respects reduced-motion preferences and saves the selected theme in the browser.
+The landscape has a pause control. The site respects reduced-motion preferences. It remembers your theme and the language you chose for the homepage story in this browser.
 
 </details>
 
@@ -69,7 +69,7 @@ The landscape has a pause control. The site respects reduced-motion preferences 
 
 | Destination | What to do |
 | --- | --- |
-| [Project library](https://www.nanthishvaran.me/projects#library) | Search by technology, filter by category and save two projects to compare them. Bookmarks stay in this browser. |
+| [Project library](https://www.nanthishvaran.me/projects#library) | Search by technology, filter by category and save two projects to compare them. Use **Copy shortlist** to share your picks, or **Copy results link** to send a filtered view. Opening a shared link leaves your own bookmarks intact. |
 | [Studio](https://www.nanthishvaran.me/studio) | Open CyberTrack Nexus and switch between student and mentor views. Explore the 3D showcase, skills and terminal. |
 | [Journey](https://www.nanthishvaran.me/journey) · [Awards](https://www.nanthishvaran.me/credentials) | Follow my education, internship and IEEE work, then browse the milestone collection. |
 | [Writing](https://www.nanthishvaran.me/blog) | Search articles on cybersecurity and software development. |
@@ -107,6 +107,18 @@ npm start
 | Select Home, Fields and College | The single train journey moves to the chosen scene. Replay starts again at Home. |
 | Enable reduced motion before reloading | The landscape starts paused. The controls remain available. |
 | Save two projects and reload | The saved items remain available for comparison when local storage is enabled. |
+
+### Browser checks
+
+With the production server running locally, run the [smoke tests](tests/smoke.py) in a second terminal. Use a Python virtual environment for the test dependency.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/smoke.py
+```
+
+The script reads the sitemap, checks mobile and desktop layouts, exercises search, sharing and bookmarks, and simulates contact form responses locally. It sends no email.
 
 ## Where to make changes
 

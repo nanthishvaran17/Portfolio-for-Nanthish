@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { TerminalSquare } from "lucide-react";
 import Showcase from "@/components/Showcase";
 import Terminal from "@/components/ui/Terminal";
@@ -27,6 +27,18 @@ const groups = {
   Tools: ["Git", "GitHub Actions", "Docker", "Nginx", "Postman"],
 };
 export default function Studio() {
+  useEffect(() => {
+    const reveal = () => {
+      const section = document.querySelector<HTMLDetailsElement>("#github");
+      if (location.hash === "#github" && section) {
+        section.open = true;
+        section.scrollIntoView({ block: "start" });
+      }
+    };
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, []);
   const [matrix, rain] = useState(false);
   const [terminal, show] = useState(false);
   return (

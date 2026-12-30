@@ -25,7 +25,21 @@ const nav = [
   ["Recruiters", "/profile"],
 ];
 const results = [
-  ["Interactive studio","/studio","Explore","3D projects terminal skills apps"],
+  [
+    "Project library",
+    "/projects#library",
+    "Explore",
+    "search filter bookmark shortlist compare projects",
+  ],
+  ["Download résumé", "/resume.pdf", "PDF", "resume cv download"],
+  ["My story", "/#ride", "Interactive", "train why i build Tamil journey"],
+  ["Coding profiles", "/studio#github", "Links", "GitHub LeetCode HackerRank"],
+  [
+    "Interactive studio",
+    "/studio",
+    "Explore",
+    "3D projects terminal skills apps",
+  ],
   [
     "Engineering replay",
     "/systems",
@@ -63,7 +77,7 @@ const results = [
     "Career & Education Advisor",
     "/projects/career-advisory",
     "Case study",
-    "Innovation Day first prize",
+    "Innovation Day first prize React Node.js SQLite scholarships",
   ],
   ...stories.map((s) => [
     s.name,
@@ -78,7 +92,11 @@ const results = [
     p.tags.join(" "),
   ]),
   ...projects
-    .filter((p) => !stories.some((s) => s.repo === p[0]))
+    .filter(
+      (p) =>
+        p[0] !== "Career-And-Guidence-Apps" &&
+        !stories.some((s) => s.repo === p[0]),
+    )
     .map((p) => [
       p[1],
       "/projects?find=" + encodeURIComponent(p[1]) + "#library",
@@ -93,13 +111,51 @@ export default function Header() {
   const ref = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const matches = results.filter((row) =>
-    query
-      .trim()
-      .toLowerCase()
-      .split(/\s+/)
-      .every((q) => row.join(" ").toLowerCase().includes(q)),
-  );
+  const normalized = query.toLowerCase().trim();
+  const rank = (title: string) => {
+    const name = title.toLowerCase();
+    return !normalized || name === normalized
+      ? 0
+      : name.startsWith(normalized)
+        ? 1
+        : name.includes(normalized)
+          ? 2
+          : 3;
+  };
+  const matches = results
+    .filter((row) =>
+      query
+        .trim()
+        .toLowerCase()
+        .split(/\s+/)
+        .every((q) => row.join(" ").toLowerCase().includes(q)),
+    )
+    .sort((a, b) => rank(a[0]) - rank(b[0]));
+  useEffect(() => {
+    if (!open) return;
+    const trigger = document.querySelector<HTMLButtonElement>(".mast .mobile");
+    const nav = document.querySelector("#mainNav");
+    function outside(event: Event) {
+      if (
+        event.target instanceof Node &&
+        !nav?.contains(event.target) &&
+        !trigger?.contains(event.target)
+      )
+        menu(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") trigger?.focus();
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    nav?.querySelector("a")?.focus();
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
   function close() {
     ref.current?.close();
     menu(false);
@@ -113,6 +169,7 @@ export default function Header() {
   useEffect(() => {
     close();
     function keyboard(e: KeyboardEvent) {
+      if (document.querySelector("dialog[open]:not(.finder)")) return;
       if (e.key === "Escape") close();
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -128,10 +185,13 @@ export default function Header() {
       );
     }
     update();
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
     window.addEventListener("keydown", keyboard);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
+      observer.disconnect();
       window.removeEventListener("keydown", keyboard);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
@@ -253,7 +313,12 @@ export default function Header() {
           <div className="found" key={query}>
             <small aria-live="polite">{matches.length} results</small>
             {matches.map(([title, url, type]) => (
-              <a key={url} href={url} onClick={close}>
+              <a
+                key={url}
+                href={url}
+                download={type === "PDF" || undefined}
+                onClick={close}
+              >
                 <span>{title}</span>
                 <small>{type}</small>
                 <ArrowRight size={16} />

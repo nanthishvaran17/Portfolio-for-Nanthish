@@ -65,6 +65,9 @@ export default function Home() {
   useHomeMotion(paused);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
+    try {
+      tamil(localStorage.getItem("story-language") === "ta");
+    } catch {}
     const sync = () => {
       const key = location.hash.slice(1);
       if (Object.hasOwn(old, key)) location.replace(old[key]);
@@ -119,7 +122,12 @@ export default function Home() {
             <button
               aria-label="Toggle story language"
               aria-pressed={ta}
-              onClick={() => tamil(!ta)}
+              onClick={() => {
+                tamil(!ta);
+                try {
+                  localStorage.setItem("story-language", ta ? "en" : "ta");
+                } catch {}
+              }}
             >
               {ta ? "English" : "தமிழ்"}
             </button>
