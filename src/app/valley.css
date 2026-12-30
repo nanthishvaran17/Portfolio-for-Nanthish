@@ -1448,3 +1448,20 @@
     rotate: 8deg;
   }
 }
+
+.briefEntry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  gap: 8px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--primary);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.briefEntry:hover {
+  text-decoration: underline;
+}

@@ -287,6 +287,26 @@ def check(browser):
     expect(meeting.locator("a")).to_have_count(0)
     print("22 projects, two articles, demo return, five time zones and date rollover passed")
 
+    visit("/")
+    page.locator(".briefEntry").click()
+    brief = page.locator("#impact")
+    for role, option, outcome, slug, fragment in [
+        ("Full-stack", "Verified entry", "Attended", "contest-tracker", "tracker"),
+        ("Security", "Other student", "Export blocked", "cybertrack-nexus", "nexus"),
+        ("Mobile", "₹4,000", "₹1,500 due", "mestri-ledger", "ledger"),
+    ]:
+        button(role).click()
+        button(option).click()
+        expect(brief.locator("output")).to_contain_text(outcome)
+        expect(brief.locator('a[href^="/projects/"]')).to_have_attribute("href", "/projects/" + slug)
+        assert page.url.endswith("#impact-" + fragment)
+        page.reload()
+        expect(button(role)).to_have_attribute("aria-pressed", "true")
+    page.emulate_media(media="print")
+    expect(brief).to_be_hidden()
+    page.emulate_media(media="screen")
+    print("Recruiter role selection, example outcomes, shareable links and print passed")
+
     titles = set()
     for path in routes:
         visit(path)

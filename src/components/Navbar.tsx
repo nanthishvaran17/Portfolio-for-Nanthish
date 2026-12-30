@@ -24,6 +24,12 @@ const nav = destinations.filter((d) =>
 );
 const results = [
   [
+    "30-second brief",
+    "/profile#impact",
+    "Recruiters",
+    "role security mobile full-stack",
+  ],
+  [
     "Project and article collection",
     "/projects#collection",
     "Interactive",

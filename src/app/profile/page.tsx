@@ -1,3 +1,4 @@
+import Impact from "./Impact";
 import { linkedin } from "@/data/milestones";
 import { ArrowUpRight, Download, Mail } from "lucide-react";
 import Meeting from "@/components/Meeting";
@@ -38,6 +39,7 @@ export default function Profile() {
   return (
     <main className="brief wrap">
       <ProfileTools />
+      <Impact />
       <a className="meetingJump" href="#meeting">
         Plan a call · India, UAE or US ↓
       </a>

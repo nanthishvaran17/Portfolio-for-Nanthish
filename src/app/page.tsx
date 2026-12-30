@@ -142,6 +142,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <a className="briefEntry" href="/profile#impact">
+        {ta ? "30 விநாடிகளில் என் பணி" : "Hiring? See my work in 30 seconds"}
+        <ArrowUpRight size={18} aria-hidden />
+      </a>
       <section id="projects" tabIndex={-1} className="wrap workGallery">
         <div className="spread">
           <h2>{ta ? "என் படைப்புகள்" : "Selected work"}</h2>

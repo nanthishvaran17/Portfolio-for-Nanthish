@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong><a href="https://www.nanthishvaran.me/">Open portfolio</a></strong> &nbsp; · &nbsp;
-  <a href="https://www.nanthishvaran.me/profile">Recruiter brief</a> &nbsp; · &nbsp;
+  <a href="https://www.nanthishvaran.me/profile#impact">30-second recruiter brief</a> &nbsp; · &nbsp;
   <a href="public/resume.pdf">Résumé</a> &nbsp; · &nbsp;
   <a href="https://www.linkedin.com/in/nanthish-s-7a0a87365/">LinkedIn</a> &nbsp; · &nbsp;
   <a href="https://www.nanthishvaran.me/contact">Contact</a>

@@ -1,0 +1,165 @@
+.card {
+  background: linear-gradient(125deg, var(--surface) 42%, var(--haze));
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: clamp(16px, 3vw, 32px);
+  margin-bottom: 12px;
+}
+.top,
+.links,
+.roles,
+.switches,
+.roles button,
+.links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.top,
+.links {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+  color: var(--primary);
+}
+.card a:hover {
+  text-decoration: underline;
+}
+.roles {
+  margin: 10px 0 22px;
+}
+.card button {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-height: 46px;
+  padding: 8px 14px;
+  font-weight: 650;
+  font-size: 14px;
+  justify-content: center;
+}
+.roles button {
+  background: var(--surface);
+}
+.roles button[aria-pressed="true"] {
+  color: var(--surface);
+  background: var(--primary);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(18px, 4vw, 50px);
+  align-items: center;
+}
+.grid h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -0.04em;
+  line-height: 1.14;
+  font-weight: 760;
+}
+.grid p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 14px 0;
+  font-size: 16px;
+}
+.example {
+  color: white;
+  background:
+    radial-gradient(ellipse at 100% 100%, #116566, transparent 70%),
+    linear-gradient(125deg, #152e51, #164683);
+  padding: 22px;
+  border-radius: 20px;
+}
+.example span {
+  font: 600 12px/1.5 var(--font-fira-code);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #a5f2df;
+}
+.example legend {
+  margin: 10px 0;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.switches button {
+  border-color: #ffffff65;
+  flex: 1;
+  padding: 6px;
+}
+.switches button[aria-pressed="true"] {
+  background: #b5f7df;
+  color: #10365a;
+}
+.example output {
+  display: block;
+  border-top: 1px dashed #ffffff65;
+  margin-top: 16px;
+  padding-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 92px;
+}
+.example b {
+  display: block;
+  color: #b5f7df;
+  font-size: 24px;
+  letter-spacing: -0.025em;
+}
+@media (max-width: 740px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .roles button {
+    flex: 1;
+    flex-direction: column;
+    font-size: 13px;
+    padding: 9px 0;
+    gap: 4px;
+  }
+  .roles {
+    gap: 4px;
+    margin: 8px 0 16px;
+  }
+  .example {
+    padding: 16px;
+  }
+  .grid p {
+    margin: 8px 0;
+  }
+  .top {
+    gap: 2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grid,
+  .example b {
+    animation: rise 0.36s ease-out;
+  }
+  .card button {
+    transition:
+      background 0.22s,
+      transform 0.22s;
+  }
+  .card button:hover {
+    transform: translateY(-2px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+@media print {
+  .card {
+    display: none;
+  }
+}
