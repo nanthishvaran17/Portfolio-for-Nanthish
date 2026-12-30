@@ -30,17 +30,13 @@ One of the hardest questions we faced sounded simple. *Did this student attend t
 
 [Compare the featured projects](https://www.nanthishvaran.me/projects?pick=Leetcodeurl-s&pick=Career-And-Guidence-Apps&pick=Mestri-Ledger#library) · [Browse all 22 projects](https://www.nanthishvaran.me/projects) · [Replay an engineering decision](https://www.nanthishvaran.me/systems) · [Try the student lab](https://www.nanthishvaran.me/labs)
 
-## Why I build
+## My journey
 
-[![The College scene in the illustrated project story](docs/college-trip.webp)](https://www.nanthishvaran.me/#ride)
+[![The campus chapter of the illustrated journey](docs/college-trip.webp)](https://www.nanthishvaran.me/#ride)
 
-[Watch my 42-second story](https://www.nanthishvaran.me/#ride) or jump straight to one of three scenes.
+[Ride through ten chapters](https://www.nanthishvaran.me/#ride) of my life, from home and college to robotics, Innovation Day, my internship, IEEE leadership and the apps I’ve built.
 
-- **Home** — How would someone use this app on a phone in Tamil?
-- **Fields** — How can a worker check what’s still owed after an advance?
-- **College** — How do we recognise a student who competed but solved no problems?
-
-The train pauses at your chosen scene. You can resume at half, normal or double speed.
+The illustrated route covers **500 symbolic kilometres in six minutes**. It runs at one gentle pace while in view, with a kilometre counter that keeps going into the next lap. Pause to read or choose a chapter directly. The train starts paused if you prefer reduced motion.
 
 <details>
 <summary><strong>See the mobile experience</strong> · English, தமிழ் and the career demo</summary>
@@ -104,7 +100,7 @@ npm start
 | --- | --- |
 | Switch the introduction to Tamil and back | The introduction and featured project descriptions change language. |
 | Try each featured demo | The attendance count, example career path and wage balance respond to input. Escape closes each dialog. |
-| Select Home, Fields and College | The single train journey moves to the chosen scene. Replay starts again at Home. |
+| Choose a journey chapter, then pause and resume | The story and scenery match the chapter. The distance stays fixed while paused and continues on play. |
 | Enable reduced motion before reloading | The landscape starts paused. The controls remain available. |
 | Save two projects and reload | The saved items remain available for comparison when local storage is enabled. |
 

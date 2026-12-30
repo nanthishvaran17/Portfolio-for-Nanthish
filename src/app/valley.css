@@ -202,7 +202,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .stationBar a svg:last-child {
-    transition: transform .25s ease;
+    transition: transform 0.25s ease;
   }
   .stationBar a:is(:hover, :focus-visible) svg:last-child {
     transform: translateY(3px);
@@ -830,14 +830,12 @@ body:has(.trial[open]) {
 .rControls,
 .rControls div,
 .railTitle a,
-.rControls button,
-.railStops {
+.rControls button {
   display: flex;
   align-items: center;
 }
 .railTitle,
-.rControls,
-.railStops {
+.rControls {
   justify-content: space-between;
 }
 .railTitle {
@@ -870,13 +868,13 @@ body:has(.trial[open]) {
   min-height: 276px;
 }
 .rVillage {
-  transform: translateX(var(--town, 0px));
+  transform: translateX(var(--town, 390px));
 }
 .rFields {
   transform: translateX(var(--field, 0px));
 }
 .rExpress {
-  transform: translateX(var(--train, -150px));
+  transform: translateX(var(--train, -158px));
 }
 .backRange {
   transform: translateX(var(--back, 0px));
@@ -885,71 +883,119 @@ body:has(.trial[open]) {
   gap: 8px;
   padding: 14px 4%;
 }
-.rControls div {
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 2px;
-}
+
 .rControls button {
   justify-content: center;
-  min-width: 44px;
-  height: 42px;
-  border-radius: 24px;
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 14px;
-}
-.rControls > button,
-.rControls button[aria-pressed="true"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   background: #105fc6;
   color: white;
+  flex-shrink: 0;
 }
-.rControls a {
+.rControls .odometer {
+  gap: 8px;
+  color: var(--ink);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rControls select {
   margin-left: auto;
-  font-weight: 700;
-  font-size: 14px;
+  min-width: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 650;
+  min-height: 44px;
+  padding: 0 10px;
+  cursor: pointer;
 }
-.railStops {
+.railLine {
+  margin: 0 5%;
   position: relative;
-  margin: 18px 6% 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  background: var(--line);
+  height: 5px;
+  border-radius: 8px;
 }
-.railStops:before {
+.railLine i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--trip, 0%);
+  background: linear-gradient(90deg, #11997e, #1792be);
+  border-radius: 8px;
+}
+.railLine b {
+  height: 5px;
+  border-right: 3px solid var(--surface);
+}
+.railLine i:after {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: 4px;
-  background: linear-gradient(90deg, #139992 var(--trip, 0%), var(--line) 0);
+  right: -6px;
+  top: -4px;
+  height: 13px;
+  width: 13px;
+  border-radius: 50%;
+  background: #148cad;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 3px #149eaa28;
 }
-.railStops button {
-  position: relative;
+.rText small {
+  display: block;
+  margin: 8px 0 7px;
   color: var(--muted);
-  padding: 19px 0 8px;
   font-weight: 600;
 }
-.railStops button:before {
-  content: "";
-  position: absolute;
-  top: -5px;
-  left: calc(50% - 7px);
-  width: 14px;
-  height: 14px;
-  border-radius: 100%;
-  background: var(--surface);
-  border: 3px solid #169891;
+.rText a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  margin-top: 12px;
+  color: var(--primary);
+  min-height: 44px;
 }
-.railStops button:first-child:before {
-  left: 0;
+.railSun {
+  transform: translateX(var(--sun, 0px));
 }
-.railStops button:last-child:before {
-  left: auto;
-  right: 0;
+.duskSky {
+  opacity: var(--twilight, 0);
 }
-.railStops button[aria-pressed="true"] {
-  color: var(--ink);
+.blueHour {
+  opacity: calc(var(--twilight, 0) * 0.52);
 }
-.railStops button[aria-pressed="true"]:before {
-  background: #139992;
-  box-shadow: 0 0 0 5px #14b4a326;
+.coachGlass {
+  fill: color-mix(in srgb, #ffdb81 calc(var(--twilight, 0) * 100%), #154464);
+}
+.windWheel {
+  animation: turbine 18s linear infinite;
+  transform-origin: 0 0;
+}
+.railStory[data-moving="false"] .windWheel {
+  animation-play-state: paused;
+}
+@media (max-width: 500px) {
+  .rControls .odometer {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .rControls select {
+    font-size: 13px;
+    padding: 0 4px;
+    max-width: 46%;
+  }
+  .rControls .odometer svg {
+    display: none;
+  }
+  .stationBar a small {
+    font-size: 10px;
+    padding: 3px 5px;
+  }
 }
 .rText {
   padding: 16px 6% 30px;
@@ -1065,15 +1111,11 @@ body:has(.trial[open]) {
     aspect-ratio: auto;
     height: 276px;
   }
-  .railTitle a,
-  .railStops button {
+  .railTitle a {
     font-size: 14px;
   }
   .rText {
     min-height: 215px;
-  }
-  .rControls a {
-    font-size: 12px;
   }
   .rControls button {
     min-width: 40px;
@@ -1192,10 +1234,6 @@ body:has(.trial[open]) {
   }
   .valley:after {
     height: 15.5%;
-  }
-  .rControls a {
-    font-size: 11px;
-    line-height: 1.2;
   }
 }
 @media (max-height: 690px) and (min-width: 761px) {
@@ -1467,14 +1505,6 @@ body:has(.trial[open]) {
   }
   .studioStrip:hover > svg {
     transform: translateX(5px);
-  }
-  .railStops button:before {
-    transition:
-      box-shadow 0.34s,
-      transform 0.34s;
-  }
-  .railStops button[aria-pressed="true"]:before {
-    transform: scale(1.2);
   }
 }
 

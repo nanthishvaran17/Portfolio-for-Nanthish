@@ -115,7 +115,7 @@ export default function Home() {
           <a href="#ride">
             <Clapperboard size={17} aria-hidden="true" />
             {ta ? "என் கதை" : "My story"}
-            <small>{ta ? "42 வி" : "42s"}</small>
+            <small>{ta ? "500 கி.மீ." : "500 km"}</small>
             <ArrowDown size={15} aria-hidden="true" />
           </a>
           <div>

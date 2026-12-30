@@ -50,6 +50,22 @@ def check(browser):
     page.reload()
     expect(page.locator(".welcome")).to_have_attribute("lang", "ta")
     button("Toggle story language").click()
+    # The illustrated trip starts paused when reduced motion is requested.
+    story = page.locator("#ride")
+    story.scroll_into_view_if_needed()
+    expect(story.locator(".rExpress")).to_have_count(1)
+    expect(story.locator(".rControls button")).to_have_count(1)
+    expect(story.locator("option")).to_have_count(10)
+    for i in range(10):
+        story.locator("select").select_option(str(i))
+        expect(story.locator(".odometer")).to_contain_text(f"{i * 50:03} km")
+    button("Play journey").click()
+    expect(story.locator(".odometer")).not_to_have_text("450 km")
+    button("Pause journey").click()
+    expect(story).to_have_attribute("data-moving", "false")
+    page.evaluate("window.scrollTo(0,0)")
+    print("Journey chapters and play/pause passed")
+
     button("Menu").click()
     expect(page.locator("#mainNav")).to_be_visible()
     page.keyboard.press("Escape")
