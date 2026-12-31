@@ -60,7 +60,7 @@ const notes = [
     "certificates certifications courses credentials சான்றிதழ்கள்",
     "My coursework includes HarvardX cybersecurity, IBM Python and NPTEL network security.",
     "HarvardX சைபர் பாதுகாப்பு, IBM Python, NPTEL வலையமைப்புப் பாதுகாப்பு ஆகியவற்றைக் கற்றேன்.",
-    "/credentials",
+    "/credentials#learning",
   ],
   ...projects.map(([, name, , desc, stack], i) => [
     name +
@@ -80,7 +80,7 @@ const notes = [
   ...milestones.map((m) => [
     m.title + " " + m.issuer,
     m.note,
-    m.title + " · " + m.issuer + " · " + m.date,
+    [m.title, m.issuer, m.date].filter(Boolean).join(" · "),
     "/credentials#" + m.id,
   ]),
 ];
@@ -111,7 +111,8 @@ function terms(s: string) {
             "to",
             "and",
             "can",
-            "he","team",
+            "he",
+            "team",
             "nanthish",
             "my",
           ].includes(t),

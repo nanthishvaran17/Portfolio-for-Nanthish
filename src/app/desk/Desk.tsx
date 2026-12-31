@@ -14,7 +14,7 @@ import {
   Star,
 } from "lucide-react";
 import { getAudioEnabled, setAudioEnabled, playKeyPress } from "@/utils/audio";
-import { milestones, linkedin } from "@/data/milestones";
+import { milestones, licenses, issuerLink } from "@/data/milestones";
 import Answers from "./Answers";
 import "./desk.css";
 const ids = ["work", "passport", "github", "awards", "ask", "kit"];
@@ -392,25 +392,21 @@ export default function Desk() {
                     .filter((m) => ["Awards", "Learning"].includes(m.group))
                     .map((m) => (
                       <div key={m.id}>
-                        <small>{m.issuer}</small>
+                        <small>
+                          {[m.issuer, m.date].filter(Boolean).join(" · ")}
+                        </small>
                         <a href={"/credentials#" + m.id}>{m.title} ↗</a>
                         {m.code && <code>{m.code}</code>}
-                        {m.code && (m.id === "python" || m.id === "excel") && (
-                          <a
-                            href={
-                              (m.id === "python"
-                                ? "https://courses.cognitiveclass.ai/certificates/"
-                                : "https://www.coursera.org/verify/") + m.code
-                            }
-                          >
+                        {issuerLink(m) && (
+                          <a href={issuerLink(m)}>
                             {t("Check ID", "சரிபார்")} ↗
                           </a>
                         )}
                       </div>
                     ))}
                 </div>
-                <a href={linkedin}>
-                  {t("LinkedIn profile", "LinkedIn பக்கம்")} ↗
+                <a href={licenses}>
+                  {t("LinkedIn certifications", "LinkedIn சான்றிதழ்கள்")} ↗
                 </a>
               </>
             )}

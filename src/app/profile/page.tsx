@@ -1,5 +1,5 @@
 import Impact from "./Impact";
-import { linkedin } from "@/data/milestones";
+import { linkedin, milestones } from "@/data/milestones";
 import { ArrowUpRight, Download, Mail } from "lucide-react";
 import Meeting from "@/components/Meeting";
 import ProfileTools from "./ProfileTools";
@@ -105,16 +105,28 @@ export default function Profile() {
           Career & Education Advisor.
         </p>
         <h2>
-          <a href="/credentials">Coursework &amp; certifications ↗</a>
+          <a href="/credentials#learning">Coursework &amp; certifications ↗</a>
         </h2>
-        <p>
-          Cisco · Ethical Hacker · HarvardX · CS50 Cybersecurity
-          <br />
-          IBM · Python 101 · MongoDB · Atlas and Vector Search
-          <br />
-          NPTEL · Cryptography and Network Security · Renewable Energy
-          Engineering
-        </p>
+        <ul>
+          {milestones
+            .filter((m) =>
+              [
+                "cisco",
+                "cs50",
+                "python",
+                "vector",
+                "network",
+                "energy",
+              ].includes(m.id),
+            )
+            .map((m) => (
+              <li key={m.id}>
+                <a href={"/credentials#" + m.id}>
+                  {m.issuer} · {m.title} ↗
+                </a>
+              </li>
+            ))}
+        </ul>
         <div className="briefActions">
           <a
             className="pill"

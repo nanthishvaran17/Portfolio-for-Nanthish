@@ -189,7 +189,7 @@ export const educationData: Education[] = [
 
 export const certsData: Certification[] = milestones.filter(m=>m.group==="Learning").map(m=>({
   id:m.id,title:m.title,issuer:m.issuer,date:m.date,credentialId:m.code,
-  category:["cisco","cs50","forage","microsoft","network"].includes(m.id)?"security":"programming"
+  category:["cisco","cisco-intro","hp-security","cs50","forage","microsoft","network"].includes(m.id)?"security":"programming"
 }));
 export const achievementsData: Achievement[] = milestones.filter(m=>m.group!=="Learning").map(m=>({
   title:m.title,event:m.issuer,date:m.date,description:m.note,

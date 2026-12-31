@@ -18,6 +18,8 @@ import {
   groups,
   milestones,
   linkedin,
+  licenses,
+  issuerLink,
   type Milestone,
 } from "@/data/milestones";
 import "./honors.css";
@@ -115,6 +117,16 @@ export default function Honors() {
             .includes(t),
         ),
   );
+  function choose(g: string) {
+    filter(g);
+    history.replaceState(
+      history.state,
+      "",
+      location.pathname +
+        location.search +
+        (g === "Learning" ? "#learning" : ""),
+    );
+  }
   function show(m: Milestone) {
     select(m);
     notify("");
@@ -125,7 +137,10 @@ export default function Honors() {
     function sync() {
       const found = milestones.find((m) => "#" + m.id === location.hash);
       if (found) show(found);
-      else ref.current?.close();
+      else {
+        filter(location.hash === "#learning" ? "Learning" : "All");
+        ref.current?.close();
+      }
     }
     sync();
     window.addEventListener("hashchange", sync);
@@ -146,7 +161,7 @@ export default function Honors() {
           {["All", ...groups].map((g) => (
             <button
               key={g}
-              onClick={() => filter(g)}
+              onClick={() => choose(g)}
               aria-pressed={category === g}
             >
               {g}{" "}
@@ -172,7 +187,7 @@ export default function Honors() {
         {(category !== "All" || query) && (
           <button
             onClick={() => {
-              filter("All");
+              choose("All");
               search("");
             }}
           >
@@ -201,7 +216,7 @@ export default function Honors() {
               </span>
               <strong>{m.title}</strong>
               <span>{m.issuer}</span>
-              <small>{m.date}</small>
+              {m.date && <small>{m.date}</small>}
             </button>
           );
         })}
@@ -216,7 +231,9 @@ export default function Honors() {
             history.replaceState(
               history.state,
               "",
-              location.pathname + location.search,
+              location.pathname +
+                location.search +
+                (category === "Learning" ? "#learning" : ""),
             );
         }}
         onClick={(e) => {
@@ -239,7 +256,7 @@ export default function Honors() {
             </div>
             <h2 id="awardTitle">{active.title}</h2>
             <strong>
-              {active.issuer} · {active.date}
+              {[active.issuer, active.date].filter(Boolean).join(" · ")}
             </strong>
             <p>{active.note}</p>
             {active.code && (
@@ -261,13 +278,21 @@ export default function Honors() {
                   {active.related[0]} <ArrowUpRight size={17} />
                 </a>
               )}
+              {issuerLink(active) && (
+                <a href={issuerLink(active)}>
+                  Check ID with issuer <ArrowUpRight size={17} />
+                </a>
+              )}
               {active.resume ? (
                 <a href="/resume.pdf">
                   View résumé <ArrowUpRight size={17} />
                 </a>
               ) : (
-                <a href={linkedin}>
-                  LinkedIn profile <ArrowUpRight size={17} />
+                <a href={active.group === "Learning" ? licenses : linkedin}>
+                  {active.group === "Learning"
+                    ? "LinkedIn certifications"
+                    : "LinkedIn profile"}{" "}
+                  <ArrowUpRight size={17} />
                 </a>
               )}
               <button onClick={() => copy(location.href, "Link copied")}>

@@ -180,6 +180,6 @@ Open [my workspace](https://www.nanthishvaran.me/desk) and choose an object, use
 
 - [Public GitHub activity](https://www.nanthishvaran.me/desk#github) samples up to 100 recent public events and 100 recently pushed repositories. The server caches successful responses for ten minutes. Push events are different from commits and private contributions.
 - [Ask Nanthish](https://www.nanthishvaran.me/desk#ask) matches questions to authored answers and sources locally. If a compatible on-device language model is already available, it can select a topic for unmatched English questions. No external model key is required.
-- [Credentials](https://www.nanthishvaran.me/desk#awards) lists records, issuer names and available IDs. Issuer links are provided for individual checks.
+- [Credentials](https://www.nanthishvaran.me/desk#awards) lists records, issuer names and available IDs. Browse [coursework and badges](https://www.nanthishvaran.me/credentials#learning) by issuer, title or credential ID. Selected records link to issuer lookup pages. A course listing alone does not imply independent verification.
 - The desk, train chapters and project descriptions have English and Tamil versions. The footer opens a Tamil summary for each page. Additional text translation depends on a compatible English-to-Tamil model already installed in the browser.
 - Sound starts muted. Low-power mode limits automatic motion. Local time selects the initial day or night palette until a visitor chooses a theme.

@@ -38,7 +38,7 @@ const old: Record<string, string> = {
   about: "/journey",
   thinking: "/labs#thinking",
   writing: "/blog",
-  certifications: "/credentials",
+  certifications: "/credentials#learning",
   leadership: "/credentials#smc",
   internship: "/credentials#nux",
   achievements: "/credentials#innovation",

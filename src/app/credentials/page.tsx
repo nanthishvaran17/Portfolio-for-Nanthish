@@ -1,5 +1,5 @@
 import Honors from "@/components/Honors";
-import { linkedin } from "@/data/milestones";
+import { licenses } from "@/data/milestones";
 export const metadata = {
   title: "Awards, leadership & credentials | Nanthish S",
   description:
@@ -18,8 +18,8 @@ export default function Credentials() {
         Credential wall and issuer links ↗
       </a>
       <Honors />
-      <a className="nextStory" href={linkedin}>
-        My LinkedIn profile ↗
+      <a className="nextStory" href={licenses}>
+        Licenses & certifications on LinkedIn ↗
       </a>
       <a className="back" href="/resume.pdf">
         Open original résumé ↗
