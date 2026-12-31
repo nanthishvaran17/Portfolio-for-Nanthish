@@ -124,7 +124,6 @@
   color: var(--paper);
   flex: none;
 }
-.reelControls select,
 .meetingFields :is(input, select),
 .reelCopy input {
   width: 100%;
@@ -149,96 +148,6 @@
   display: block;
   height: 100%;
   background: linear-gradient(90deg, #138ade, #7956db, #11bfa0);
-}
-.reelStage {
-  --accent: #144d88;
-  --pastel: #a4e9e5;
-  display: grid;
-  grid-template-columns: 41% 1fr;
-  gap: clamp(22px, 4vw, 52px);
-  margin-top: 24px;
-  touch-action: pan-y pinch-zoom;
-}
-.reelStage[data-palette="1"] {
-  --accent: #4a328c;
-  --pastel: #e1c9ff;
-}
-.reelStage[data-palette="2"] {
-  --accent: #843921;
-  --pastel: #ffce96;
-}
-.reelStage[data-palette="3"] {
-  --accent: #126155;
-  --pastel: #b1edc4;
-}
-.reelStage[data-palette="4"] {
-  --accent: #833161;
-  --pastel: #ffd4df;
-}
-.reelPrint {
-  display: grid;
-  place-items: center;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 22px;
-  background:
-    radial-gradient(ellipse at 65% 0%, #ffffffad, transparent 65%),
-    var(--pastel);
-  color: var(--accent);
-  perspective: 850px;
-  min-height: 320px;
-}
-.reelPrint > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-}
-.reelStack {
-  width: min(45%, 165px);
-  aspect-ratio: 0.76;
-  position: relative;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--pitch, 4deg)) rotateY(var(--yaw, -12deg))
-    rotateZ(-7deg);
-}
-.reelStack:after,
-.reelStack:before,
-.reelStack > div {
-  position: absolute;
-  inset: 0;
-  border-radius: 14%;
-  background: var(--accent);
-  box-shadow: 0 16px 30px #11284325;
-}
-.reelStack:before,
-.reelStack:after {
-  content: "";
-  transform: translate3d(17%, 2%, -42px) rotate(23deg);
-}
-.reelStack:after {
-  transform: translate3d(-13%, 1%, -22px) rotate(-12deg);
-  background: color-mix(in srgb, var(--accent) 55%, white);
-}
-.reelStack > div {
-  padding: 13%;
-  background: linear-gradient(150deg, white, #ffffffbe), var(--pastel);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  font-weight: 800;
-  font-size: 14px;
-}
-.reelStack svg {
-  width: 60%;
-  height: auto;
-  margin: auto;
-}
-.reelStack span {
-  font-family: monospace;
-  letter-spacing: 0.1em;
 }
 .reelCopy {
   align-self: center;
@@ -374,21 +283,10 @@
   max-width: 42ch;
 }
 @media (max-width: 760px) {
-  .reelStage,
   .meetingFields,
   .flightCard {
     grid-template-columns: 1fr;
     gap: 14px;
-  }
-  .reelPrint {
-    min-height: 0;
-    height: 186px;
-  }
-  .reelStack {
-    width: 100px;
-  }
-  .reelStack > div {
-    font-size: 11px;
   }
   .reelHead a {
     font-size: 14px;
@@ -400,13 +298,6 @@
   .reelControls button {
     width: 44px;
     height: 44px;
-  }
-  .reelControls select {
-    font-size: 16px;
-    padding: 6px;
-  }
-  .reelStage {
-    margin-top: 16px;
   }
   .lifeLine article:before {
     top: 28px;
@@ -425,7 +316,6 @@
   .reelTrack i {
     transition: width 0.5s ease;
   }
-  .reelStack,
   .fan i,
   .collectionStrip > svg,
   .lifeLine article:before {
@@ -445,19 +335,6 @@
   }
   .reelCopy {
     animation: turnLeaf 0.45s ease-out;
-  }
-  .reelStage[data-reverse="true"] {
-    --offset: -14px;
-  }
-  .reelPrint {
-    animation: tintIn 0.45s ease-out;
-  }
-  .reelStack > div {
-    animation: foldIn 0.65s cubic-bezier(0.19, 0.85, 0.28, 1);
-  }
-  .reelStack svg path {
-    stroke-dasharray: 120;
-    animation: penLine 1s ease backwards;
   }
   .flightCard svg {
     animation: flight 0.75s ease-out;
@@ -479,12 +356,6 @@
       opacity: 0;
     }
   }
-  @keyframes foldIn {
-    from {
-      transform: translate3d(-18px, 22px, 75px) rotateY(-60deg) rotateZ(-14deg);
-      opacity: 0.25;
-    }
-  }
   @keyframes turnLeaf {
     from {
       transform: translateX(var(--offset, 14px));
@@ -494,11 +365,6 @@
   @keyframes tintIn {
     from {
       opacity: 0.6;
-    }
-  }
-  @keyframes penLine {
-    from {
-      stroke-dashoffset: 120;
     }
   }
 }

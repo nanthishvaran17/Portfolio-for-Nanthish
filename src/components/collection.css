@@ -1,0 +1,771 @@
+.folio.projectPage {
+  padding-top: clamp(22px, 3vw, 46px);
+}
+.projectPage .workReel {
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  scroll-margin-top: 10px;
+}
+.projectPage .reelHead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.projectPage .reelHead h1 {
+  max-width: none;
+  margin-top: 7px;
+  font-size: clamp(36px, 4.6vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  word-spacing: 0.055em;
+}
+.reelHead h1 span {
+  color: var(--primary);
+}
+.workJumps,
+.indexSearch,
+.indexFilters,
+.indexInfo,
+.indexToggle,
+.indexIcon,
+.workTags,
+.mockTop,
+.mockStatus,
+.mockStatus b,
+.symbolMock strong,
+.pageMock div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.projectPage .workJumps {
+  gap: 18px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.projectPage .demoHeading {
+  margin-top: 64px;
+}
+.workFrame {
+  display: grid;
+  grid-template-columns: minmax(295px, 34%) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 26px);
+  align-items: start;
+}
+.workIndex,
+.workFeature,
+.noWork {
+  border-radius: 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 44px #122f650b;
+  min-width: 0;
+}
+.workIndex {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 10px 10px;
+  height: clamp(564px, 71svh, 674px);
+}
+.indexSearch {
+  margin: 0 6px;
+  padding: 0 10px 0 14px;
+  background: var(--paper);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  flex: none;
+}
+.indexSearch:focus-within {
+  outline: 2px solid var(--primary);
+}
+.indexSearch input {
+  width: 100%;
+  min-width: 0;
+  background: none;
+  font-size: 16px;
+  height: 46px;
+  color: var(--ink);
+}
+.indexSearch input:focus-visible {
+  outline: none !important;
+}
+.indexSearch button {
+  height: 44px;
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+}
+.indexFilters {
+  flex: none;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 12px 6px 4px;
+}
+.indexFilters button {
+  min-height: 42px;
+  border-radius: 12px;
+  padding: 6px 11px;
+  font-weight: 700;
+  font-size: 13px;
+  background: var(--paper);
+}
+.indexFilters button[aria-pressed="true"],
+.indexFilters button[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.indexFilters button:last-child {
+  margin-left: auto;
+  min-width: 40px;
+}
+.indexInfo {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 650;
+  justify-content: space-between;
+  min-height: 36px;
+  margin: 0 12px;
+}
+.indexInfo button {
+  color: var(--primary);
+  min-height: 36px;
+}
+.indexScroll {
+  flex: 1 1 0;
+  overflow: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--haze) transparent;
+  padding: 4px;
+  scroll-padding: 6px;
+}
+.indexRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 40px 1fr 20px;
+  align-items: center;
+  text-align: left;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.35;
+  gap: 10px;
+  min-height: 69px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+}
+.indexRow small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 550;
+  margin-top: 4px;
+}
+.indexRow i {
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: #189c81;
+}
+.indexRow em {
+  font: 12px var(--font-fira-code);
+  color: var(--muted);
+}
+.workFrame [data-tone="0"] {
+  --tone: #1352aa;
+  --tint: #bfddff;
+  --base: #438bf4;
+}
+.workFrame [data-tone="1"] {
+  --tone: #6235a8;
+  --tint: #e4d4ff;
+  --base: #9764ef;
+}
+.workFrame [data-tone="2"] {
+  --tone: #944015;
+  --tint: #ffe1b5;
+  --base: #f88c52;
+}
+.workFrame [data-tone="3"] {
+  --tone: #075f57;
+  --tint: #b6f0dc;
+  --base: #2db79a;
+}
+.workFrame [data-tone="4"] {
+  --tone: #9c2859;
+  --tint: #ffdae6;
+  --base: #e95a91;
+}
+.indexIcon {
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, white, var(--tint));
+  color: var(--tone);
+  box-shadow: inset 0 0 0 1px #19345b0d;
+}
+.indexRow:hover,
+.indexFilters button:hover {
+  border-color: var(--line);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.indexRow[aria-current="true"] {
+  background: var(--haze);
+  border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+  color: var(--primary);
+}
+.indexRow[aria-current="true"] .indexIcon {
+  background: var(--primary);
+  color: var(--surface);
+}
+.indexToggle {
+  display: none;
+}
+.workFeature {
+  overflow: hidden;
+  padding: 12px;
+}
+.noWork {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  min-height: 330px;
+}
+.noWork button {
+  min-height: 44px;
+  color: var(--primary);
+  font-weight: 700;
+}
+.projectPage .reelStage {
+  display: block;
+  margin: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.projectPage .reelPrint {
+  display: block;
+  position: relative;
+  min-height: 0;
+  height: clamp(238px, 30svh, 326px);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 20% -20%, white, transparent 60%),
+    linear-gradient(135deg, var(--tint), var(--base));
+  color: var(--tone);
+  container-type: inline-size;
+  overflow: hidden;
+}
+.artLines,
+.workArt,
+.artScene,
+.artOrbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.artLines {
+  pointer-events: none;
+}
+.artOrbit {
+  width: 78%;
+  height: 185%;
+  top: -42%;
+  left: 11%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #ffffff55,
+    0 0 0 30px #ffffff19,
+    0 0 0 62px #ffffff20;
+  transform: rotate(24deg);
+}
+.workArt {
+  perspective: 980px;
+}
+.artScene {
+  display: grid;
+  place-items: center;
+  transform: rotateY(var(--yaw, -8deg)) rotateX(var(--pitch, 5deg));
+  transform-style: preserve-3d;
+}
+.contestMock,
+.phoneCaption,
+.awardMock > div,
+.pageMock,
+.symbolMock > div {
+  color: #19355b;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow:
+    0 22px 45px #11294e38,
+    0 2px 0 #ffffff88,
+    inset 0 0 0 1px #fff;
+}
+.contestMock {
+  width: min(80%, 390px);
+  padding: 15px 18px;
+  transform: rotateZ(-3deg);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+.mockTop {
+  font-size: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dce7f6;
+}
+.mockTop i {
+  width: 12px;
+  height: 12px;
+  background: #4782fc;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 #8ae4d1;
+  transform: rotate(-15deg);
+  margin-right: 4px;
+}
+.mockTop span {
+  margin-left: auto;
+  font-size: 10px;
+  background: #eef5ff;
+  color: #2253a3;
+  padding: 4px 7px;
+  border-radius: 7px;
+}
+.mockPlots {
+  display: grid;
+  grid-template-columns: 1fr 1.42fr;
+  gap: 16px;
+  margin: 8px 0 10px;
+}
+.mockPlots small {
+  font-size: 11px;
+  color: #57708c;
+}
+.mockRing {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  background: conic-gradient(#216bdb 80%, #ffd08b 80% 96.67%, #d6dfec 96.67%);
+  border-radius: 50%;
+  margin: 6px auto 0;
+}
+.mockRing strong {
+  display: grid;
+  place-items: center;
+  background: white;
+  border-radius: 50%;
+  width: 74%;
+  height: 74%;
+  font-size: 18px;
+}
+.plotBars {
+  display: flex;
+  justify-content: space-around;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 19px,
+    #dfeafa 19px 20px
+  );
+  height: 84px;
+}
+.plotBars div {
+  height: 100%;
+  width: 13%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: 10px;
+}
+.plotBars i {
+  width: 100%;
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(#3bb99d, #9de8d7);
+  transform-origin: bottom;
+}
+.plotBars div:nth-child(3) i {
+  background: linear-gradient(#286be0, #8bbcff);
+}
+.mockStatus {
+  font-size: 11px;
+  justify-content: space-between;
+  color: #476482;
+}
+.mockStatus b {
+  background: #d4f9f1;
+  color: #126854;
+  border-radius: 12px;
+  padding: 3px 7px;
+  gap: 3px;
+}
+.artPhone {
+  position: absolute;
+  top: 6%;
+  left: 26%;
+  width: auto;
+  height: 135%;
+  border: 5px solid #132d52;
+  border-radius: 22px;
+  box-shadow: 4px 14px 32px #172b5c44;
+  transform: rotate(-8deg);
+}
+.phoneCaption {
+  position: absolute;
+  top: 29%;
+  left: 50%;
+  display: grid;
+  padding: 16px 20px;
+  gap: 6px;
+  transform: rotate(5deg) translateZ(28px);
+  color: var(--tone);
+}
+.phoneCaption span {
+  font-size: 13px;
+}
+.awardMock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+}
+.bigCompass {
+  width: min(34cqw, 180px);
+  height: auto;
+  transform: rotate(15deg);
+  color: var(--tone);
+  stroke-width: 1;
+  fill: #fff4;
+}
+.awardMock > div {
+  display: grid;
+  gap: 5px;
+  padding: 18px;
+  transform: rotate(-5deg);
+  font-size: 13px;
+}
+.awardMock strong {
+  font-size: clamp(20px, 5cqw, 31px);
+}
+.pageMock {
+  width: 160px;
+  transform: rotate(-9deg);
+  color: var(--tone);
+}
+.pageMock div {
+  position: absolute;
+  top: 48%;
+  left: 4%;
+  white-space: nowrap;
+  padding: 10px;
+  background: #124e53;
+  border: 2px solid #bafbef;
+  border-radius: 20px;
+  color: white;
+  font-size: 12px;
+  transform: rotate(12deg);
+}
+.symbolMock {
+  height: 66%;
+  aspect-ratio: 0.82;
+  position: relative;
+  transform: rotate(-7deg);
+  transform-style: preserve-3d;
+}
+.symbolMock > div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: space-between;
+  border-radius: 16%;
+  padding: 13%;
+  color: var(--tone);
+  background: linear-gradient(140deg, white, var(--tint));
+}
+.symbolMock > div:first-child {
+  transform: translate3d(-36%, 4%, -32px) rotate(-15deg);
+  background: var(--tone);
+}
+.symbolMock > div:nth-child(2) {
+  transform: translate3d(38%, 2%, -18px) rotate(28deg);
+  background: var(--base);
+}
+.symbolMock > div > svg {
+  width: 65%;
+  margin: auto;
+  height: auto;
+}
+.symbolMock strong,
+.symbolMock small {
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.projectPage .reelControls {
+  margin: 12px 12px 2px;
+  display: flex;
+  gap: 12px;
+}
+.projectPage .reelControls button {
+  width: 44px;
+  height: 44px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.reelControls button:disabled {
+  opacity: 0.45;
+}
+.reelControls small {
+  font: 650 13px var(--font-fira-code);
+}
+.reelControls .reelTrack {
+  flex: 1;
+}
+.workFeature .reelCopy {
+  padding: 8px clamp(10px, 1.5vw, 22px) 14px;
+}
+.workFeature .reelCopy p {
+  margin: 8px 0 12px;
+  line-height: 1.55;
+}
+.workTags {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.workTags span {
+  display: inline-block;
+  padding: 5px 9px;
+  background: var(--paper);
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+  border: 1px solid var(--line);
+}
+.workFeature .reelLinks {
+  margin-top: 14px;
+}
+.workFeature .langPick {
+  margin-left: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .artScene {
+    transition: transform 0.42s ease-out;
+  }
+  .contestMock,
+  .artPhone,
+  .awardMock,
+  .symbolMock,
+  .pageMock,
+  .phoneCaption {
+    animation: artEnter 0.62s cubic-bezier(0.17, 0.87, 0.26, 1.18) both;
+  }
+  .phoneCaption {
+    animation-delay: 0.12s;
+  }
+  .plotBars i {
+    animation: barUp 0.7s ease-out backwards;
+  }
+  .indexRow {
+    transition:
+      background 0.25s,
+      border-color 0.2s;
+  }
+  .indexRow[aria-current="true"] .indexIcon {
+    animation: iconPop 0.4s ease-out;
+  }
+}
+@keyframes artEnter {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+    scale: 0.91;
+  }
+}
+@keyframes barUp {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes iconPop {
+  50% {
+    scale: 1.12;
+    rotate: -6deg;
+  }
+}
+@media (max-width: 850px) {
+  .projectPage .reelHead {
+    display: block;
+    margin-bottom: 10px;
+  }
+  .projectPage .workJumps {
+    gap: 2px 15px;
+    font-size: 13px;
+  }
+  .workFrame {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .workIndex[data-open="false"] {
+    display: none;
+  }
+  .workIndex {
+    height: clamp(390px, 58svh, 500px);
+    padding: 8px;
+    border-radius: 20px;
+  }
+  .indexScroll {
+    min-height: 90px;
+  }
+  .indexFilters {
+    max-height: 134px;
+    overflow: auto;
+  }
+  .indexToggle {
+    display: flex;
+    padding: 12px 16px;
+    min-height: 50px;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: var(--surface);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .indexToggle b {
+    margin-left: auto;
+    background: var(--haze);
+    padding: 3px 9px;
+    border-radius: 14px;
+    color: var(--primary);
+    font-size: 13px;
+  }
+  .indexToggle[aria-expanded="true"] svg:last-child {
+    transform: rotate(180deg);
+  }
+  .projectPage .reelPrint {
+    height: clamp(174px, 48vw, 252px);
+  }
+  .workFeature {
+    padding: 8px;
+    border-radius: 23px;
+  }
+  .workFeature .reelCopy {
+    padding: 8px 9px 12px;
+  }
+  .projectPage .reelControls {
+    margin: 8px 6px 0;
+  }
+  .workFeature .reelCopy p {
+    font-size: 15px;
+  }
+  .workFeature .reelLinks {
+    gap: 4px 13px;
+  }
+}
+@media (max-width: 550px) {
+  .contestMock {
+    width: 86%;
+    padding: 10px;
+    border-radius: 14px;
+  }
+  .mockTop {
+    font-size: 12px;
+    gap: 6px;
+    padding-bottom: 7px;
+  }
+  .mockTop span {
+    font-size: 9px;
+    padding: 3px 4px;
+  }
+  .mockRing {
+    height: 54px;
+    width: 54px;
+    margin-top: 2px;
+  }
+  .mockRing strong {
+    font-size: 13px;
+  }
+  .plotBars {
+    height: 55px;
+  }
+  .mockPlots {
+    margin: 2px 0 8px;
+    gap: 9px;
+  }
+  .mockPlots small,
+  .mockStatus {
+    font-size: 10px;
+  }
+  .mockStatus b {
+    padding: 2px 4px;
+  }
+  .artPhone {
+    left: 16%;
+  }
+  .phoneCaption {
+    padding: 12px;
+    font-size: 14px;
+  }
+  .symbolMock > div {
+    padding: 10%;
+  }
+  .symbolMock strong,
+  .symbolMock small {
+    font-size: 10px;
+  }
+  .pageMock {
+    width: 122px;
+    margin-left: -24px;
+  }
+}
+@media (max-width: 390px) {
+  .mockTop span {
+    padding: 2px;
+    font-size: 8px;
+  }
+  .mockStatus {
+    font-size: 9px;
+    gap: 2px;
+  }
+  .indexFilters button {
+    padding: 6px 8px;
+  }
+  .indexRow {
+    grid-template-columns: 34px 1fr 16px;
+    gap: 6px;
+    padding: 6px;
+  }
+  .indexIcon {
+    width: 34px;
+    height: 36px;
+  }
+}
+@media (max-height: 570px) and (max-width: 850px) {
+  .workIndex {
+    height: 390px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 850px) {
+  .workIndex[data-open="true"] {
+    animation: slideIndex 0.24s ease-out;
+  }
+}
+@keyframes slideIndex {
+  from {
+    opacity: 0.25;
+    transform: translateY(-8px);
+  }
+}

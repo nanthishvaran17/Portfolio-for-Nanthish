@@ -20,9 +20,9 @@ One of the hardest questions we faced sounded simple. *Did this student attend t
 
 **[Open the Tracker demo](https://www.nanthishvaran.me/#try-tracker)** and switch from **Timeout** to **0 solves**. The count changes from 24 present and one pending to 25 present. The example uses sample data.
 
-## Flip through my collection
+## Explore the collection
 
-[Browse 22 projects and two articles](https://www.nanthishvaran.me/projects#collection). Swipe across the card, use the arrows or pick an item from the list. Copy a link to that item and open a demo, case study, repository, workshop or article where available.
+[Browse 22 projects and two articles](https://www.nanthishvaran.me/projects#collection). Search titles, tools and descriptions in English or Tamil. On a phone, tap **Browse collection** to open the list. On a larger screen, search beside the preview. Choose **Demos**, **Writing** or a project category, then use the arrows or swipe to cycle through only those results. Copy a link to the selected item to share it.
 
 [Follow my journey](https://www.nanthishvaran.me/journey) through nine chapters, from growing up in Dharmapuri to my goals for graduation in 2028. The site uses short scroll and card animations and respects the browser’s reduced-motion preference.
 
@@ -145,6 +145,7 @@ python -m playwright install chromium
 python tests/smoke.py
 python tests/desk.py
 python tests/flows.py
+python tests/explorer.py
 ```
 
 The script reads the sitemap, checks page titles, mobile and desktop layouts, the menu, keyboard navigation, FAQ, terminal, article search, sharing and bookmarks, and simulates contact form responses locally. It sends no email.

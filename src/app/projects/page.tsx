@@ -7,25 +7,19 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { demos } from "@/data/demos";
-import { projects } from "@/data/projects";
+
 import { DemoWindow } from "@/components/DemoWindow";
 import WorkReel from "@/components/WorkReel";
 import ProjectLibrary from "@/components/ProjectLibrary";
 export const metadata = { title: "Project library | Nanthish S" };
 export default function Work() {
   return (
-    <main className="folio wrap">
-      <span className="kicker">Nanthish S · Selected work</span>
-      <h1>Try my projects.</h1>
+    <main className="folio wrap projectPage">
+      <WorkReel />
+      <h2 className="demoHeading">Try a decision</h2>
       <p>
-        Test a decision with sample data, then read how I built the project.
+        Use sample data to see what changes when you make a different choice.
       </p>
-      <div className="collectionShortcuts">
-        <a href="#collection">Flip through the collection →</a>
-        <a className="back" href="#library">
-          Browse all {projects.length} projects ↓
-        </a>
-      </div>
       <div className="demoGrid" id="demos" tabIndex={-1}>
         {demos.map((d, i) => {
           const Icon = [BarChart3, Compass, Wallet, ShieldCheck][i];
@@ -67,7 +61,7 @@ export default function Work() {
         })}
       </div>
       <DemoWindow />
-      <WorkReel />
+
       <section className="blockSection">
         <ProjectLibrary />
       </section>
