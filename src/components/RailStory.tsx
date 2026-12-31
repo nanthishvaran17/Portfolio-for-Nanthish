@@ -1,5 +1,13 @@
 import { memo, useEffect, useRef, useState } from "react";
-import { Pause, Play, ArrowUpRight, TrainFront } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Link2,
+  Pause,
+  Play,
+  ArrowUpRight,
+  TrainFront,
+} from "lucide-react";
 
 const chapters = [
   [
@@ -444,6 +452,9 @@ export default function RailStory({
   const [km, setKm] = useState(0);
   const [requested, setRequested] = useState(false);
   const [visible, show] = useState(false);
+  const [ticket, setTicket] = useState("");
+  const [manual, setManual] = useState("");
+  const linked = useRef(false);
   const active = visible && requested;
   const index = Math.floor((km % distance) / leg);
   const chapter = chapters[index];
@@ -474,7 +485,50 @@ export default function RailStory({
     observer.observe(box.current!);
     return () => observer.disconnect();
   }, []);
-  useEffect(() => setRequested(!paused), [paused]);
+  useEffect(() => {
+    const stop = Number(new URLSearchParams(location.search).get("stop"));
+    if (
+      location.hash === "#ride" &&
+      Number.isInteger(stop) &&
+      stop >= 1 &&
+      stop <= chapters.length
+    ) {
+      draw(((stop - 1) * duration) / chapters.length);
+      linked.current = true;
+    }
+  }, []);
+  useEffect(() => {
+    if (!paused && linked.current) {
+      linked.current = false;
+      return;
+    }
+    setRequested(!paused);
+  }, [paused]);
+  function visit(i: number) {
+    const chosen = (i + chapters.length) % chapters.length;
+    draw(
+      Math.floor(km / distance) * duration +
+        (chosen * duration) / chapters.length,
+    );
+    setRequested(false);
+  }
+  useEffect(() => {
+    setTicket("");
+    setManual("");
+  }, [index]);
+  async function copyStop() {
+    setRequested(false);
+    const link = new URL("/#ride", location.origin);
+    link.searchParams.set("stop", String(index + 1));
+    try {
+      await navigator.clipboard.writeText(link.href);
+      setTicket(ta ? "இணைப்பு நகலெடுக்கப்பட்டது" : "Chapter link copied");
+      setManual("");
+    } catch {
+      setTicket(ta ? "இணைப்பை நகலெடுக்கவும்" : "Select and copy the link");
+      setManual(link.href);
+    }
+  }
   useEffect(() => {
     if (!active) return;
     let previous = performance.now(),
@@ -519,7 +573,10 @@ export default function RailStory({
         </div>
         <div className="rControls">
           <button
-            onClick={() => setRequested(!requested)}
+            onClick={() => {
+              linked.current = false;
+              setRequested(!requested);
+            }}
             aria-label={
               ta
                 ? requested
@@ -541,12 +598,7 @@ export default function RailStory({
           <select
             aria-label={ta ? "அத்தியாயம்" : "Journey chapter"}
             value={index}
-            onChange={(e) => {
-              const target =
-                Math.floor(km / distance) * duration +
-                (Number(e.target.value) * duration) / chapters.length;
-              draw(target);
-            }}
+            onChange={(e) => visit(Number(e.target.value))}
           >
             {chapters.map((c, i) => (
               <option key={c[0]} value={i}>
@@ -599,6 +651,41 @@ export default function RailStory({
             }
             <ArrowUpRight size={16} />
           </a>
+        </div>
+        <div className="railTicket">
+          <div>
+            <small>{ta ? "பயணச் சீட்டு" : "Journey ticket"}</small>
+            <strong>
+              NS · {String(index + 1).padStart(2, "0")} / {chapters.length}
+            </strong>
+          </div>
+          <div className="railActions">
+            <button
+              aria-label={ta ? "முந்தைய அத்தியாயம்" : "Previous chapter"}
+              onClick={() => visit(index - 1)}
+            >
+              <ChevronLeft size={19} />
+            </button>
+            <button onClick={copyStop}>
+              <Link2 size={17} />
+              {ta ? "பகிர்" : "Copy chapter link"}
+            </button>
+            <button
+              aria-label={ta ? "அடுத்த அத்தியாயம்" : "Next chapter"}
+              onClick={() => visit(index + 1)}
+            >
+              <ChevronRight size={19} />
+            </button>
+          </div>
+          <span role="status">{ticket}</span>
+          {manual && (
+            <input
+              aria-label={ta ? "இணைப்பு" : "Chapter URL"}
+              readOnly
+              onFocus={(e) => e.target.select()}
+              value={manual}
+            />
+          )}
         </div>
       </div>
     </section>

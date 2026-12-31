@@ -488,7 +488,7 @@ nav [aria-current] {
   gap: 6px;
   margin: 18px 0 22px;
 }
-.stack span {
+.stack :is(span,.skillJump) {
   background: var(--paper);
   border: 1px solid var(--line);
   padding: 5px 11px;
@@ -737,7 +737,7 @@ nav [aria-current] {
 .entry .stack {
   margin: 0;
 }
-.entry .stack span {
+.entry .stack :is(span,.skillJump) {
   background: var(--surface);
   font-size: 15px;
 }

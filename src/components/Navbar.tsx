@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { destinations, currentSection } from "@/data/navigation";
 import { milestones } from "@/data/milestones";
+import { tamilProject } from "@/data/tamil";
 import { projects } from "@/data/projects";
 import { stories } from "@/data/stories";
 import { blogsData } from "@/data/portfolioData";
@@ -24,10 +25,23 @@ const nav = destinations.filter((d) =>
 );
 const results = [
   [
+    "Match project skills",
+    "/projects?skills=open#library",
+    "Explore",
+    "technology stack tools திறன் திட்டங்கள்",
+  ],
+  [
+    "Download recruiter kit",
+    "/nanthish-kit.pdf",
+    "PDF",
+    "resume achievements சுயவிவரம்",
+  ],
+  ["Credential wall", "/desk#awards", "Explore", "certificates சான்றிதழ்கள்"],
+  [
     "Interactive desk",
     "/desk",
     "Explore",
-    "workspace 3D architecture sound low power language",
+    "workspace 3D architecture sound low power language மேசை",
   ],
   ["Ask Nanthish", "/desk#ask", "Explore", "questions answers"],
   [
@@ -54,7 +68,7 @@ const results = [
     "Plan a call",
     "/profile#meeting",
     "Recruiters",
-    "India UAE Dubai US USA New York Chicago Denver San Francisco time meeting email",
+    "India UAE Dubai US USA New York Chicago Denver San Francisco time meeting email calendar நேரம்",
   ],
 
   [
@@ -67,10 +81,15 @@ const results = [
     "Project library",
     "/projects#library",
     "Explore",
-    "search filter bookmark shortlist compare projects",
+    "search filter bookmark shortlist compare projects திட்டங்கள் சேமிப்பு",
   ],
   ["Download résumé", "/resume.pdf", "PDF", "resume cv download"],
-  ["My story", "/#ride", "Interactive", "train why i build Tamil journey"],
+  [
+    "My story",
+    "/#ride",
+    "Interactive",
+    "train why i build Tamil journey பயணம் ரயில்",
+  ],
   ["Coding profiles", "/studio#github", "Links", "GitHub LeetCode HackerRank"],
   [
     "Interactive studio",
@@ -116,18 +135,24 @@ const results = [
     m.group,
     [m.issuer, m.kind, m.date, m.code, "achievement certificate"].join(" "),
   ]),
-  ["Contact Nanthish", "/contact", "Contact", "email LinkedIn collaboration"],
+  [
+    "Contact Nanthish",
+    "/contact",
+    "Contact",
+    "email LinkedIn collaboration தொடர்பு",
+  ],
   [
     "Career & Education Advisor",
     "/projects/career-advisory",
     "Case study",
-    "Innovation Day first prize React Node.js SQLite scholarships",
+    "Innovation Day first prize React Node.js SQLite scholarships " +
+      tamilProject("Career & Education Advisor"),
   ],
   ...stories.map((s) => [
     s.name,
     "/projects/" + s.slug,
     "Case study",
-    s.tools.join(" ") + " " + s.intro,
+    s.tools.join(" ") + " " + s.intro + " " + tamilProject(s.name),
   ]),
   ...blogsData.map((p) => [
     p.title,
@@ -145,7 +170,7 @@ const results = [
       p[1],
       "/projects?find=" + encodeURIComponent(p[1]) + "#library",
       "Project",
-      p.join(" "),
+      p.join(" ") + " " + tamilProject(p[1]),
     ]),
 ];
 export default function Header() {

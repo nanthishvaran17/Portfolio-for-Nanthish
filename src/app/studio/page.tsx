@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { featuredSkills } from "@/data/skills";
 import { TerminalSquare } from "lucide-react";
 import Showcase from "@/components/Showcase";
 import Terminal from "@/components/ui/Terminal";
@@ -54,9 +55,21 @@ export default function Studio() {
           <div className="entry" key={label}>
             <strong>{label}</strong>
             <div className="stack">
-              {items.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
+              {items.map((item) =>
+                featuredSkills.includes(item) ? (
+                  <a
+                    className="skillJump"
+                    key={item}
+                    href={
+                      "/projects?skill=" + encodeURIComponent(item) + "#library"
+                    }
+                  >
+                    {item} ↗
+                  </a>
+                ) : (
+                  <span key={item}>{item}</span>
+                ),
+              )}
             </div>
           </div>
         ))}

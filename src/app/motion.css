@@ -541,3 +541,12 @@ html[data-lite="1"] .table3d{transform:rotateX(26deg)}
 .taReader p{margin:14px 0}
 .taReader nav{display:flex;gap:12px;flex-wrap:wrap;color:var(--primary)}
 .taReader a{padding:8px 0}
+.callChoice{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0}
+.callChoice button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--line);padding:8px 14px;border-radius:24px;font-size:14px;font-weight:650;background:var(--paper)}
+.callChoice button[aria-pressed=true]{background:var(--primary);color:var(--surface)}
+.callChoice button:hover{border-color:var(--primary)}
+.callChoice button:disabled{opacity:.55}
+.callChoice strong{width:100%}
+.entry .stack .skillJump{color:var(--primary);font-weight:650;min-height:44px;display:inline-flex;align-items:center}
+.entry .stack .skillJump:hover{border-color:var(--primary)}
+.entry .stack{align-items:center}

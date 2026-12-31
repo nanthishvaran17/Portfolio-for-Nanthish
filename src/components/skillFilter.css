@@ -1,0 +1,114 @@
+.skillBoard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 0 18px;
+  margin: 16px 0;
+}
+.skillBoard summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  list-style: none;
+  min-height: 54px;
+  padding: 8px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+.skillBoard summary::-webkit-details-marker {
+  display: none;
+}
+.skillBoard summary span {
+  margin-left: auto;
+  color: var(--primary);
+}
+.skillBoard[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.skillBoard p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.skillMode {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.skillBoard button {
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.skillBoard button:hover {
+  border-color: var(--primary);
+}
+.skillMode button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.skillGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(146px, 100%), 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.skillGrid button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  min-height: 56px;
+}
+.skillGrid strong {
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.skillGrid button[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--haze);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.skillGrid i {
+  height: 4px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skillBoard[open] .skillGrid i {
+    animation: growSkill 0.55s ease-out;
+  }
+  .skillBoard button {
+    transition:
+      background 0.18s,
+      border-color 0.18s;
+  }
+}
+@keyframes growSkill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 500px) {
+  .skillBoard {
+    padding: 0 12px;
+  }
+  .skillGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .skillGrid button {
+    font-size: 13px;
+    padding: 8px;
+    min-width: 0;
+  }
+}

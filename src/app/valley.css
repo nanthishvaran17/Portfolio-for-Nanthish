@@ -1475,3 +1475,16 @@
 }
 @keyframes penName{0%{stroke-dashoffset:1}75%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}
 @keyframes nameIn{from{opacity:0;letter-spacing:-.085em}}
+.railTicket,.railActions,.railTicket button{display:flex;align-items:center;gap:8px}
+.railTicket{position:relative;flex-wrap:wrap;justify-content:space-between;padding:18px clamp(16px,3vw,38px);background:linear-gradient(115deg,var(--haze),var(--paper));border-top:2px dashed var(--line)}
+.railTicket:before,.railTicket:after{content:"";position:absolute;top:-12px;border-radius:50%;width:22px;height:22px;background:var(--paper);border:1px solid var(--line)}
+.railTicket:before{left:-11px}.railTicket:after{right:-11px}
+.railTicket strong,.railTicket small{display:block}
+.railTicket small{font-weight:650;color:var(--muted)}
+.railTicket strong{font:700 17px/1.6 var(--font-fira-code);letter-spacing:.055em}
+.railTicket button{border-radius:28px;min-width:44px;min-height:44px;padding:8px 12px;justify-content:center;font-weight:700;font-size:14px;background:var(--surface);border:1px solid var(--line)}
+.railTicket button:nth-child(2){color:var(--surface);background:var(--primary)}
+.railTicket button:hover{border-color:var(--primary)}
+.railTicket span:empty{display:none}
+.railTicket span,.railTicket input{width:100%;font-size:14px}
+@media(max-width:560px){.railTicket>div:first-child{display:flex;align-items:center;justify-content:space-between;width:100%}.railActions{width:100%;gap:4px}.railActions button:nth-child(2){flex:1;padding:8px 4px}}

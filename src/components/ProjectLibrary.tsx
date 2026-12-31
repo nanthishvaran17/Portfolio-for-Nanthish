@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 
 import { collectionHash } from "@/data/collection";
+import SkillFilter from "./SkillFilter";
+import { featuredSkills, skillIndex, toolsFor } from "@/data/skills";
 import { projects } from "@/data/projects";
 import { askAbout, demos } from "@/data/demos";
 import { stories } from "@/data/stories";
@@ -38,6 +40,8 @@ function projectLink([repo, title, group]: string[]) {
 
 export default function ProjectLibrary() {
   const [ta, toggleTamil] = useTamil();
+  const [skills, setSkills] = useState<string[]>([]);
+  const [every, mode] = useState(false);
   const [category, select] = useState("All");
   const [query, search] = useState("");
   const [all, expand] = useState(false);
@@ -52,6 +56,9 @@ export default function ProjectLibrary() {
     const params = new URLSearchParams(location.search);
     const find = params.get("find") || "";
     const group = params.get("category") || "";
+    const picked = featuredSkills.filter((v) =>
+      params.getAll("skill").includes(v),
+    );
     const keys = params.getAll("pick");
     const incoming = projects
       .filter((p) => keys.includes(projectKey(p)))
@@ -60,10 +67,12 @@ export default function ProjectLibrary() {
       setShared(incoming);
       showComparison(incoming.length > 1);
     } else {
+      setSkills(picked);
+      mode(params.get("match") === "all");
       search(find);
       if (categories.includes(group)) select(group);
     }
-    if (find || group || incoming.length) expand(true);
+    if (find || group || incoming.length || picked.length) expand(true);
     try {
       const list = JSON.parse(
         localStorage.getItem("portfolio-favorites") || "[]",
@@ -91,15 +100,23 @@ export default function ProjectLibrary() {
   const comparing = shared.length ? shared : saved;
   const terms = query.trim().toLowerCase().split(/\s+/);
   const matches = projects.filter(
-    (p) =>
+    (p, i) =>
+      (!skills.length ||
+        (every
+          ? skills.every((v) => skillIndex[i].includes(v))
+          : skills.some((v) => skillIndex[i].includes(v)))) &&
       (!shared.length || shared.includes(p[1])) &&
       (!only || saved.includes(p[1])) &&
       (category === "All" || p[2] === category) &&
       terms.every((term) =>
-        (p.join(" ") + " " + tamilProject(p[1])).toLowerCase().includes(term),
+        (p.join(" ") + " " + tamilProject(p[1]) + " " + skillIndex[i].join(" "))
+          .toLowerCase()
+          .includes(term),
       ),
   );
   function reset() {
+    setSkills([]);
+    mode(false);
     setShared([]);
     limit(false);
     select("All");
@@ -117,6 +134,8 @@ export default function ProjectLibrary() {
         if (comparing.includes(p[1]))
           link.searchParams.append("pick", projectKey(p));
     } else {
+      skills.forEach((v) => link.searchParams.append("skill", v));
+      if (skills.length && every) link.searchParams.set("match", "all");
       if (query.trim()) link.searchParams.set("find", query.trim());
       if (category !== "All") link.searchParams.set("category", category);
     }
@@ -132,7 +151,7 @@ export default function ProjectLibrary() {
   useEffect(() => {
     setManual("");
     report("");
-  }, [category, query, only]);
+  }, [category, query, only, skills, every]);
   return (
     <div className="library" id="library">
       {shared.length > 0 && (
@@ -184,6 +203,8 @@ export default function ProjectLibrary() {
             aria-pressed={only}
             onClick={() => {
               limit(!only);
+              setSkills([]);
+              mode(false);
               select("All");
               search("");
               expand(true);
@@ -192,6 +213,18 @@ export default function ProjectLibrary() {
             <Bookmark size={15} /> Saved ({saved.length})
           </button>
         </div>
+      )}
+      {!shared.length && !only && (
+        <SkillFilter
+          ta={ta}
+          chosen={skills}
+          change={(v) => {
+            setSkills(v);
+            expand(true);
+          }}
+          every={every}
+          mode={mode}
+        />
       )}
       <div className="compareHead">
         <span>
@@ -205,9 +238,11 @@ export default function ProjectLibrary() {
                   : " saved in this browser")}
         </span>
         <div className="shareTools">
-          {!shared.length && !only && (query.trim() || category !== "All") && (
-            <button onClick={reset}>Reset filters</button>
-          )}
+          {!shared.length &&
+            !only &&
+            (skills.length || query.trim() || category !== "All") && (
+              <button onClick={reset}>Reset filters</button>
+            )}
           {!shared.length && !only && matches.length > 0 && (
             <button onClick={() => copyLink(false)}>
               <Link2 size={16} /> Copy results link
@@ -268,7 +303,7 @@ export default function ProjectLibrary() {
                     <td>
                       {ta ? tamilProject(title) || description : description}
                     </td>
-                    <td>{tools}</td>
+                    <td>{toolsFor(repo, tools).join(" · ")}</td>
                   </tr>
                 ))}
             </tbody>
@@ -277,7 +312,9 @@ export default function ProjectLibrary() {
       )}
       <span className="matchTotal" aria-live="polite">
         {matches.length} {matches.length === 1 ? "project" : "projects"}{" "}
-        {query || only || category !== "All" ? "found" : "in the library"}
+        {skills.length || query || only || category !== "All"
+          ? "found"
+          : "in the library"}
       </span>
       <div className="cards">
         {matches
@@ -319,7 +356,7 @@ export default function ProjectLibrary() {
                 <a href={projectLink([repo, title, group])}>{title}</a>
               </h3>
               <p>{ta ? tamilProject(title) || description : description}</p>
-              <small>{tools}</small>
+              <small>{toolsFor(repo, tools).join(" · ")}</small>
               <div className="row">
                 {repo ? (
                   <a href={"https://github.com/nanthishvaran17/" + repo}>

@@ -26,7 +26,11 @@ One of the hardest questions we faced sounded simple. *Did this student attend t
 
 [Follow my journey](https://www.nanthishvaran.me/journey) through nine chapters, from growing up in Dharmapuri to my goals for graduation in 2028. The site uses short scroll and card animations and respects the browser’s reduced-motion preference.
 
-[Plan a call](https://www.nanthishvaran.me/profile#meeting) with a suggested date and time in India. Compare it with Dubai, New York, Chicago, Denver or San Francisco. The email draft includes both local dates and times. Sending it requests a meeting. I’ll confirm separately.
+[Plan a call](https://www.nanthishvaran.me/profile#meeting) in India, Dubai, New York, Chicago, Denver or San Francisco. Enter a time in India or the selected city and switch clocks to check the same instant. Choose a duration and save a tentative calendar hold. Email me separately to confirm.
+
+[Match projects to skills](https://www.nanthishvaran.me/projects?skills=open#library) using any or all selected tools. Try [Android and React together](https://www.nanthishvaran.me/projects?skill=Android&skill=React&match=all#library). Counts come from the project and case study tool lists. **Copy results link** preserves the skill combination, category and search terms.
+
+[Jump to the Tracker chapter](https://www.nanthishvaran.me/?stop=8#ride) of the illustrated 500 km journey. Use the ticket arrows to step through the ten chapters. **Copy chapter link** pauses the trip so a reader can start at that stop.
 
 ## Four projects to try
 
@@ -84,7 +88,7 @@ The landscape has a pause control. The site respects reduced-motion preferences.
 
 ## Explore the site
 
-On phones, use the bottom bar for **Home**, **Work**, **Lab**, **Journey** and **Contact**. The menu opens all ten main destinations and a résumé download. On short landscape screens the menu keeps those links available while the bottom bar is hidden.
+On phones, use the bottom bar for **Home**, **Work**, **Lab**, **Journey** and **Contact**. The menu opens ten main destinations, the interactive desk and a résumé download. On short landscape screens the menu keeps those links available while the bottom bar is hidden.
 
 [Ask about my work](https://www.nanthishvaran.me/contact) opens a contact page with a local FAQ. Try “tracker” for a link to the attendance demo or “hiring” for the recruiter brief.
 
@@ -139,6 +143,8 @@ With the production server running locally, run the [smoke tests](tests/smoke.py
 python -m pip install playwright
 python -m playwright install chromium
 python tests/smoke.py
+python tests/desk.py
+python tests/flows.py
 ```
 
 The script reads the sitemap, checks page titles, mobile and desktop layouts, the menu, keyboard navigation, FAQ, terminal, article search, sharing and bookmarks, and simulates contact form responses locally. It sends no email.

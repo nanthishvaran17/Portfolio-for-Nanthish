@@ -72,14 +72,14 @@ const paths = [
   ],
 ];
 const stamps = [
-  ["Home", "ஊர்", "Dharmapuri", "/#ride"],
-  ["Campus", "கல்லூரி", "Nandha · 2024", "/journey"],
+  ["Home", "ஊர்", "Dharmapuri", "/?stop=1#ride"],
+  ["Campus", "கல்லூரி", "Nandha · 2024", "/?stop=2#ride"],
   ["Robotics", "ரோபோ", "IoT", "/credentials#robotics"],
   ["First prize", "முதல் பரிசு", "Innovation Day", "/credentials#innovation"],
   ["Internship", "பயிற்சி", "NUX · 2026", "/credentials#nux"],
   ["Hackathon", "போட்டி", "SRMS · Shortlist", "/credentials#srms"],
   ["Leadership", "தலைமை", "IEEE SMC", "/credentials#smc"],
-  ["Next", "அடுத்து", "2028 · Graduation goal", "/profile"],
+  ["Next", "அடுத்து", "2028 · Graduation goal", "/?stop=10#ride"],
 ];
 type Feed = {
   updated: string;

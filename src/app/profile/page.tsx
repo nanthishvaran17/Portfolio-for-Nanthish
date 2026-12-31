@@ -43,8 +43,11 @@ export default function Profile() {
       <a className="meetingJump kitDownload" download href="/nanthish-kit.pdf">
         Recruiter kit · 2-page PDF ↓
       </a>{" "}
-      <a className="meetingJump" href="#meeting">
+      <a className="meetingJump kitDownload" href="#meeting">
         Plan a call · India, UAE or US ↓
+      </a>
+      <a className="meetingJump" href="/projects?skills=open#library">
+        Match projects to skills ↗
       </a>
       <div className="sheet">
         <div className="sheetTop">
