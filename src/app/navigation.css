@@ -49,6 +49,8 @@
   max-width: none;
   height: 100dvh;
   max-height: none;
+  overflow-y: auto;
+  scroll-padding-top: 84px;
   background: var(--surface);
   color: var(--ink);
   border: 0;
@@ -71,7 +73,7 @@ body:has(:is(.siteDrawer, .localFAQ)[open]) {
   justify-content: space-between;
   font-size: 24px;
   letter-spacing: -0.04em;
-  padding: 14px 0 14px 10px;
+  padding: 14px 0 14px 14px;
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
@@ -86,8 +88,8 @@ body:has(:is(.siteDrawer, .localFAQ)[open]) {
 }
 .siteDrawer nav {
   display: grid;
-  gap: 3px;
-  margin: 12px 0;
+  gap: clamp(4px, 0.7dvh, 7px);
+  margin: 14px 0 18px;
 }
 .siteDrawer nav a,
 .drawerCV {
@@ -97,6 +99,9 @@ body:has(:is(.siteDrawer, .localFAQ)[open]) {
   border-radius: 14px;
   padding: 10px 14px;
   text-decoration: none;
+}
+.siteDrawer a svg {
+  flex-shrink: 0;
 }
 .siteDrawer nav a svg:first-child {
   color: var(--primary);
@@ -110,9 +115,20 @@ body:has(:is(.siteDrawer, .localFAQ)[open]) {
   color: var(--primary);
 }
 .drawerCV {
+  min-height: 50px;
+  gap: 10px;
+  text-align: center;
   background: var(--ink);
   color: var(--paper);
   justify-content: center;
+}
+.drawerCV + .drawerCV {
+  margin-top: 12px;
+}
+.drawerCV[download] {
+  color: var(--primary);
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--surface));
 }
 .footerMap {
   width: min(1120px, 89%);
