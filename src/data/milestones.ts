@@ -29,9 +29,9 @@ export const milestones: Milestone[] = [
     group: "Awards",
     title: "AI Robotics Expo",
     issuer: "Nandha Engineering College",
-    date: "IoT workshop",
+    date: "",
     kind: "Team award",
-    note: "I was part of an award-winning team at the expo. During the two-day workshop, I developed and presented PUMS, a monitoring prototype, and Robits Automatic Car, an autonomous vehicle.",
+    note: "I was part of an award-winning team at the expo. During the two-day IoT workshop, I developed and presented PUMS, a monitoring prototype, and Robits Automatic Car, an autonomous vehicle.",
     related: ["See both prototypes", "/projects?find=IoT#library"],
   },
   {
@@ -62,8 +62,8 @@ export const milestones: Milestone[] = [
     group: "Leadership",
     title: "Graphic Design & Content Creation",
     issuer: "IEEE SMC · Nandha Engineering College",
-    date: "Workshop",
-    kind: "Organising team",
+    date: "",
+    kind: "Workshop organiser",
     note: "I helped organise a workshop on visual communication, design fundamentals and creative thinking with the Cyber Security department.",
   },
   {
@@ -108,8 +108,8 @@ export const milestones: Milestone[] = [
     group: "Events",
     title: "Trust between AI agents",
     issuer: "EC-Council",
-    date: "Webinar",
-    kind: "Participant",
+    date: "",
+    kind: "Webinar participant",
     note: "I attended a webinar on how trust between AI agents can introduce security risks.",
   },
   {

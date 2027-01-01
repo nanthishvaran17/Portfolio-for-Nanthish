@@ -26,6 +26,7 @@ def check(browser):
     def visit(path):
         response = page.goto(ROOT + path)
         assert response and response.ok, path
+        expect(page.get_by_role("button", name="Search portfolio", exact=True, include_hidden=True)).to_be_enabled(timeout=25000)
 
     def copy(label):
         button(label).click()
@@ -199,6 +200,7 @@ def check(browser):
     expect(dock.locator("[aria-current]")).to_have_text("Home")
     button("Menu").click()
     drawer = page.locator("#mainNav")
+    expect(drawer).to_be_visible()
     expect(drawer.locator("nav a")).to_have_count(10)
     drawer.get_by_text("Studio", exact=True).click()
     page.wait_for_url(ROOT + "/studio")

@@ -226,6 +226,7 @@
   color: var(--ink);
 }
 .honorTabs button {
+  min-height: 44px;
   display: flex;
   font-weight: 650;
   font-size: 14px;
@@ -245,6 +246,7 @@
   font-size: 16px;
 }
 .countLine {
+  flex-wrap: wrap;
   margin: 16px 0;
   min-height: 44px;
   color: var(--muted);

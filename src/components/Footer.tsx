@@ -28,6 +28,7 @@ export default function Footer() {
           <a href="/#ride">Train journey</a>
           <a href="/#postcards">Postcards</a>
           <a href="/credentials">Awards</a>
+          <a href="/credentials#learning">Courses &amp; badges</a>
         </div>
         <div>
           <strong>Connect</strong>

@@ -97,6 +97,10 @@ export function Highlights() {
     </section>
   );
 }
+function groupHash(name: string) {
+  return name === "All" ? "" : "#" + name.toLowerCase();
+}
+
 export default function Honors() {
   const [category, filter] = useState("All"),
     [query, search] = useState(""),
@@ -122,9 +126,7 @@ export default function Honors() {
     history.replaceState(
       history.state,
       "",
-      location.pathname +
-        location.search +
-        (g === "Learning" ? "#learning" : ""),
+      location.pathname + location.search + groupHash(g),
     );
   }
   function show(m: Milestone) {
@@ -138,7 +140,10 @@ export default function Honors() {
       const found = milestones.find((m) => "#" + m.id === location.hash);
       if (found) show(found);
       else {
-        filter(location.hash === "#learning" ? "Learning" : "All");
+        search("");
+        filter(
+          groups.find((group) => groupHash(group) === location.hash) ?? "All",
+        );
         ref.current?.close();
       }
     }
@@ -155,9 +160,9 @@ export default function Honors() {
     }
   }
   return (
-    <section className="honors">
+    <section className="honors" id="learning" tabIndex={-1}>
       <div className="honorTools">
-        <div className="honorTabs">
+        <div className="honorTabs" role="group" aria-label="Filter milestones">
           {["All", ...groups].map((g) => (
             <button
               key={g}
@@ -177,13 +182,19 @@ export default function Honors() {
             type="search"
             value={query}
             aria-label="Search milestones"
-            placeholder="Search by course, event or ID"
+            placeholder="Search by title, issuer or ID"
             onChange={(e) => search(e.target.value)}
           />
         </label>
       </div>
       <div className="countLine" role="status">
-        {matches.length} {matches.length === 1 ? "entry" : "entries"}
+        {matches.length ? (
+          <span>
+            {matches.length} {matches.length === 1 ? "entry" : "entries"}
+          </span>
+        ) : (
+          <span>No matches. Try a shorter title, issuer or credential ID.</span>
+        )}
         {(category !== "All" || query) && (
           <button
             onClick={() => {
@@ -231,9 +242,7 @@ export default function Honors() {
             history.replaceState(
               history.state,
               "",
-              location.pathname +
-                location.search +
-                (category === "Learning" ? "#learning" : ""),
+              location.pathname + location.search + groupHash(category),
             );
         }}
         onClick={(e) => {

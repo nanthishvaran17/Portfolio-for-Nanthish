@@ -146,9 +146,10 @@ python tests/smoke.py
 python tests/desk.py
 python tests/flows.py
 python tests/explorer.py
+python tests/certificates.py
 ```
 
-The script reads the sitemap, checks page titles, mobile and desktop layouts, the menu, keyboard navigation, FAQ, terminal, article search, sharing and bookmarks, and simulates contact form responses locally. It sends no email.
+The tests read the sitemap and check page titles, mobile and desktop layouts, the menu, keyboard navigation, FAQ, terminal, article search, sharing and bookmarks. They also check credential searches, issuer links and milestone filters after reload. Contact form responses are simulated locally. No email is sent.
 
 ## Where to make changes
 
@@ -169,7 +170,7 @@ The script reads the sitemap, checks page titles, mobile and desktop layouts, th
 
 ## Credits and privacy
 
-© 2026 Nanthish S for my original writing and personal artwork. See the [font licence](public/type/OFL.txt) and [icon and software notices](public/notices.txt). Each project links to its own source and contributors.
+© 2026–2027 Nanthish S for my original writing and personal artwork. See the [font licence](public/type/OFL.txt) and [icon and software notices](public/notices.txt). Each project links to its own source and contributors.
 
 Theme, story language, sound preference and saved projects are stored in the browser. The contact form sends the fields you submit to FormSubmit. You can also [email me directly](mailto:nanthishvaran17@gmail.com).
 

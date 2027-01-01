@@ -175,10 +175,12 @@ const results = [
 ];
 export default function Header() {
   const path = usePathname();
+  const [ready, setReady] = useState(false);
   const [open, menu] = useState(false);
   const drawer = useRef<HTMLDialogElement>(null);
   const [dark, setDark] = useState(false);
   useEffect(() => {
+    setReady(true);
     setDark(document.documentElement.dataset.theme === "dark");
     const wide = matchMedia("(min-width: 961px)");
     const reset = () => {
@@ -301,6 +303,7 @@ export default function Header() {
           </nav>
           <button
             className="lookup"
+            disabled={!ready}
             onClick={show}
             title="Search (Ctrl or ⌘ K)"
             aria-label="Search portfolio"
@@ -309,6 +312,7 @@ export default function Header() {
           </button>
           <button
             className="theme"
+            disabled={!ready}
             aria-label="Dark mode"
             aria-pressed={dark}
             onClick={toggle}
@@ -321,6 +325,7 @@ export default function Header() {
           </Link>
           <button
             aria-controls="mainNav"
+            disabled={!ready}
             className="mobile"
             aria-haspopup="dialog"
             onClick={() => {
