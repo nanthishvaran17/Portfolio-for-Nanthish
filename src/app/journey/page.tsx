@@ -1,5 +1,5 @@
 import Link from "next/link";
-export const metadata = { title: "My journey | Nanthish S" };
+export const metadata = {alternates:{canonical:"/journey",types:{"application/rss+xml":"/feed.xml"}}, title: "My journey | Nanthish S" };
 const entries = [
   [
     "Dharmapuri",
@@ -13,7 +13,7 @@ const entries = [
     "2024 – 2028",
     "Studying Cyber Security",
     "I’m from Dharmapuri, Tamil Nadu. At Nandha Engineering College in Erode, I study Computer Science and Engineering with a specialisation in Cyber Security. My coursework includes networks, databases and programming.",
-    "/credentials",
+    "/credentials#learning",
     "View coursework",
   ],
   [
@@ -38,7 +38,7 @@ const entries = [
     "See my internship profile",
   ],
   [
-    "2026 – 2028 · IEEE",
+    "2026 · IEEE",
     "Chairing the IEEE SMC student chapter",
     "As Chair of the IEEE Systems, Man, and Cybernetics Society student chapter, I worked with faculty and student volunteers to organise six events. The work involved coordinating people, communicating plans and making technical workshops approachable.",
     "/credentials#smc",

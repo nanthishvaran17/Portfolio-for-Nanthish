@@ -9,6 +9,13 @@ type Props = { params: { slug: string } };
 export function generateMetadata({ params }: Props) {
   const item = stories.find((s) => s.slug === params.slug);
   return {
+    openGraph: {
+      title: item?.name,
+      description: item?.intro,
+      images: ["/share/" + params.slug],
+    },
+    twitter: { card: "summary_large_image", images: ["/share/" + params.slug] },
+    alternates: { canonical: "/projects/" + params.slug },
     title: item ? item.name + " | Nanthish S" : "Project not found",
     description: item?.intro,
   };
@@ -20,6 +27,18 @@ export default function Story({ params }: Props) {
     next = stories[(index + 1) % stories.length];
   return (
     <main className="folio wrap">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SoftwareSourceCode",
+            name: item.name,
+            description: item.intro,
+            codeRepository: "https://github.com/nanthishvaran17/" + item.repo,
+          }),
+        }}
+      />
       <Link className="back" href="/projects">
         <ArrowLeft size={17} />
         All projects
@@ -70,6 +89,10 @@ export default function Story({ params }: Props) {
       <Link href={"/projects/" + next.slug} className="nextStory">
         Next project · {next.name} <ArrowRight />
       </Link>
+      <div className="roleRoutes">
+        <a href="/security">Test a security decision →</a>
+        <a href="/releases">Apps &amp; releases →</a>
+      </div>
     </main>
   );
 }

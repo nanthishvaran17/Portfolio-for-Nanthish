@@ -1,6 +1,6 @@
 import Decisions from "@/components/Decisions";
 import ProjectLab from "@/components/ProjectLab";
-export const metadata = { title: "Student lab | Nanthish S" };
+export const metadata = {alternates:{canonical:"/labs",types:{"application/rss+xml":"/feed.xml"}}, title: "Student lab | Nanthish S" };
 export default function Lab() {
   return (
     <main className="folio wrap">

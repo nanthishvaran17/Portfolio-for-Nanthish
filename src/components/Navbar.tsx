@@ -15,6 +15,7 @@ import {
 import { destinations, currentSection } from "@/data/navigation";
 import { milestones } from "@/data/milestones";
 import { tamilProject } from "@/data/tamil";
+import { aliases } from "@/data/collection";
 import { projects } from "@/data/projects";
 import { stories } from "@/data/stories";
 import { blogsData } from "@/data/portfolioData";
@@ -25,6 +26,19 @@ const nav = destinations.filter((d) =>
   ),
 );
 const results = [
+  [
+    "Security decisions",
+    "/security",
+    "Engineering",
+    "privacy trust permissions access பாதுகாப்பு",
+  ],
+  [
+    "Apps & releases",
+    "/releases",
+    "Downloads",
+    "Android APK KalviNext versions apps updates",
+  ],
+  ["Engineering notes", "/blog", "Writing", "rss subscribe"],
   [
     "Match project skills",
     "/projects?skills=open#library",
@@ -139,14 +153,20 @@ const results = [
     "Career & Education Advisor",
     "/projects/career-advisory",
     "Case study",
-    "Innovation Day first prize React Node.js SQLite scholarships " +
+    "KalviNext Innovation Day first prize React Node.js SQLite scholarships " +
       tamilProject("Career & Education Advisor"),
   ],
   ...stories.map((s) => [
     s.name,
     "/projects/" + s.slug,
     "Case study",
-    s.tools.join(" ") + " " + s.intro + " " + tamilProject(s.name),
+    aliases(s.name) +
+      " " +
+      s.tools.join(" ") +
+      " " +
+      s.intro +
+      " " +
+      tamilProject(s.name),
   ]),
   ...blogsData.map((p) => [
     p.title,
@@ -154,6 +174,8 @@ const results = [
     "Article",
     p.tags.join(" "),
   ]),
+  ["Security decisions", "/security", "Lab", "data integrity privacy"],
+  ["Apps & releases", "/releases", "Work", "apk versions downloads"],
   ...projects
     .filter(
       (p) =>
@@ -164,7 +186,7 @@ const results = [
       p[1],
       "/projects?find=" + encodeURIComponent(p[1]) + "#library",
       "Project",
-      p.join(" ") + " " + tamilProject(p[1]),
+      aliases(p[1]) + " " + p.join(" ") + " " + tamilProject(p[1]),
     ]),
 ];
 export default function Header() {
@@ -364,6 +386,22 @@ export default function Header() {
               </Link>
             ))}
           </nav>
+          <div className="morePaths">
+            <a
+              href="/security"
+              aria-current={currentSection(path, "/security")}
+              onClick={close}
+            >
+              Security decisions <ArrowRight size={16} />
+            </a>
+            <a
+              href="/releases"
+              aria-current={currentSection(path, "/releases")}
+              onClick={close}
+            >
+              Apps &amp; releases <ArrowRight size={16} />
+            </a>
+          </div>
           <a className="drawerCV" href="/desk" onClick={close}>
             Interactive desk <ArrowRight size={17} />
           </a>

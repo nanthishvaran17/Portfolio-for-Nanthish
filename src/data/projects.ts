@@ -3,7 +3,7 @@ export const projects = [
     "Leetcodeurl-s",
     "Nandha LeetCode Tracker",
     "Education",
-    "Faculty can distinguish verified attendance from missing evidence and compare weekly contest results.",
+    "Nandha’s Coding Intelligence Platform keeps missing results separate from confirmed absences and compares weekly contests.",
     "Python · FastAPI · PostgreSQL · React · Docker",
   ],
   [
@@ -18,7 +18,7 @@ export const projects = [
     "Mestri Ledger",
     "Mobile",
     "A Tamil-first ledger for construction crews. A foreman can record a shift, deduct an advance and hear the remaining balance in Tamil.",
-    "Android · Tamil voice tools",
+    "Android · Flutter · Dart · Tamil voice tools",
   ],
   [
     "DocuMind-AI",
@@ -31,7 +31,7 @@ export const projects = [
     "Career-And-Guidence-Apps",
     "Career & Education Advisor",
     "Education",
-    "Students explore careers, assess their skills and find scholarships. Our project won first prize in AI for Education at Innovation Day 2026.",
+    "Our award-winning career advisor connects aptitude tests with scholarships. The repository now hosts KalviNext 2.1, a Tamil Nadu student guide.",
     "React · Node.js · SQLite",
   ],
   [
@@ -57,14 +57,14 @@ export const projects = [
   ],
   [
     "Result-Analysis",
-    "Exam Result Analysis",
+    "NEC Results 2.0",
     "Education",
     "Processes examination PDFs and organises college results into multi-sheet Excel reports.",
     "Python · FastAPI · React",
   ],
   [
     "shard-drive",
-    "DrivePool",
+    "ShardDrive",
     "Mobile",
     "Brings files from multiple Google Drive accounts into a single Android file browser.",
     "Kotlin · Jetpack Compose",
@@ -80,7 +80,7 @@ export const projects = [
     "pilot-ai",
     "Pilot AI",
     "AI & data",
-    "Turns rough software ideas into requirements and project plans that a team can review.",
+    "SpecCraft Studio turns rough software ideas into requirements and project plans that a team can review.",
     "FastAPI · React",
   ],
   [

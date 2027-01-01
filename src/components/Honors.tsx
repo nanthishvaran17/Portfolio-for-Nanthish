@@ -102,6 +102,7 @@ function groupHash(name: string) {
 }
 
 export default function Honors() {
+  const [linked, onlyLinked] = useState(false);
   const [category, filter] = useState("All"),
     [query, search] = useState(""),
     [active, select] = useState<Milestone>(),
@@ -109,6 +110,7 @@ export default function Honors() {
   const ref = useRef<HTMLDialogElement>(null);
   const matches = milestones.filter(
     (m) =>
+      (!linked || !!issuerLink(m)) &&
       (category === "All" || m.group === category) &&
       query
         .trim()
@@ -187,6 +189,15 @@ export default function Honors() {
           />
         </label>
       </div>
+      <label className="proofFilter">
+        <input
+          type="checkbox"
+          checked={linked}
+          onChange={(e) => onlyLinked(e.target.checked)}
+        />
+        With direct issuer links (
+        {milestones.filter((m) => issuerLink(m)).length})
+      </label>
       <div className="countLine" role="status">
         {matches.length ? (
           <span>
@@ -195,9 +206,10 @@ export default function Honors() {
         ) : (
           <span>No matches. Try a shorter title, issuer or credential ID.</span>
         )}
-        {(category !== "All" || query) && (
+        {(category !== "All" || linked || query) && (
           <button
             onClick={() => {
+              onlyLinked(false);
               choose("All");
               search("");
             }}

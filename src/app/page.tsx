@@ -67,6 +67,7 @@ export default function Home() {
   const [ta, tamil] = useState(false),
     [paused, pause] = useState(true);
   useHomeMotion(paused);
+  const [signing, sign] = useState(false);
 
   useEffect(() => {
     try {
@@ -79,6 +80,8 @@ export default function Home() {
     sync();
     window.addEventListener("hashchange", sync);
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!motion.matches && document.documentElement.dataset.lite !== "1")
+      sign(true);
     const change = () =>
       pause(motion.matches || document.documentElement.dataset.lite === "1");
     change();
@@ -90,7 +93,11 @@ export default function Home() {
   }, []);
   return (
     <main className="home landscape">
-      <section className="valleyHero" data-paused={paused}>
+      <section
+        className="valleyHero"
+        data-paused={paused}
+        data-signing={signing}
+      >
         <Valley />
         <div className="welcome" lang={ta ? "ta" : "en"}>
           <div className="salute">
@@ -110,7 +117,7 @@ export default function Home() {
             </div>
           </div>
           <h1>
-            <b className="nameReveal">
+            <b className="nameReveal" onAnimationEnd={() => sign(false)}>
               Nanthish S<span>.</span>
             </b>
             <svg className="handName" viewBox="0 0 440 96" aria-hidden="true">
@@ -125,13 +132,17 @@ export default function Home() {
           </h1>
           <p>
             {ta
-              ? "நந்தா பொறியியல் கல்லூரியில் மூன்றாம் ஆண்டு படிக்கிறேன். Nandha LeetCode Tracker உருவாக்கிய மூவர் குழுவை வழிநடத்தினேன்."
-              : "I’m a third-year student at Nandha Engineering College in Erode. I led the team of three that built Nandha LeetCode Tracker."}
+              ? "என் ஊர் தருமபுரி. Nandha LeetCode Tracker குழுவை வழிநடத்தினேன். கூலிக் கணக்கைத் தமிழில் சொல்லும் செயலியையும் உருவாக்கினேன்."
+              : "I’m from Dharmapuri. I led the team behind Nandha LeetCode Tracker and built a wage ledger that speaks Tamil."}
           </p>
           <div className="valleyActions">
             <a className="pill" href="#projects">
-              {ta ? "படைப்புகள்" : "See my work"}
+              {ta ? "பணிகள்" : "See my work"}
               <ArrowDown size={17} />
+            </a>
+            <a className="quickResume" href="/resume.pdf" download>
+              <Download size={16} aria-hidden />
+              Resume
             </a>
             <Film ta={ta} onOpen={() => {}} />
           </div>
@@ -158,14 +169,42 @@ export default function Home() {
             </button>
             <button
               aria-label={paused ? "Play landscape" : "Pause landscape"}
-              onClick={() => pause(!paused)}
+              onClick={() => {
+                sign(false);
+                pause(!paused);
+              }}
             >
               {paused ? <Play size={16} /> : <Pause size={16} />}
             </button>
           </div>
         </div>
       </section>
+      <section
+        className="proofRail"
+        aria-label={ta ? "என் பணி" : "My work in numbers"}
+      >
+        <a href="https://github.com/nanthishvaran17/Leetcodeurl-s#overview">
+          <b>1,500+</b>
+          {ta ? "மாணவர்கள் · GitHub தரவு" : "Students reported on GitHub ↗"}
+        </a>
+        <a href="/projects#library">
+          <b>{projects.length}</b>
+          {ta ? "திட்டங்கள்" : "Projects"}
+        </a>
+        <a href="/credentials#innovation">
+          <b>{ta ? "முதலிடம்" : "1st prize"}</b>
+          {ta ? "கல்விக்கான AI" : "AI for Education"}
+        </a>
+        <a href="/credentials#smc">
+          <b>6</b>
+          {ta ? "IEEE நிகழ்வுகள்" : "IEEE events"}
+        </a>
+      </section>
       <div className="entryPair">
+        <a className="briefEntry" href="/security">
+          {ta ? "பாதுகாப்பு முடிவுகள்" : "Security decisions"}{" "}
+          <ShieldCheck size={18} />
+        </a>
         <a className="briefEntry" href="/desk">
           {ta ? "என் மேசையைப் பாருங்கள்" : "Explore my 3D desk"}{" "}
           <ArrowUpRight size={18} aria-hidden />

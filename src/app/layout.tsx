@@ -5,11 +5,13 @@ import "./signature.css";
 import "./navigation.css";
 import PageMotion from "@/components/PageMotion";
 import "./motion.css";
+import "./polish.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Navbar";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nanthishvaran.me"),
+  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   authors: [{ name: "Nanthish S" }],
   openGraph: {
     siteName: "Nanthish S",
@@ -39,7 +41,26 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{const d=document.documentElement.dataset,h=new Date().getHours();d.theme=localStorage.getItem('portfolio-theme-v2')||((h<6||h>=18)?'dark':'light');d.lite=localStorage.getItem('lite')||'0'}catch{}",
+              "try{const d=document.documentElement.dataset,dark=matchMedia('(prefers-color-scheme: dark)').matches;d.theme=localStorage.getItem('portfolio-theme-v2')||(dark?'dark':'light');d.lite=localStorage.getItem('lite')||'0'}catch{}",
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Nanthish S",
+              url: "https://www.nanthishvaran.me",
+              sameAs: [
+                "https://github.com/nanthishvaran17",
+                "https://www.linkedin.com/in/nanthish-s-7a0a87365",
+              ],
+              affiliation: {
+                "@type": "CollegeOrUniversity",
+                name: "Nandha Engineering College",
+              },
+            }),
           }}
         />
         <Header />

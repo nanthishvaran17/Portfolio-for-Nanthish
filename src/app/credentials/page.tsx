@@ -1,6 +1,6 @@
 import Honors from "@/components/Honors";
 import { licenses } from "@/data/milestones";
-export const metadata = {
+export const metadata = {alternates:{canonical:"/credentials",types:{"application/rss+xml":"/feed.xml"}},
   title: "Awards, leadership & credentials | Nanthish S",
   description:
     "Explore my team awards, IEEE work, technical courses, projects and competitions.",

@@ -41,7 +41,7 @@ import {
 import ReelArt from "./ReelArt";
 import { toolsFor } from "@/data/skills";
 import "./collection.css";
-import { collectionHash } from "@/data/collection";
+import { collectionHash, aliases } from "@/data/collection";
 import { projects } from "@/data/projects";
 import { blogsData } from "@/data/portfolioData";
 import { askAbout, demos } from "@/data/demos";
@@ -137,6 +137,7 @@ function matching(query: string, filter: string) {
       tools,
       group,
       tamilFilters[filters.indexOf(group)],
+      aliases(title),
       tamilProject(title),
     ]
       .join(" ")
@@ -288,7 +289,8 @@ export default function WorkReel() {
       <div className="reelHead">
         <div>
           <span className="kicker">
-            Nanthish S · {t("Portfolio", "படைப்புகள்")}
+            {projects.length} {t("projects", "திட்டங்கள்")} · {blogsData.length}{" "}
+            {t("articles", "கட்டுரைகள்")}
           </span>
           <h1 id="collectionTitle">
             {t("Project explorer", "திட்டத் தொகுப்பு")}
@@ -297,6 +299,7 @@ export default function WorkReel() {
         </div>
         <div className="workJumps">
           <a href="#demos">{t("4 live demos", "4 விளக்கங்கள்")} ↓</a>
+          <a href="/releases">{t("Apps & releases", "செயலிகள்")} →</a>
           <a href="#library">{t("Compare projects", "ஒப்பிடுங்கள்")} ↓</a>
         </div>
       </div>
@@ -518,6 +521,7 @@ export default function WorkReel() {
                 <div aria-live="polite" aria-atomic="true">
                   <small>
                     {ta ? tamilFilters[filters.indexOf(group)] : group}
+                    {aliases(title) ? " · " + aliases(title) : ""}
                   </small>
                   <h3>{title}</h3>
                 </div>

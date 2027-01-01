@@ -52,7 +52,7 @@ export const milestones: Milestone[] = [
     group: "Leadership",
     title: "IEEE SMC Chapter Chair",
     issuer: "Nandha Engineering College",
-    date: "May 2026 – May 2028",
+    date: "2026",
     kind: "Student leadership",
     note: "I chair the IEEE Systems, Man, and Cybernetics Society student chapter (SMC28). I work with faculty and student volunteers to plan and run events.",
     related: ["See my journey", "/journey"],

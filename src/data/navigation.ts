@@ -24,6 +24,11 @@ export const destinations = [
   { label: "Engineering replay", href: "/systems", icon: Workflow },
 ];
 export function currentSection(path: string, href: string) {
+  if (
+    (path === "/security" && href === "/labs") ||
+    (path === "/releases" && href === "/projects")
+  )
+    return "location";
   return path === href
     ? "page"
     : href !== "/" && path.startsWith(href + "/")

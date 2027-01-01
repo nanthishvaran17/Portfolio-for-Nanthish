@@ -285,7 +285,7 @@ body:has(:is(.siteDrawer, .localFAQ)[open]) {
     justify-content: center;
     flex-direction: column;
     gap: 4px;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.2;
     font-weight: 650;
     color: var(--muted);
@@ -580,7 +580,7 @@ body:has(.rainView[open]) {
     flex-wrap: wrap;
   }
   .utilities kbd {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
   }
   .library button,

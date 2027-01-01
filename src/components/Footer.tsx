@@ -16,6 +16,8 @@ export default function Footer() {
         <div>
           <strong>Explore</strong>
           <a href="/projects">Projects</a>
+          <a href="/security">Security decisions</a>
+          <a href="/releases">Apps &amp; releases</a>
           <a href="/labs">Student lab</a>
           <a href="/studio">Studio</a>
           <a href="/desk">Interactive desk</a>
@@ -37,6 +39,7 @@ export default function Footer() {
             Resume ↓
           </a>
           <a href="/blog">Writing</a>
+          <a href="/feed.xml">RSS feed</a>
           <a href="/contact">Contact</a>
         </div>
       </div>

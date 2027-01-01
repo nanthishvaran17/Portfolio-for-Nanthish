@@ -1,5 +1,5 @@
 import Replay from "@/components/Replay";
-export const metadata = {
+export const metadata = {alternates:{canonical:"/systems",types:{"application/rss+xml":"/feed.xml"}},
   title: "Engineering replay | Nanthish S",
   description:
     "Trace sample decisions in my contest tracker, CyberTrack Nexus and Mestri Ledger.",

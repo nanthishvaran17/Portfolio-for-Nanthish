@@ -4,6 +4,10 @@ import { ArrowUpRight, Download, Mail } from "lucide-react";
 import ProfileTools from "./ProfileTools";
 
 export const metadata = {
+  alternates: {
+    canonical: "/profile",
+    types: { "application/rss+xml": "/feed.xml" },
+  },
   title: "Nanthish S · Internship profile",
   description:
     "Cyber Security student graduating in 2028. Full-stack architecture, Android applications and network security experience.",
@@ -12,7 +16,7 @@ const work = [
   [
     "Nandha LeetCode Tracker",
     "Team lead · System architecture",
-    "I led a team of three building a contest tracker for Nandha Engineering College. I designed the verification flow to keep missing evidence separate from confirmed absences. The project repository reports 1,500+ active students across eight or more departments.",
+    "Listed as Coding Intelligence Platform on my resume. I led a team of three at Nandha Engineering College. I designed the verification flow to keep missing evidence separate from confirmed absences. The project repository reports 1,500+ active students across eight or more departments.",
     "FastAPI · PostgreSQL · React · Docker",
     "Leetcodeurl-s",
     "tracker",
@@ -29,7 +33,7 @@ const work = [
     "Mestri Ledger",
     "Mobile development · Tamil accessibility",
     "I built a Tamil-first ledger for construction crews. A foreman can record attendance, advances and payments, then hear the remaining balance in Tamil.",
-    "Android · Offline records · Voice input",
+    "Flutter · Dart · Android · Offline records",
     "Mestri-Ledger",
     "ledger",
   ],
@@ -37,10 +41,41 @@ const work = [
 export default function Profile() {
   return (
     <main className="brief wrap">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            mainEntity: {
+              "@type": "Person",
+              name: "Nanthish S",
+              url: "https://www.nanthishvaran.me",
+              sameAs: [linkedin, "https://github.com/nanthishvaran17"],
+            },
+          }),
+        }}
+      />
       <ProfileTools />
       <Impact />
+      <div className="roleRoutes">
+        <a href="/projects?find=FastAPI#library">Backend work →</a>
+        <a href="/projects?category=AI%20%26%20data#library">AI &amp; data →</a>
+        <a href="/security">Security decisions →</a>
+        <details className="qr">
+          <summary>Share by QR</summary>
+          <img
+            alt="QR code for www.nanthishvaran.me/profile"
+            width="184"
+            height="184"
+            src="/profile-qr.svg"
+          />
+        </details>
+      </div>
       <div className="profileResources">
-        <a download href="/nanthish-kit.pdf">Recruiter kit · 2-page PDF ↓</a>
+        <a download href="/nanthish-kit.pdf">
+          Recruiter kit · 2-page PDF ↓
+        </a>
         <a href="/projects?skills=open#library">Match projects to skills ↗</a>
       </div>
       <div className="sheet">
@@ -48,7 +83,7 @@ export default function Profile() {
           <div>
             <span className="kicker">Internship profile · Class of 2028</span>
             <h1>Nanthish S</h1>
-            <p>Cyber Security & full-stack development</p>
+            <p>Seeking software development and cybersecurity internships</p>
           </div>
           <div className="addresses">
             <span>Tamil Nadu, India</span>
@@ -65,7 +100,8 @@ export default function Profile() {
         <p>
           <b>Nandha Engineering College, Erode · 2024–2028</b>
           <br />
-          B.E. Computer Science and Engineering (Cyber Security), third year.
+          B.E. Computer Science and Engineering (Cyber Security), third year ·
+          CGPA 8.9.
         </p>
         <p>
           <b>NUX Software Solutions, Coimbatore · June–July 2026</b>
@@ -89,6 +125,10 @@ export default function Profile() {
             </div>
           </article>
         ))}
+        <div className="evidence">
+          <a href="/security">Explore security decisions →</a>
+          <a href="/releases">Android builds and versions →</a>
+        </div>
         <h2>Leadership & recognition</h2>
         <p>
           <b>IEEE SMC Chapter Chair</b> · Helped organise six events with
@@ -134,7 +174,9 @@ export default function Profile() {
             href="mailto:nanthishvaran17@gmail.com?subject=Internship%20opportunity"
           >
             <Mail size={17} />
-            <span>Email<span className="emailName"> Nanthish</span></span>
+            <span>
+              Email<span className="emailName"> Nanthish</span>
+            </span>
           </a>
           <a className="pill surface" href="/resume.pdf" download>
             <Download size={17} />

@@ -3,12 +3,12 @@
 @tailwind utilities;
 :root {
   color-scheme: light;
-  --paper: #f4f8ff;
+  --paper: #f6f8fd;
   --surface: #fff;
-  --ink: #18345c;
+  --ink: #132b50;
   --muted: #455f7e;
-  --primary: #145bce;
-  --secondary: #6142be;
+  --primary: #1158c9;
+  --secondary: #5941b7;
   --line: #18345c20;
   --haze: #dfeaff;
   --font-inter:
@@ -113,7 +113,7 @@ footer a,
 }
 
 .pill {
-  background: #0064db;
+  background: #1158c9;
   color: white;
   font-weight: 600;
   font-size: 16px;
@@ -1464,8 +1464,8 @@ nav [aria-current] {
   }
   body:has(.brief) {
     background: white;
-    color: #18345c;
-    --ink: #18345c;
+    color: #132b50;
+    --ink: #132b50;
     --muted: #354a67;
     --primary: #154b9c;
     --secondary: #44339d;

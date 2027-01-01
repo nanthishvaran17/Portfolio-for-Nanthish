@@ -39,7 +39,7 @@ export const stories = [
     intro:
       "A room, a lab, a machine and a course represent different kinds of progress. I wanted mentors to see the difference before they opened a certificate.",
     role: "Application development",
-    tools: ["Java", "React", "FastAPI", "PostgreSQL"],
+    tools: ["Java", "WebView", "React", "FastAPI", "PostgreSQL"],
     steps: [
       [
         "Keep the original units",
@@ -69,7 +69,7 @@ export const stories = [
     intro:
       "On a construction site, attendance, advances and tea expenses can live in different notebooks. By payday, every deduction needs a clear explanation.",
     role: "Mobile application development",
-    tools: ["Android", "Tamil voice input", "Offline records"],
+    tools: ["Android", "Flutter", "Dart", "Tamil voice input", "Offline records"],
     steps: [
       [
         "Start with a shift",

@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { collectionHash } from "@/data/collection";
-import { blogsData } from '@/data/portfolioData';
+import { blogsData,readingTime } from '@/data/portfolioData';
 import { ArrowLeft, Calendar, User, Tag, ShieldCheck } from 'lucide-react';
 import { playKeyPress } from '@/utils/audio';
 
@@ -128,7 +128,7 @@ export default function BlogPostDetail({ params }: PageProps) {
           <div className="flex flex-wrap gap-3 items-center text-sm font-mono">
             <span className="flex items-center gap-1 text-cyber-slate">
               <Calendar className="w-3.5 h-3.5" />
-              {post.date}
+              {post.date} · {readingTime(post.content)} min read
             </span>
             <span className="text-cyber-cyan/30">•</span>
             <span className="flex items-center gap-1 text-cyber-slate">
@@ -164,7 +164,7 @@ export default function BlogPostDetail({ params }: PageProps) {
           </div>
         </div>
 
-        <div className="nextReading"><Link href={"/blog/"+nextPost.slug}><small>Next article →</small>{nextPost.title}</Link><a href={"/projects"+collectionHash(post.title)}>View in collection ↗</a></div>
+        {["contest-attendance","tamil-ledger"].includes(post.slug)&&<a className="buildTag" href={post.slug==="contest-attendance"?"/projects/contest-tracker":"/projects/mestri-ledger"}>Explore the project →</a>}<div className="nextReading"><Link href={"/blog/"+nextPost.slug}><small>Next article →</small>{nextPost.title}</Link><a href={"/projects"+collectionHash(post.title)}>View in collection ↗</a></div>
         {/* Footer Back Link */}
         <div className="pt-6 text-center">
           <Link

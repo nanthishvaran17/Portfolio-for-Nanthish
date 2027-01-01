@@ -15,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/desk",
     "/studio",
     "/blog",
+    "/security",
+    "/releases",
     "/contact",
     ...stories.map(({ slug }) => "/projects/" + slug),
     ...blogsData.map(({ slug }) => "/blog/" + slug),

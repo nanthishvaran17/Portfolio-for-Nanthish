@@ -1,5 +1,16 @@
 import { askAbout } from "@/data/demos";
-export const metadata = { title: "Career & Education Advisor | Nanthish S" };
+export const metadata = {
+  openGraph: {
+    title: "Career & Education Advisor",
+    images: ["/share/career-advisory"],
+  },
+  twitter: { card: "summary_large_image", images: ["/share/career-advisory"] },
+  alternates: {
+    canonical: "/projects/career-advisory",
+    types: { "application/rss+xml": "/feed.xml" },
+  },
+  title: "Career & Education Advisor | Nanthish S",
+};
 export default function Study() {
   return (
     <main className="wrap study">
@@ -25,6 +36,9 @@ export default function Study() {
         logic and SQLite for storage. The recommendation module uses profile
         information to suggest careers. A chatbot helps students ask follow-up
         questions.
+      </p>
+      <p>
+        <a href="/releases">Explore KalviNext 2.1, the follow-up app →</a>
       </p>
       <h2>What I learned</h2>
       <p>

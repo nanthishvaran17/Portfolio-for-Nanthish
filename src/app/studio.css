@@ -2,10 +2,6 @@
   navigation: auto;
 }
 :root {
-  --ink: #132b50;
-  --primary: #1158c9;
-  --secondary: #5941b7;
-  --paper: #f6f8fd;
   --haze: #dceaff;
 }
 html {

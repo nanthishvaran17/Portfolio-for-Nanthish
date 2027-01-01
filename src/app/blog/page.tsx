@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 
 import Link from 'next/link';
-import { blogsData } from '@/data/portfolioData';
+import { blogsData,readingTime } from '@/data/portfolioData';
 import { ArrowLeft, Search, Calendar, ChevronRight, BookOpen } from 'lucide-react';
 import { playKeyPress } from '@/utils/audio';
 
@@ -66,10 +66,10 @@ export default function BlogList() {
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold font-display leading-tight">
-            Security & AI notes
-          </h1>
+            Engineering notes
+          </h1><a className="buildTag" href="/feed.xml">RSS feed ↗</a>
           <p className="text-sm text-cyber-slate font-sans max-w-xl">
-            Notes from my Cyber Security coursework and experiments with developer tools.
+            What I learned building student tools and a Tamil wage ledger, alongside notes from my cybersecurity coursework.
           </p>
         </div>
 
@@ -111,7 +111,7 @@ export default function BlogList() {
         {/* Blog Posts Grid */}
         <div className="space-y-6">
           {filteredPosts.length > 0 ? (
-            filteredPosts.map(post => (
+            [...filteredPosts].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).map(post => (
               <article
                 key={post.slug}
                 className="cyber-panel p-6 rounded-xl border border-cyber-cyan/10 hover:border-cyber-cyan/35 hover:shadow-lg hover:shadow-cyber-cyan/5 transition-all duration-300"
@@ -121,7 +121,7 @@ export default function BlogList() {
                     <div className="flex flex-wrap gap-2 items-center text-sm font-mono">
                       <span className="flex items-center gap-1 text-cyber-slate">
                         <Calendar className="w-3.5 h-3.5" />
-                        {post.date}
+                        {post.date} · {readingTime(post.content)} min read
                       </span>
                       <span className="text-cyber-cyan/30">•</span>
                       <span className="text-cyber-cyan uppercase font-bold">{post.category}</span>

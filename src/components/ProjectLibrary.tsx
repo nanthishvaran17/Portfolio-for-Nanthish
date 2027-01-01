@@ -12,7 +12,8 @@ import {
   X,
 } from "lucide-react";
 
-import { collectionHash } from "@/data/collection";
+import { builds } from "@/data/builds";
+import { collectionHash, aliases, legacyTitles } from "@/data/collection";
 import SkillFilter from "./SkillFilter";
 import { featuredSkills, skillIndex, toolsFor } from "@/data/skills";
 import { projects } from "@/data/projects";
@@ -78,7 +79,15 @@ export default function ProjectLibrary() {
         localStorage.getItem("portfolio-favorites") || "[]",
       );
       if (Array.isArray(list))
-        save(projects.map((p) => p[1]).filter((title) => list.includes(title)));
+        save(
+          projects
+            .map((p) => p[1])
+            .filter(
+              (title) =>
+                list.includes(title) ||
+                (!!legacyTitles[title] && list.includes(legacyTitles[title])),
+            ),
+        );
     } catch {
       setTemporary(true);
     }
@@ -109,7 +118,15 @@ export default function ProjectLibrary() {
       (!only || saved.includes(p[1])) &&
       (category === "All" || p[2] === category) &&
       terms.every((term) =>
-        (p.join(" ") + " " + tamilProject(p[1]) + " " + skillIndex[i].join(" "))
+        (
+          aliases(p[1]) +
+          " " +
+          p.join(" ") +
+          " " +
+          tamilProject(p[1]) +
+          " " +
+          skillIndex[i].join(" ")
+        )
           .toLowerCase()
           .includes(term),
       ),
@@ -355,6 +372,16 @@ export default function ProjectLibrary() {
               <h3>
                 <a href={projectLink([repo, title, group])}>{title}</a>
               </h3>
+              {builds.some((b) => b[0] === repo) && (
+                <a className="buildTag" href={"/releases#" + repo}>
+                  {repo === "Career-And-Guidence-Apps"
+                    ? "KalviNext"
+                    : ta
+                      ? "பதிப்பு"
+                      : "Build"}{" "}
+                  {builds.find((b) => b[0] === repo)?.[2]} ↗
+                </a>
+              )}
               <p>{ta ? tamilProject(title) || description : description}</p>
               <small>{toolsFor(repo, tools).join(" · ")}</small>
               <div className="row">

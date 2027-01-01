@@ -22,13 +22,25 @@ One of the hardest questions we faced sounded simple. *Did this student attend t
 
 ## Explore the collection
 
-[Browse 22 projects and two articles](https://www.nanthishvaran.me/projects#collection). Search titles, tools and descriptions in English or Tamil. On a phone, tap **Browse collection** to open the list. On a larger screen, search beside the preview. Choose **Demos**, **Writing** or a project category, then use the arrows or swipe to cycle through only those results. Copy a link to the selected item to share it.
+[Security decisions](https://www.nanthishvaran.me/security) · [Apps and releases](https://www.nanthishvaran.me/releases) · [Writing feed](https://www.nanthishvaran.me/feed.xml)
+
+[Browse 22 projects and four articles](https://www.nanthishvaran.me/projects#collection). Search titles, tools and descriptions in English or Tamil. On a phone, tap **Browse collection** to open the list. On a larger screen, search beside the preview. Choose **Demos**, **Writing** or a project category, then use the arrows or swipe to cycle through only those results. Copy a link to the selected item to share it.
 
 [Follow my journey](https://www.nanthishvaran.me/journey) through nine chapters, from growing up in Dharmapuri to my goals for graduation in 2028. The site uses short scroll and card animations and respects the browser’s reduced-motion preference.
 
 [Match projects to skills](https://www.nanthishvaran.me/projects?skills=open#library) using any or all selected tools. Try [Android and React together](https://www.nanthishvaran.me/projects?skill=Android&skill=React&match=all#library). Counts come from the project and case study tool lists. **Copy results link** preserves the skill combination, category and search terms.
 
 [Jump to the Tracker chapter](https://www.nanthishvaran.me/?stop=8#ride) of the illustrated 500 km journey. Use the ticket arrows to step through the ten chapters. **Copy chapter link** pauses the trip so a reader can start at that stop.
+
+## Three decisions you can test
+
+| Change the input | Watch the decision |
+| --- | --- |
+| A contest lookup times out, then a verified entry arrives | Pending becomes attended, even with zero solves. |
+| A mentor selects a student outside their group | The export stops. |
+| A foreman records a ₹500 advance against ₹3,000 earned | The worker can trace the remaining ₹2,500 to the deduction. |
+
+[Try the examples with sample data](https://www.nanthishvaran.me/security). For the engineering stories, read [the attendance check](https://www.nanthishvaran.me/blog/contest-attendance) and [the Tamil wage calculation](https://www.nanthishvaran.me/blog/tamil-ledger).
 
 ## Four projects to try
 
@@ -86,7 +98,7 @@ The landscape has a pause control. The site respects reduced-motion preferences.
 
 ## Explore the site
 
-On phones, use the bottom bar for **Home**, **Work**, **Lab**, **Journey** and **Contact**. The menu opens ten main destinations, the interactive desk and a résumé download. On short landscape screens the menu keeps those links available while the bottom bar is hidden.
+On phones, use the bottom bar for **Home**, **Work**, **Lab**, **Journey** and **Contact**. The menu opens ten main destinations, security decisions, app releases, the interactive desk and a Resume download. On short landscape screens the menu keeps those links available while the bottom bar is hidden.
 
 [Ask about my work](https://www.nanthishvaran.me/contact) opens a contact page with a local FAQ. Try “tracker” for a link to the attendance demo or “hiring” for the recruiter brief.
 
@@ -129,7 +141,7 @@ npm start
 | Try each featured demo | Change the attendance result, career interest, shift count and mentor role. Reset the example or press Escape to return to the card. |
 | Choose a journey chapter, then pause and resume | The story and scenery match the chapter. The distance stays fixed while paused and continues on play. |
 | Enable reduced motion before reloading | The landscape starts paused. The controls remain available. |
-| Open the collection | All 24 items are selectable. Switching from the last to the first wraps around. |
+| Open the collection | All 26 items are selectable. Switching from the last to the first wraps around. |
 | Open the recruiter profile | Download the two-page kit or email Nanthish directly. |
 | Save two projects and reload | The saved items remain available for comparison when local storage is enabled. |
 
@@ -145,6 +157,7 @@ python tests/desk.py
 python tests/flows.py
 python tests/explorer.py
 python tests/certificates.py
+python tests/quality.py
 ```
 
 The tests read the sitemap and check page titles, mobile and desktop layouts, the menu, keyboard navigation, FAQ, terminal, article search, sharing and bookmarks. They also check credential searches, issuer links and milestone filters after reload. Contact form responses are simulated locally. No email is sent.
@@ -160,7 +173,7 @@ The tests read the sitemap and check page titles, mobile and desktop layouts, th
 | Interactive examples | [Pocket.tsx](src/components/Pocket.tsx) · [CareerPreview.tsx](src/components/CareerPreview.tsx) · [Replay.tsx](src/components/Replay.tsx) |
 | Projects and case studies | [Demo window](src/components/DemoWindow.tsx) · [projects.ts](src/data/projects.ts) · [stories.ts](src/data/stories.ts) · [Career Advisor page](src/app/projects/career-advisory/page.tsx) |
 | Credentials and writing | [milestones.ts](src/data/milestones.ts) · [portfolioData.ts](src/data/portfolioData.ts) |
-| Theme, résumé and README artwork | [globals.css](src/app/globals.css) · [resume.pdf](public/resume.pdf) · [nanthish.svg](docs/nanthish.svg) |
+| Theme, resume and README artwork | [globals.css](src/app/globals.css) · [resume.pdf](public/resume.pdf) · [nanthish.svg](docs/nanthish.svg) |
 
 ---
 

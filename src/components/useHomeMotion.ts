@@ -30,6 +30,10 @@ export function useHomeMotion(paused: boolean) {
       matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       return;
+    const visibility = new IntersectionObserver(([entry]) => {
+      hero.toggleAttribute("data-away", !entry.isIntersecting);
+    });
+    visibility.observe(hero);
     let frame = 0;
     function paint() {
       frame = 0;
@@ -44,6 +48,8 @@ export function useHomeMotion(paused: boolean) {
     paint();
     window.addEventListener("scroll", scroll, { passive: true });
     return () => {
+      visibility.disconnect();
+      hero.removeAttribute("data-away");
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", scroll);
     };

@@ -11,7 +11,7 @@ import { demos } from "@/data/demos";
 import { DemoWindow } from "@/components/DemoWindow";
 import WorkReel from "@/components/WorkReel";
 import ProjectLibrary from "@/components/ProjectLibrary";
-export const metadata = { title: "Project library | Nanthish S" };
+export const metadata = {alternates:{canonical:"/projects",types:{"application/rss+xml":"/feed.xml"}}, title: "Project library | Nanthish S" };
 export default function Work() {
   return (
     <main className="folio wrap projectPage">

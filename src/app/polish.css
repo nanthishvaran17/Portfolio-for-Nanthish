@@ -1,0 +1,345 @@
+.home .valleyHero[data-away] *,
+.home .valleyHero[data-paused="true"] .valley * {
+  animation-play-state: paused !important;
+}
+.home .valleyActions .quickResume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #fffcf4;
+  color: #123656;
+  border: 1px solid #19396035;
+  padding: 0 20px;
+  min-height: 48px;
+  font-weight: 700;
+  border-radius: 99px;
+}
+.proofRail,
+.buildGrid,
+.ruleFlow {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.proofRail {
+  width: min(92%, 1100px);
+  margin: 32px auto 0;
+}
+.proofRail a,
+.buildGrid article,
+.decisions article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(16px, 2vw, 32px);
+  box-shadow: 0 12px 32px #10295508;
+}
+.proofRail a {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.proofRail b {
+  display: block;
+  color: var(--primary);
+  font-size: clamp(22px, 3vw, 36px);
+  letter-spacing: -0.04em;
+}
+.morePaths,
+.switches,
+.buildGrid article > div,
+.roleRoutes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.morePaths {
+  border-block: 1px solid var(--line);
+  margin: 12px 0 16px;
+  padding: 12px 0;
+  gap: 4px;
+}
+.morePaths a,
+.buildGrid a,
+.roleRoutes a,
+.qr summary,
+.proofFilter {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+.morePaths a {
+  width: 100%;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-size: 15px;
+}
+.fieldNotes {
+  padding-block: clamp(36px, 6vw, 88px);
+  color: var(--ink);
+}
+.fieldNotes h1 {
+  font-size: clamp(36px, 6vw, 76px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+  margin: 24px 0 14px;
+}
+.fieldNotes p {
+  max-width: 60ch;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.fieldNotes h2 {
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: -0.035em;
+  font-weight: 750;
+  line-height: 1.2;
+  margin: 12px 0;
+}
+.fieldNotes a {
+  color: var(--primary);
+  font-weight: 700;
+}
+.buildGrid,
+.decisions {
+  margin: 32px 0;
+}
+.buildGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.buildGrid article {
+  display: flex;
+  flex-direction: column;
+}
+.buildGrid article > div {
+  margin-top: auto;
+  justify-content: space-between;
+}
+.switches {
+  margin: 12px 0 20px;
+  gap: 8px;
+}
+.switches button,
+.roleRoutes a,
+.qr summary {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 10px 16px;
+  min-height: 46px;
+  font-weight: 700;
+}
+.switches button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--surface);
+}
+.ruleFlow {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0;
+}
+.ruleFlow li {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 18px 42px 18px 16px;
+  position: relative;
+  font-weight: 700;
+}
+.ruleFlow li:last-child {
+  background: var(--haze);
+}
+.ruleFlow small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.ruleFlow svg {
+  position: absolute;
+  right: 12px;
+  top: calc(50% - 11px);
+  color: var(--primary);
+  width: 20px;
+}
+.roleRoutes {
+  margin-block: 16px;
+  font-size: 14px;
+}
+.qr img {
+  width: 184px;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+.proofFilter {
+  margin-bottom: 12px;
+}
+.proofFilter input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+}
+@media (max-width: 750px) {
+  .proofRail {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 20px;
+  }
+  .proofRail a {
+    font-size: 13px;
+    border-radius: 18px;
+  }
+  .buildGrid,
+  .ruleFlow {
+    grid-template-columns: 1fr;
+  }
+  .ruleFlow li:not(:last-child) svg {
+    transform: rotate(90deg);
+  }
+  .home .valleyHero .valleyActions {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .home .valleyHero .valleyActions :is(.pill, .watch, .quickResume) {
+    min-height: 45px;
+    height: 45px;
+    padding: 0 10px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .home .valleyActions .watch small {
+    display: none;
+  }
+  .home .valleyActions .watch span {
+    width: 22px;
+    height: 22px;
+  }
+  .switches button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .home .valleyHero .valleyActions :is(.pill, .quickResume) svg,
+  .home .stationBar small {
+    display: none;
+  }
+  .home .valleyHero .valleyActions :is(.pill, .watch, .quickResume) {
+    padding: 0 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes noteRise {
+    from {
+      opacity: 0.35;
+      transform: translateY(12px);
+    }
+  }
+  html:not([data-lite="1"]) .ruleFlow li {
+    animation: noteRise 0.38s ease-out backwards;
+  }
+  .ruleFlow li:nth-child(2) {
+    animation-delay: 0.09s !important;
+  }
+  .ruleFlow li:nth-child(3) {
+    animation-delay: 0.18s !important;
+  }
+  html:not([data-lite="1"])
+    :is(.proofRail a, .quickResume, .buildGrid article, .switches button) {
+    transition:
+      transform 0.22s,
+      border-color 0.22s;
+  }
+  @media (hover: hover) {
+    html:not([data-lite="1"])
+      :is(
+        .proofRail a,
+        .quickResume,
+        .buildGrid article,
+        .switches button
+      ):hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+  }
+}
+@media print {
+  .roleRoutes,
+  .qr {
+    display: none;
+  }
+}
+.buildTag {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  color: var(--primary);
+  min-height: 40px;
+  font-size: 14px;
+}
+.appShot summary {
+  color: var(--primary);
+  min-height: 44px;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 8px 0;
+}
+.appShot img {
+  margin: 8px auto 22px;
+  border: 5px solid #173557;
+  border-radius: 26px;
+  height: auto;
+  max-width: 100%;
+}
+.buildGrid article:target {
+  outline: 2px solid var(--primary);
+  scroll-margin-top: 112px;
+}
+.morePaths [aria-current] {
+  background: var(--haze);
+  border-radius: 12px;
+}
+@media (max-width: 640px) {
+  .home .entryPair {
+    margin: 14px auto 0;
+    width: 92%;
+    border-radius: 20px;
+    padding: 6px 16px;
+  }
+  .home .entryPair .briefEntry {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+    padding-inline: 0;
+  }
+  .home .entryPair .briefEntry + .briefEntry {
+    border-top: 1px solid var(--line);
+  }
+  .decisions > .switches {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .decisions > .switches button {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 405px) {
+  .home
+    .welcome[lang="ta"]
+    .valleyActions
+    :is(.watch span, .quickResume svg, .pill svg) {
+    display: none;
+  }
+  .home
+    .valleyHero
+    .welcome[lang="ta"]
+    .valleyActions
+    :is(.pill, .watch, .quickResume) {
+    padding-inline: 8px;
+  }
+}

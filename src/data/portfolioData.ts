@@ -196,6 +196,7 @@ export const achievementsData: Achievement[] = milestones.filter(m=>m.group!=="L
   category:m.group==="Leadership"?"leadership":m.group==="Events"?"workshop":"academic"
 }));
 
+export const readingTime=(text:string)=>Math.max(1,Math.ceil(text.trim().split(/\s+/).length/210));
 export const blogsData: BlogPost[] = [
   {
     slug: 'demystifying-jwt-security',
@@ -273,5 +274,19 @@ test_connection("localhost", 443)
 ## Safety Notice
 Only run test scripts against servers you own or have explicit, signed permission to test.
     `
-  }
+  },
+{slug:"contest-attendance",title:"Why a timeout never counts as an absence",date:"January 1, 2027",category:"fullstack",tags:["FastAPI","Attendance","Data quality"],summary:"A decision I made while leading the Nandha LeetCode Tracker team.",content:`
+## A row with no result
+Imagine a Sunday contest ends and a faculty member opens the report. One student has an empty result. Did they stay home, enter and solve nothing, or did our request time out?
+## Three different answers
+I kept the attendance decision separate from the problem count. A verified entry with zero solves still counts as attendance. A failed lookup stays pending. An absence needs a completed check that supports that conclusion.
+## The test I care about
+Start with a timeout. Retry with a verified entry and zero solves. The report should move one student from pending to attended. The solved count should stay exactly where it was. That small example tells me more about the report than a screen full of green ticks.`},
+{slug:"tamil-ledger",title:"What a weekly wage sounds like in Tamil",date:"January 1, 2027",category:"fullstack",tags:["Flutter","Tamil","Accessibility"],summary:"How I explain a balance in Mestri Ledger, one deduction at a time.",content:`
+## The question at payday
+A balance of ₹2,500 is easy to put on a screen. The harder question is how someone on a construction site can check that number without asking the person holding the phone to explain every field.
+## Read the calculation aloud
+Take a sample week. Earnings are ₹6,600. Subtract a ₹1,000 advance, ₹100 for tea and ₹3,000 already paid. That leaves ₹2,500. In Tamil the last line can be as simple as “இன்னும் தர வேண்டியது இரண்டாயிரத்து ஐநூறு ரூபாய்.”
+## Keep the details close
+I want someone who hears the total to be able to check the advance too. That is why the ledger keeps the entries behind the balance. If a payment changes, both the spoken amount and the screen need to use the same calculation.`}
 ];
