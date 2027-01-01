@@ -307,16 +307,8 @@
 .viewCard:hover {
   text-decoration: underline;
 }
-@view-transition{navigation:auto}
-@media(prefers-reduced-motion:no-preference){
-::view-transition-new(root){animation:pageArrive .32s ease-out}
-::view-transition-old(root){animation:pageLeave .2s both}
-}
-@keyframes pageArrive{from{opacity:0;transform:translateY(6px)}}
-@keyframes pageLeave{to{opacity:0}}
-@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 html[data-lite="1"]{scroll-behavior:auto}
-html[data-lite="1"] *,html[data-lite="1"] *:before,html[data-lite="1"] *:after,html[data-lite="1"]::view-transition-group(*),html[data-lite="1"]::view-transition-new(*),html[data-lite="1"]::view-transition-old(*){animation:none!important;transition:none!important}
+html[data-lite="1"] *,html[data-lite="1"] *:before,html[data-lite="1"] *:after{animation:none!important;transition:none!important}
 html[data-lite="1"] .valleyHero .handName{display:none}
 html[data-lite="1"] .table3d{transform:rotateX(26deg)}
 .langPick{min-height:44px;padding:8px 14px;border-radius:23px;font-weight:650;color:var(--primary);background:var(--paper);border:1px solid var(--line);justify-self:start;align-self:flex-start}

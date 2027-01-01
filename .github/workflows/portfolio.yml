@@ -40,7 +40,7 @@ jobs:
           server=$!
           trap 'kill $server' EXIT
           curl --retry 10 --retry-connrefused --retry-delay 1 --fail --silent "$PORTFOLIO_URL" > /dev/null
-          for test in decisions audit quality explorer certificates desk flows smoke; do
+          for test in rail decisions audit quality explorer certificates desk flows smoke; do
             python "tests/$test.py"
           done
       - name: Check deployed pages and project links

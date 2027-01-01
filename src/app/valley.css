@@ -907,7 +907,7 @@
   aspect-ratio: 900/350;
   min-height: 276px;
 }
-.rScene svg {
+.rScene > svg {
   width: 100%;
   height: 100%;
   display: block;
@@ -924,78 +924,6 @@
 }
 .backRange {
   transform: translateX(var(--back, 0px));
-}
-.rControls {
-  gap: 8px;
-  padding: 14px 4%;
-}
-
-.rControls button {
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #105fc6;
-  color: white;
-  flex-shrink: 0;
-}
-.rControls .odometer {
-  gap: 8px;
-  color: var(--ink);
-  font-size: 17px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.rControls select {
-  margin-left: auto;
-  min-width: 0;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  font-size: 15px;
-  font-weight: 650;
-  min-height: 44px;
-  padding: 0 10px;
-  cursor: pointer;
-}
-.railLine {
-  margin: 0 5%;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  background: var(--line);
-  height: 5px;
-  border-radius: 8px;
-}
-.railLine i {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--trip, 0%);
-  background: linear-gradient(90deg, #11997e, #1792be);
-  border-radius: 8px;
-}
-.railLine b {
-  height: 5px;
-  border-right: 3px solid var(--surface);
-}
-.railLine i:after {
-  content: "";
-  position: absolute;
-  right: -6px;
-  top: -4px;
-  height: 13px;
-  width: 13px;
-  border-radius: 50%;
-  background: #148cad;
-  border: 2px solid var(--surface);
-  box-shadow: 0 0 0 3px #149eaa28;
-}
-.rText small {
-  display: block;
-  margin: 8px 0 7px;
-  color: var(--muted);
-  font-weight: 600;
 }
 .rText a {
   display: inline-flex;
@@ -1026,18 +954,6 @@
   animation-play-state: paused;
 }
 @media (max-width: 500px) {
-  .rControls .odometer {
-    font-size: 13px;
-    gap: 4px;
-  }
-  .rControls select {
-    font-size: 13px;
-    padding: 0 4px;
-    max-width: 46%;
-  }
-  .rControls .odometer svg {
-    display: none;
-  }
   .stationBar a small {
     font-size: 10px;
     padding: 3px 5px;
@@ -1159,16 +1075,6 @@
   }
   .railTitle a {
     font-size: 14px;
-  }
-  .rText {
-    min-height: 215px;
-  }
-  .rControls button {
-    min-width: 40px;
-  }
-  .rControls {
-    gap: 4px;
-    padding-inline: 8px;
   }
 }
 .kiteScene {
@@ -1524,16 +1430,45 @@
 }
 @keyframes penName{0%{stroke-dashoffset:1}75%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}
 @keyframes nameIn{from{opacity:0;letter-spacing:-.085em}}
-.railTicket,.railActions,.railTicket button{display:flex;align-items:center;gap:8px}
-.railTicket{position:relative;flex-wrap:wrap;justify-content:space-between;padding:18px clamp(16px,3vw,38px);background:linear-gradient(115deg,var(--haze),var(--paper));border-top:2px dashed var(--line)}
-.railTicket:before,.railTicket:after{content:"";position:absolute;top:-12px;border-radius:50%;width:22px;height:22px;background:var(--paper);border:1px solid var(--line)}
-.railTicket:before{left:-11px}.railTicket:after{right:-11px}
-.railTicket strong,.railTicket small{display:block}
-.railTicket small{font-weight:650;color:var(--muted)}
-.railTicket strong{font:700 17px/1.6 var(--font-fira-code);letter-spacing:.055em}
-.railTicket button{border-radius:28px;min-width:44px;min-height:44px;padding:8px 12px;justify-content:center;font-weight:700;font-size:14px;background:var(--surface);border:1px solid var(--line)}
-.railTicket button:nth-child(2){color:var(--surface);background:var(--primary)}
-.railTicket button:hover{border-color:var(--primary)}
-.railTicket span:empty{display:none}
-.railTicket span,.railTicket input{width:100%;font-size:14px}
-@media(max-width:560px){.railTicket>div:first-child{display:flex;align-items:center;justify-content:space-between;width:100%}.railActions{width:100%;gap:4px}.railActions button:nth-child(2){flex:1;padding:8px 4px}}
+.rScene {position:relative;isolation:isolate;overflow:hidden}
+.stationPlate {position:absolute;inset:16px auto auto 4%;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:30px;font-weight:700;color:#fff;background:#102d4bea;border:1px solid #ffffff55;box-shadow:0 5px 18px #0e264126;font-size:14px}
+.stationPlate svg{color:#90ede0;flex-shrink:0}
+.routeFrame .rControls {display:grid;grid-template-columns:auto auto 1fr;gap:clamp(12px,2vw,26px);padding:18px 5%;background:linear-gradient(112deg,#102949,#114461);color:white}
+.rControls button {width:46px;height:46px;border-radius:50%;justify-content:center;background:#fff;color:#0f395b;box-shadow:0 0 0 4px #ffffff20}
+.rControls .odometer {display:grid;gap:2px;white-space:nowrap}
+.odometer small {font-size:12px;font-weight:600;color:#c1e4f4}
+.odometer strong {font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;line-height:1.3}
+.odometer b {font-size:21px;color:#8cf2da;font-weight:750}
+.odometer span {opacity:.7;margin:0 3px}
+.routeProgress {position:relative;justify-content:space-between;height:4px;background:#ffffff38;border-radius:8px}
+.routeProgress i {position:absolute;left:0;top:0;height:100%;background:#77e4cc;width:var(--trip,0%);border-radius:8px}
+.routeProgress::before{content:"";order:1}
+.routeProgress b,.routeProgress::before{position:relative;width:9px;height:9px;border-radius:50%;background:#48718b;box-shadow:0 0 0 2px #123a58;border:1px solid #a6cfde}
+.routeProgress b[data-reached=true]{background:#8bf5da;border-color:#8bf5da}
+.routeProgress::after{content:"";height:13px;width:13px;position:absolute;top:50%;left:var(--trip,0%);transform:translate(-50%,-50%);background:#ffd18e;box-shadow:0 0 0 4px #ffce7d3d;border:2px solid white;border-radius:50%}
+.railStory .stopList{margin:0 5%;padding:0;border:0;border-radius:0;border-bottom:1px solid var(--line)}
+.stopList summary {display:flex;align-items:center;gap:10px;list-style:none;font-size:15px;min-height:54px}
+.stopList summary::-webkit-details-marker{display:none}
+.stopList summary b{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stopList[open] summary svg{transform:rotate(180deg)}
+.railStory .stopList>div{margin:4px 0 18px;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.railStory .stopList button{padding:10px 12px;font-size:14px;gap:7px}
+.routeFrame .rText{padding:clamp(20px,3vw,36px) 5% 12px;min-height:0}
+.rText h3{font-weight:750;line-height:1.25;letter-spacing:-.025em;text-wrap:balance}
+.railTicket {padding:0 5% 22px}
+.railActions,.railActions button {display:flex;align-items:center;gap:10px;justify-content:center}
+.railActions {border-top:1px solid var(--line);padding-top:18px}
+.railActions button {min-height:46px;min-width:46px;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:25px;font-size:15px;font-weight:700}
+.railActions button:nth-child(2){padding:10px 18px;background:var(--primary);color:var(--surface)}
+.railTicket span:not(:empty),.railTicket input{display:block;text-align:center;width:100%;margin-top:12px;font-size:14px}
+.railActions button:hover{border-color:var(--primary)}
+@media(max-width:900px){.railStory .stopList>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){
+.routeFrame .rControls{grid-template-columns:auto 1fr;gap:14px;padding-block:16px 20px}
+.rControls .odometer{display:flex;flex-wrap:wrap;gap:3px 8px;justify-content:space-between}
+.rControls .odometer strong{font-size:14px}
+.routeProgress{grid-column:1/-1;margin-inline:5px}
+.railActions button:nth-child(2){flex:1;padding-inline:8px}
+.railStory .stopList button{font-size:13px;padding:8px}
+.railStory[lang=ta] .stopList>div{grid-template-columns:1fr}
+}

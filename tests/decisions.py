@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     page.goto(root)
     page.locator(".stopList summary").click()
     page.locator(".stopList button").nth(7).click()
-    expect(page.locator("#ride select")).to_have_value("7")
+    expect(page.locator("#ride")).to_have_attribute("data-stop","8")
     page.goto(root+"/credentials")
     page.locator(".records summary").click()
     expect(page.locator(".records button")).to_have_count(27)

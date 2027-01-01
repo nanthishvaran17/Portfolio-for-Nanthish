@@ -79,7 +79,7 @@ Switch between the four examples in the demo window. **Copy link** opens the sel
 
 [Ride through ten chapters](https://www.nanthishvaran.me/#ride) of my life, from home and college to robotics, Innovation Day, my internship, IEEE leadership and the apps I’ve built.
 
-The illustrated route covers **500 symbolic kilometres in six minutes**. It runs at one gentle pace while in view, with a kilometre counter that keeps going into the next lap. Pause to read or choose a chapter directly. The train starts paused if you prefer reduced motion.
+The illustrated route covers **500 symbolic kilometres in six minutes**. It slows gently at each of the ten chapter markers. The scene and distance reset together at the start of each loop. Opening the chapter list pauses the train. Pause to read or choose a chapter directly. The train starts paused if you prefer reduced motion.
 
 <details>
 <summary><strong>See the mobile experience</strong> · English, தமிழ் and the career demo</summary>

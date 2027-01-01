@@ -7,6 +7,7 @@ import {
   Play,
   ArrowUpRight,
   TrainFront,
+  ChevronDown,
 } from "lucide-react";
 
 const chapters = [
@@ -456,12 +457,15 @@ export default function RailStory({
   const [manual, setManual] = useState("");
   const linked = useRef(false);
   const active = visible && requested;
-  const index = Math.floor((km % distance) / leg);
+  const index = Math.floor(km / leg);
   const chapter = chapters[index];
   const lang = ta ? 3 : 0;
   function draw(time: number) {
-    elapsed.current = time;
-    const p = (time % duration) / duration;
+    // Slow down at each station without changing the six-minute loop.
+    elapsed.current = time % duration;
+    const phase = elapsed.current / duration;
+    const wave = 2 * Math.PI * chapters.length;
+    const p = phase - (0.52 * Math.sin(wave * phase)) / wave;
     const angle = 2 * Math.PI * p;
     const root = box.current!;
     const put = (key: string, value: number) =>
@@ -476,7 +480,7 @@ export default function RailStory({
       Math.pow(Math.sin(Math.PI * p), 4).toFixed(3),
     );
     root.style.setProperty("--trip", 100 * p + "%");
-    setKm(Math.floor((time * distance) / duration));
+    setKm(Math.min(distance - 1, Math.floor(p * distance + 1e-8)));
   }
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) =>
@@ -506,10 +510,7 @@ export default function RailStory({
   }, [paused]);
   function visit(i: number) {
     const chosen = (i + chapters.length) % chapters.length;
-    draw(
-      Math.floor(km / distance) * duration +
-        (chosen * duration) / chapters.length,
-    );
+    draw((chosen * duration) / chapters.length);
     setRequested(false);
   }
   useEffect(() => {
@@ -559,6 +560,7 @@ export default function RailStory({
       ref={box}
       lang={ta ? "ta" : "en"}
       data-moving={active}
+      data-stop={index + 1}
     >
       <div className="railTitle">
         <h2>{ta ? "என் பயணம்" : "My journey"}</h2>
@@ -570,11 +572,17 @@ export default function RailStory({
       <div className="routeFrame">
         <div className="rScene">
           <Panorama />
+          <div className="stationPlate">
+            <TrainFront size={17} aria-hidden />
+            <span>{chapter[lang]}</span>
+          </div>
         </div>
         <div className="rControls">
           <button
             onClick={() => {
               linked.current = false;
+              const stops = box.current?.querySelector("details");
+              if (stops) stops.open = false;
               setRequested(!requested);
             }}
             aria-label={
@@ -589,34 +597,31 @@ export default function RailStory({
           >
             {requested ? <Pause size={19} /> : <Play size={19} />}
           </button>
-          <div className="odometer">
-            <TrainFront size={18} />
+          <div className="odometer" aria-live="off">
+            <small>{ta ? "கற்பனைப் பயணம்" : "Illustrated route"}</small>
             <strong>
-              {String(km).padStart(3, "0")} {ta ? "கி.மீ." : "km"}
+              <b>{km}</b> <span>/</span> {distance} {ta ? "கி.மீ." : "km"}
             </strong>
           </div>
-          <select
-            aria-label={ta ? "அத்தியாயம்" : "Journey chapter"}
-            value={index}
-            onChange={(e) => visit(Number(e.target.value))}
-          >
+          <div className="routeProgress" aria-hidden="true">
+            <i />
             {chapters.map((c, i) => (
-              <option key={c[0]} value={i}>
-                {String(i + 1).padStart(2, "0")} · {c[lang]}
-              </option>
+              <b key={c[0]} data-reached={i <= index} />
             ))}
-          </select>
+          </div>
         </div>
-        <div className="railLine" aria-hidden="true">
-          <i />
-          {chapters.map((c) => (
-            <b key={c[0]} />
-          ))}
-        </div>
-        <details className="stopList">
+        <details
+          className="stopList"
+          onToggle={(e) => {
+            if (e.currentTarget.open) setRequested(false);
+          }}
+        >
           <summary>
-            {ta ? "பயண நிறுத்தங்கள்" : "Journey stops"} · {index + 1} /{" "}
-            {chapters.length}
+            <span>{ta ? "அத்தியாயங்கள்" : "Chapters"}</span>
+            <b>
+              {String(index + 1).padStart(2, "0")} / {chapters.length}
+            </b>
+            <ChevronDown size={18} aria-hidden />
           </summary>
           <div>
             {chapters.map((c, i) => (
@@ -639,12 +644,7 @@ export default function RailStory({
             ))}
           </div>
         </details>
-        <div className="rText" key={index}>
-          <small>
-            {ta
-              ? "கற்பனைப் பயணம் · 500 கி.மீ."
-              : "Illustrated journey · 500 km loop"}
-          </small>
+        <div className="rText" key={index} id="chapter-story">
           <h3>{chapter[lang + 1]}</h3>
           <p>{chapter[lang + 2]}</p>
           <a href={chapter[6]}>
@@ -679,12 +679,6 @@ export default function RailStory({
           </a>
         </div>
         <div className="railTicket">
-          <div>
-            <small>{ta ? "பயணச் சீட்டு" : "Journey ticket"}</small>
-            <strong>
-              NS · {String(index + 1).padStart(2, "0")} / {chapters.length}
-            </strong>
-          </div>
           <div className="railActions">
             <button
               aria-label={ta ? "முந்தைய அத்தியாயம்" : "Previous chapter"}
@@ -692,9 +686,12 @@ export default function RailStory({
             >
               <ChevronLeft size={19} />
             </button>
-            <button onClick={copyStop}>
+            <button
+              onClick={copyStop}
+              aria-label={ta ? "அத்தியாய இணைப்பை நகலெடு" : "Copy chapter link"}
+            >
               <Link2 size={17} />
-              {ta ? "பகிர்" : "Copy chapter link"}
+              {ta ? "இணைப்பு" : "Copy link"}
             </button>
             <button
               aria-label={ta ? "அடுத்த அத்தியாயம்" : "Next chapter"}

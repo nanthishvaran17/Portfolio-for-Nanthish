@@ -1,6 +1,3 @@
-@view-transition {
-  navigation: auto;
-}
 :root {
   --haze: #dceaff;
 }
@@ -670,17 +667,6 @@ body:has(.finder[open]) {
     to {
       scale: 1 1;
     }
-  }
-  @keyframes fadeOut {
-    to {
-      opacity: 0;
-    }
-  }
-  ::view-transition-old(root) {
-    animation: fadeOut 0.16s ease-out both;
-  }
-  ::view-transition-new(root) {
-    animation: pageEntry 0.3s ease-out both;
   }
   .model,
   .found,

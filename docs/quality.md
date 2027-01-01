@@ -8,6 +8,7 @@ Use Node 22 and Python 3.12. Run `npm ci`, `npm run build` and `npm start`. In a
 | --- | --- |
 | `python tests/smoke.py` | Sitemap, page widths, navigation, project switching, local bookmarks, contact errors with mock responses and recruiter print mode |
 | `python tests/quality.py` | Intro playback, landscape pause, release links, QR image, social cards, feed and 404 |
+| `python tests/rail.py` | Last-stop rollover, distance reset and pause on chapter selection |
 | `python tests/decisions.py` | Journey stops, certificate records, recruiter scenarios, language persistence and opt-in counts |
 | `python tests/audit.py` | Canonical URLs, same-site link targets and automated axe rules for the default mobile view of every sitemap page |
 | `python tests/explorer.py` | Search, keyboard controls, swipe and responsive project explorer |
