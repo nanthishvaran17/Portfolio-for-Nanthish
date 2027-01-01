@@ -163,3 +163,30 @@
     display: none;
   }
 }
+.roles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.roles button {
+  padding-inline: 5px;
+}
+@media (max-width: 800px) {
+  .roles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .roles button {
+    grid-column: span 2;
+    flex-direction: column;
+  }
+  .roles button:nth-child(n + 4) {
+    grid-column: span 3;
+    flex-direction: row;
+  }
+}
+@media (max-width: 360px) {
+  .roles button {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+}

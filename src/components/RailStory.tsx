@@ -613,6 +613,32 @@ export default function RailStory({
             <b key={c[0]} />
           ))}
         </div>
+        <details className="stopList">
+          <summary>
+            {ta ? "பயண நிறுத்தங்கள்" : "Journey stops"} · {index + 1} /{" "}
+            {chapters.length}
+          </summary>
+          <div>
+            {chapters.map((c, i) => (
+              <button
+                key={c[0]}
+                type="button"
+                aria-current={i === index ? "step" : undefined}
+                onClick={(e) => {
+                  visit(i);
+                  const el = e.currentTarget.closest("details");
+                  if (el) {
+                    el.open = false;
+                    el.querySelector("summary")?.focus({ preventScroll: true });
+                  }
+                }}
+              >
+                <b>{String(i + 1).padStart(2, "0")}</b>
+                {c[lang]}
+              </button>
+            ))}
+          </div>
+        </details>
         <div className="rText" key={index}>
           <small>
             {ta

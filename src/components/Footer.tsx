@@ -1,3 +1,4 @@
+import VisitInsights from "./VisitInsights";
 import TamilReader from "./TamilReader";
 export default function Footer() {
   return (
@@ -73,6 +74,7 @@ export default function Footer() {
             subject and message with FormSubmit for delivery. You can also{" "}
             <a href="mailto:nanthishvaran17@gmail.com">email me directly</a>.
           </p>
+          <VisitInsights />
         </details>
       </div>
     </footer>

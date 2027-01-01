@@ -52,7 +52,7 @@ export const projects = [
     "Vision_ai",
     "VisionNext AI",
     "AI & data",
-    "A team project that checks detected objects in an image before answering a question about it.",
+    "Our CODIENYCH 1.0 hackathon team built a chatbot that checks objects in an image before answering questions about it.",
     "OpenCV · PyTorch",
   ],
   [

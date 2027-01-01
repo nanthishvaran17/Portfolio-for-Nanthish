@@ -163,6 +163,40 @@ export default function Honors() {
   }
   return (
     <section className="honors" id="learning" tabIndex={-1}>
+      <details className="records">
+        <summary>
+          Certificate gallery ·{" "}
+          {milestones.filter((m) => m.group === "Learning").length} learning
+          records
+        </summary>
+        <p>
+          These cards summarise the records. Open a card to see its source and
+          any available credential ID.
+        </p>
+        <div>
+          {milestones
+            .filter((m) => m.group === "Learning")
+            .sort((a, b) => Number(!!issuerLink(b)) - Number(!!issuerLink(a)))
+            .map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => show(m)}
+              >
+                <span>{m.issuer}</span>
+                <strong>{m.title}</strong>
+                <small>
+                  {issuerLink(m)
+                    ? "Issuer link ↗"
+                    : m.resume
+                      ? "Resume ↗"
+                      : "LinkedIn profile ↗"}
+                </small>
+              </button>
+            ))}
+        </div>
+      </details>
       <div className="honorTools">
         <div className="honorTabs" role="group" aria-label="Filter milestones">
           {["All", ...groups].map((g) => (

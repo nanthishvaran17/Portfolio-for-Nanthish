@@ -6,6 +6,7 @@ import "./navigation.css";
 import PageMotion from "@/components/PageMotion";
 import "./motion.css";
 import "./polish.css";
+import "./details.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Navbar";
 

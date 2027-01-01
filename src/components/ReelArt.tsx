@@ -1,3 +1,5 @@
+import { ProjectSketch } from "./ProjectSketch";
+import { projects } from "@/data/projects";
 import Image from "next/image";
 import {
   type LucideIcon,
@@ -14,10 +16,12 @@ export default function ReelArt({
   index,
   Icon,
   group,
+  ta,
 }: {
   index: number;
   Icon: LucideIcon;
   group: string;
+  ta: boolean;
 }) {
   return (
     <div className="workArt" aria-hidden="true">
@@ -109,6 +113,8 @@ export default function ReelArt({
               Search scanned pages
             </div>
           </div>
+        ) : index < projects.length ? (
+          <ProjectSketch ta={ta} name={projects[index][1]} Icon={Icon} />
         ) : (
           <div className="symbolMock">
             <div />

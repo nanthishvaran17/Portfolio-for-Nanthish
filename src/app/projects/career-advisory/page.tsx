@@ -1,3 +1,4 @@
+import Architecture from "@/components/Architecture";
 import { askAbout } from "@/data/demos";
 export const metadata = {
   openGraph: {
@@ -17,6 +18,10 @@ export default function Study() {
       <a href="/#projects">← Selected projects</a>
       <h1>Career & Education Advisor</h1>
       <p>First prize in AI for Education · Innovation Day 2026</p>
+      <p>
+        On my resume this project appears as AI-Based One-Stop Career Advisory
+        System. The follow-up app is KalviNext.
+      </p>
       <h2>The problem</h2>
       <p>
         A student who enjoys programming might be interested in several careers.
@@ -30,6 +35,7 @@ export default function Study() {
         record their interests. They can then explore suggested careers, check
         their aptitude and look for financial support.
       </p>
+      <Architecture slug="career-advisory" />
       <h2>How we built it</h2>
       <p>
         We used React for the student dashboard, Node.js for the application

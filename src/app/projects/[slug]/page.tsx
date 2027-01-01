@@ -1,3 +1,4 @@
+import Architecture from "@/components/Architecture";
 import { askAbout } from "@/data/demos";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -68,6 +69,7 @@ export default function Story({ params }: Props) {
           </a>
         </aside>
       </div>
+      <Architecture slug={item.slug} />
       <ol className="process">
         {item.steps.map(([title, body], i) => (
           <li key={title}>

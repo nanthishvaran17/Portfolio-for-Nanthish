@@ -32,6 +32,14 @@ One of the hardest questions we faced sounded simple. *Did this student attend t
 
 [Jump to the Tracker chapter](https://www.nanthishvaran.me/?stop=8#ride) of the illustrated 500 km journey. Use the ticket arrows to step through the ten chapters. **Copy chapter link** pauses the trip so a reader can start at that stop.
 
+## Explore the engineering
+
+The [recruiter brief](https://www.nanthishvaran.me/profile) has five perspectives. Try the [backend retry](https://www.nanthishvaran.me/profile#impact-backend) or the [AI and data example](https://www.nanthishvaran.me/profile#impact-ai). Each featured case study has an interactive English and Tamil system diagram.
+
+My resume calls the contest tracker **Coding Intelligence Platform**. The college project is **Nandha LeetCode Tracker**. The award-winning **AI-Based One-Stop Career Advisory System** appears here as **Career & Education Advisor**. Its follow-up app is **KalviNext**.
+
+[Verification guide](docs/quality.md) · [Automated checks](https://github.com/nanthishvaran17/Portfolio-for-Nanthish/actions)
+
 ## Three decisions you can test
 
 | Change the input | Watch the decision |
@@ -158,6 +166,8 @@ python tests/flows.py
 python tests/explorer.py
 python tests/certificates.py
 python tests/quality.py
+python tests/decisions.py
+python tests/audit.py
 ```
 
 The tests read the sitemap and check page titles, mobile and desktop layouts, the menu, keyboard navigation, FAQ, terminal, article search, sharing and bookmarks. They also check credential searches, issuer links and milestone filters after reload. Contact form responses are simulated locally. No email is sent.

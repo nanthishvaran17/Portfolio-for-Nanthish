@@ -38,7 +38,7 @@ export default function BlogPostDetail({ params }: PageProps) {
           const content = codeContent.join('\n');
           codeContent = [];
           return (
-            <pre key={idx} className="p-4 rounded-lg bg-cyber-bg font-mono text-sm text-cyber-text border border-cyber-cyan/15 overflow-x-auto my-4 leading-relaxed">
+            <pre tabIndex={0} role="region" aria-label={"Code example "+(idx+1)} key={idx} className="p-4 rounded-lg bg-cyber-bg font-mono text-sm text-cyber-text border border-cyber-cyan/15 overflow-x-auto my-4 leading-relaxed">
               <code>{content}</code>
             </pre>
           );

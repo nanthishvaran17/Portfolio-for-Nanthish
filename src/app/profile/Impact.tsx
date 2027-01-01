@@ -1,6 +1,13 @@
 "use client";
 import { useState, useEffect } from "react";
-import { ArrowUpRight, Database, ShieldCheck, Smartphone } from "lucide-react";
+import {
+  ArrowUpRight,
+  Server,
+  Brain,
+  Database,
+  ShieldCheck,
+  Smartphone,
+} from "lucide-react";
 import { stories } from "@/data/stories";
 import s from "./impact.module.css";
 
@@ -48,6 +55,46 @@ const views = [
     results: [
       ["₹2,500 due", "₹6,600 earned − ₹1,000 advance − ₹100 tea − ₹3,000 paid"],
       ["₹1,500 due", "₹6,600 earned − ₹1,000 advance − ₹100 tea − ₹4,000 paid"],
+    ],
+  },
+
+  {
+    project: { ...stories[0], id: "backend" },
+    role: "Backend",
+    Icon: Server,
+    section: "verification--data-integrity",
+    intro:
+      "I designed the verification flow around one rule. A retry can change the attendance result without changing the number of problems solved.",
+    question: "What did the retry return?",
+    options: ["Still offline", "Entry · 0 solves"],
+    results: [
+      ["Keep pending", "No evidence yet. Leave the attendance decision open."],
+      [
+        "Record attendance",
+        "The entry is verified. Keep the solved count at zero.",
+      ],
+    ],
+  },
+  {
+    project: {
+      id: "ai",
+      name: "Career & Education Advisor",
+      slug: "career-advisory",
+      repo: "Career-And-Guidence-Apps",
+    },
+    role: "AI & data",
+    Icon: Brain,
+    section: "",
+    intro:
+      "Our team won first prize in AI for Education at Innovation Day 2026. We connected career suggestions to a practical next step for each student.",
+    question: "What does the student want to check?",
+    options: ["Skill fit", "Study costs"],
+    results: [
+      ["Aptitude test", "Try an assessment before choosing a study path."],
+      [
+        "Scholarship search",
+        "Explore financial support for the chosen course.",
+      ],
     ],
   },
 ];
@@ -107,8 +154,7 @@ export default function Impact() {
               href={
                 "https://github.com/nanthishvaran17/" +
                 project.repo +
-                "#" +
-                section
+                (section ? "#" + section : "")
               }
             >
               GitHub docs <ArrowUpRight size={16} />

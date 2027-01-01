@@ -59,8 +59,7 @@ export default function Profile() {
       <ProfileTools />
       <Impact />
       <div className="roleRoutes">
-        <a href="/projects?find=FastAPI#library">Backend work →</a>
-        <a href="/projects?category=AI%20%26%20data#library">AI &amp; data →</a>
+        <a href="/releases">Apps &amp; releases →</a>
         <a href="/security">Security decisions →</a>
         <details className="qr">
           <summary>Share by QR</summary>

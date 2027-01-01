@@ -41,7 +41,7 @@ import {
 import ReelArt from "./ReelArt";
 import { toolsFor } from "@/data/skills";
 import "./collection.css";
-import { collectionHash, aliases } from "@/data/collection";
+import { collectionHash, aliases, evidence } from "@/data/collection";
 import { projects } from "@/data/projects";
 import { blogsData } from "@/data/portfolioData";
 import { askAbout, demos } from "@/data/demos";
@@ -490,7 +490,7 @@ export default function WorkReel() {
                   e.currentTarget.style.removeProperty("--yaw");
                 }}
               >
-                <ReelArt index={index} Icon={Icon} group={group} />
+                <ReelArt ta={ta} index={index} Icon={Icon} group={group} />
               </div>
               <div className="reelControls">
                 <button
@@ -521,6 +521,7 @@ export default function WorkReel() {
                 <div aria-live="polite" aria-atomic="true">
                   <small>
                     {ta ? tamilFilters[filters.indexOf(group)] : group}
+                    {index < projects.length ? " · " + evidence(title, ta) : ""}
                     {aliases(title) ? " · " + aliases(title) : ""}
                   </small>
                   <h3>{title}</h3>
