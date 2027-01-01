@@ -9,6 +9,7 @@ import {
   X,
   Search,
   ArrowUpRight,
+  Download,
   ArrowRight,
 } from "lucide-react";
 import { destinations, currentSection } from "@/data/navigation";
@@ -83,7 +84,7 @@ const results = [
     "Explore",
     "search filter bookmark shortlist compare projects திட்டங்கள் சேமிப்பு",
   ],
-  ["Download résumé", "/resume.pdf", "PDF", "resume cv download"],
+  ["Download Resume", "/resume.pdf", "PDF", "resume résumé cv download"],
   [
     "My story",
     "/#ride",
@@ -374,7 +375,7 @@ export default function Header() {
             Interactive desk <ArrowRight size={17} />
           </a>
           <a className="drawerCV" href="/resume.pdf" download onClick={close}>
-            Download résumé <ArrowUpRight size={17} />
+            Download Resume <Download size={17} aria-hidden="true" />
           </a>
         </div>
       </dialog>
