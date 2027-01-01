@@ -220,7 +220,7 @@ export default function Contact({
           </a>
           <a href="/resume.pdf" download>
             <Download />
-            Résumé
+            Resume
           </a>
         </div>
       </div>

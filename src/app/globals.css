@@ -1171,9 +1171,81 @@ nav [aria-current] {
 .sheet article {
   margin: 22px 0;
 }
+.courseHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-wrap: balance;
+}
+.courseHeading svg { flex: none; }
+@media screen and (max-width: 480px) {
+  .courseHeading { font-size: clamp(17px, 4.8vw, 21px); }
+}
+.courseList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.courseList a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+  background: var(--paper);
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 650;
+}
+.courseList span {
+  color: var(--ink);
+}
+.courseList small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+.courseList a:is(:hover, :focus-visible) {
+  border-color: var(--primary);
+}
 .briefActions {
   justify-content: start;
-  margin-top: 32px;
+  margin-top: 24px;
+}
+@media screen and (max-width: 720px) {
+  .courseList { grid-template-columns: minmax(0, 1fr); }
+  .briefActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .briefActions .pill {
+    justify-content: center;
+    padding: 12px 4px;
+    min-height: 48px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .briefActions .emailName { display: none; }
+}
+@media print {
+  .courseList { gap: 4pt 12pt; }
+  .courseList a {
+    display: block;
+    background: none;
+    padding: 0;
+    border: none;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+  .courseList small { font-size: 8pt; margin: 0; }
+  .courseList svg { display: none; }
 }
 .briefActions a:first-child {
   color: white;

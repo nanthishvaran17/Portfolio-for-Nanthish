@@ -7,7 +7,7 @@
   <a href="https://www.nanthishvaran.me/profile#impact">30-second recruiter brief</a> &nbsp; · &nbsp;
   <a href="https://www.nanthishvaran.me/desk">Interactive desk</a> &nbsp; · &nbsp;
   <a href="public/nanthish-kit.pdf">Recruiter kit</a> &nbsp; · &nbsp;
-  <a href="public/resume.pdf">Résumé</a> &nbsp; · &nbsp;
+  <a href="public/resume.pdf">Resume</a> &nbsp; · &nbsp;
   <a href="https://www.linkedin.com/in/nanthish-s-7a0a87365/">LinkedIn</a> &nbsp; · &nbsp;
   <a href="https://www.nanthishvaran.me/contact">Contact</a>
 </p>

@@ -310,7 +310,7 @@ export default function Showcase() {
             </Link>
             <a href="/resume.pdf" download>
               <Download size={16} />
-              Résumé
+              Resume
             </a>
             <a href="https://github.com/nanthishvaran17" aria-label="GitHub">
               <Github size={19} />

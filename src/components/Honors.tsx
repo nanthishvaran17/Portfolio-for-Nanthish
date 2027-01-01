@@ -294,7 +294,7 @@ export default function Honors() {
               )}
               {active.resume ? (
                 <a href="/resume.pdf">
-                  View résumé <ArrowUpRight size={17} />
+                  View Resume <ArrowUpRight size={17} />
                 </a>
               ) : (
                 <a href={active.group === "Learning" ? licenses : linkedin}>

@@ -79,7 +79,7 @@ export default function Impact() {
     >
       <div className={s.top}>
         <strong>Nanthish S · 30-second brief</strong>
-        <a href="/resume.pdf">Résumé ↗</a>
+        <a href="/resume.pdf">Resume ↗</a>
       </div>
       <div className={s.roles} role="group" aria-label="Choose a role">
         {views.map(({ role, Icon, project }, i) => (

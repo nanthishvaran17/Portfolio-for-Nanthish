@@ -415,7 +415,7 @@ export default function Desk() {
               <>
                 <p>
                   {t(
-                    "My résumé, project notes, team contributions and achievements in one PDF.",
+                    "My resume, project notes, team contributions and achievements in one PDF.",
                     "என் சுயவிவரம், திட்டங்கள், குழுப் பங்களிப்பு, சாதனைகள் அனைத்தும் ஒரே ஆங்கில PDF கோப்பில்.",
                   )}
                 </p>

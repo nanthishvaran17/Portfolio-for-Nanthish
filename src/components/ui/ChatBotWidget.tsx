@@ -54,10 +54,10 @@ const answers = [
     href: "/credentials",
   },
   {
-    label: "Résumé",
+    label: "Resume",
     match: /résumé|resume|cv/,
-    text: "My résumé is available as a PDF.",
-    link: "Open résumé",
+    text: "My resume is available as a PDF.",
+    link: "Open Resume",
     href: "/resume.pdf",
   },
   {

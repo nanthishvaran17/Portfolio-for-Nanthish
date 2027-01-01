@@ -22,7 +22,7 @@ export default function Credentials() {
         Licenses & certifications on LinkedIn ↗
       </a>
       <a className="back" href="/resume.pdf">
-        Open original résumé ↗
+        Resume ↗
       </a>
     </main>
   );

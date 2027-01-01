@@ -99,9 +99,12 @@ export default function Profile() {
           Career & Education Advisor.
         </p>
         <h2>
-          <a href="/credentials#learning">Coursework &amp; certifications ↗</a>
+          <a className="courseHeading" href="/credentials#learning">
+            <span>Coursework &amp; certifications</span>
+            <ArrowUpRight size={19} aria-hidden="true" />
+          </a>
         </h2>
-        <ul>
+        <ul className="courseList">
           {milestones
             .filter((m) =>
               [
@@ -116,7 +119,11 @@ export default function Profile() {
             .map((m) => (
               <li key={m.id}>
                 <a href={"/credentials#" + m.id}>
-                  {m.issuer} · {m.title} ↗
+                  <span>
+                    <small>{m.issuer}</small>
+                    {m.title}
+                  </span>
+                  <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               </li>
             ))}
@@ -127,11 +134,11 @@ export default function Profile() {
             href="mailto:nanthishvaran17@gmail.com?subject=Internship%20opportunity"
           >
             <Mail size={17} />
-            Email Nanthish
+            <span>Email<span className="emailName"> Nanthish</span></span>
           </a>
           <a className="pill surface" href="/resume.pdf" download>
             <Download size={17} />
-            Original résumé
+            Resume
           </a>
         </div>
       </div>

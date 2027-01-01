@@ -368,7 +368,7 @@ export default function Home() {
           </a>
           <a href="/resume.pdf" download>
             <Download size={16} />
-            Résumé
+            Resume
           </a>
           <a aria-label="LinkedIn" href={linkedin}>
             <Linkedin size={18} /> LinkedIn

@@ -34,7 +34,7 @@ export default function Footer() {
           <strong>Connect</strong>
           <a href="/profile">Recruiter brief</a>
           <a href="/resume.pdf" download>
-            Résumé ↓
+            Resume ↓
           </a>
           <a href="/blog">Writing</a>
           <a href="/contact">Contact</a>
