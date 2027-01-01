@@ -2,6 +2,8 @@
 import { useState, useEffect } from "react";
 import {
   ArrowDown,
+  ShieldCheck,
+  CodeXml,
   ArrowUpRight,
   Download,
   Pause,
@@ -92,8 +94,20 @@ export default function Home() {
         <Valley />
         <div className="welcome" lang={ta ? "ta" : "en"}>
           <div className="salute">
-            <span>{ta ? "சைபர் பாதுகாப்பு" : "Cybersecurity"}</span> <i />{" "}
-            {ta ? "மென்பொருள் உருவாக்கம்" : "Full-stack development"}
+            <div>
+              <ShieldCheck aria-hidden="true" />
+              <span>
+                {ta ? "சைபர் பாதுகாப்பு" : "Cybersecurity"}{" "}
+                <strong>{ta ? "மாணவர்" : "Student"}</strong>
+              </span>
+            </div>
+            <div>
+              <CodeXml aria-hidden="true" />
+              <span>
+                {ta ? "மென்பொருள்" : "Full-Stack"}{" "}
+                <strong>{ta ? "உருவாக்குநர்" : "Developer"}</strong>
+              </span>
+            </div>
           </div>
           <h1>
             <b className="nameReveal">
