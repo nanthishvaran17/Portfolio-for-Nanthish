@@ -71,7 +71,7 @@ export default function PageMotion() {
       { rootMargin: "0px 0px -4% 0px" },
     );
     const selector =
-      "main > h1,main > .kicker,.railTitle,.routeFrame,.postHead,.postSheet,.reelHead,.history article,.process li,.reflection,.labContent,.honorGrid>button,.sheet article,.meetingBox,.postcard,.readingMenu,.writingPage article,.writingPage h2,.library .cards article,.demoGrid article,.footerMap>div,.sheetTop,.briefActions,.toolsRow,.home .entry,.folio>.blockSection,.study>h2,.replay,.workReel,.signOff";
+      "main > h1,main > .kicker,.railTitle,.routeFrame,.postHead,.postSheet,.reelHead,.history article,.process li,.reflection,.labContent,.honorGrid>button,.sheet article,.postcard,.readingMenu,.writingPage article,.writingPage h2,.library .cards article,.demoGrid article,.footerMap>div,.sheetTop,.briefActions,.toolsRow,.home .entry,.folio>.blockSection,.study>h2,.replay,.workReel,.signOff";
     const scan = () =>
       document.querySelectorAll(selector).forEach((el) => {
         if (!seen.has(el)) observer.observe(el);

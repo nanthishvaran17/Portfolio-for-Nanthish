@@ -366,10 +366,6 @@ export default function Home() {
           <a href="/profile">
             Recruiter brief <ArrowUpRight size={16} />
           </a>
-          <a href="/profile#meeting">
-            {ta ? "அழைப்பைத் திட்டமிட" : "Plan a call"}{" "}
-            <ArrowUpRight size={16} />
-          </a>
           <a href="/resume.pdf" download>
             <Download size={16} />
             Résumé

@@ -426,9 +426,6 @@ export default function Desk() {
                 <a href="/profile#impact">
                   {t("30-second brief", "30 விநாடிகளில்")} →
                 </a>
-                <a href="/profile#meeting">
-                  {t("Plan a call", "சந்திப்பைத் திட்டமிடுங்கள்")} →
-                </a>
                 <a href="/contact">{t("Contact me", "தொடர்பு கொள்ள")} →</a>
               </>
             )}

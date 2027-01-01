@@ -4,8 +4,6 @@
 .reelControls,
 .reelLinks,
 .reelLinks :is(a, button),
-.suggestMeeting,
-.meetingJump,
 .nextReading {
   display: flex;
   align-items: center;
@@ -75,7 +73,7 @@
   gap: 6px 22px;
 }
 .folio .collectionShortcuts a,
-.meetingJump,
+.profileResources a,
 .reelHead a,
 .nextReading a {
   min-height: 44px;
@@ -86,7 +84,6 @@
   color: var(--primary);
 }
 .workReel,
-.meetingBox,
 .nextReading {
   border-radius: 28px;
   background: var(--surface);
@@ -101,7 +98,6 @@
   gap: 4px;
 }
 .reelHead small,
-.meetingBox > small,
 .nextReading small,
 .reelCopy small {
   font-weight: 750;
@@ -124,7 +120,6 @@
   color: var(--paper);
   flex: none;
 }
-.meetingFields :is(input, select),
 .reelCopy input {
   width: 100%;
   min-width: 0;
@@ -159,8 +154,7 @@
   line-height: 1.18;
   letter-spacing: -0.04em;
 }
-.folio .reelCopy p,
-.meetingBox p {
+.folio .reelCopy p {
   font-size: 16px;
   line-height: 1.65;
   font-weight: 450;
@@ -177,16 +171,14 @@
   flex-wrap: wrap;
   gap: 4px 18px;
 }
-.reelLinks :is(a, button),
-.brief .suggestMeeting {
+.reelLinks :is(a, button) {
   min-height: 44px;
   color: var(--primary);
   font-size: 14px;
   gap: 6px;
   font-weight: 700;
 }
-.folio .reelLinks a:first-child,
-.brief .suggestMeeting {
+.folio .reelLinks a:first-child {
   background: var(--ink);
   color: var(--paper);
   padding: 0 16px;
@@ -220,60 +212,11 @@
 .lifeLine article:last-child:before {
   background: #24c19b;
 }
-.meetingJump {
-  margin: 8px 0 14px;
-}
-.meetingBox h2 {
-  font-size: clamp(24px, 3vw, 36px);
-  font-weight: 750;
-  letter-spacing: -0.04em;
-}
-.meetingFields,
-.flightCard {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: 1.25fr 1fr 1fr;
-}
-.meetingFields label {
-  min-width: 0;
-  font-size: 14px;
-  font-weight: 650;
-}
-.meetingFields :is(select, input) {
-  margin-top: 6px;
-  display: block;
-}
-.flightCard {
-  grid-template-columns: 1fr minmax(90px, 0.5fr) 1fr;
-  align-items: center;
-  padding: 24px;
-  background: var(--paper);
-  border-radius: 20px;
-  margin: 18px 0;
-  font-size: 15px;
-  line-height: 1.6;
-}
-.flightCard b {
-  display: block;
-  font-size: 18px;
-}
-.flightCard span {
+.profileResources {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  border-top: 2px dashed var(--primary);
-  height: 0;
-}
-.flightCard svg {
-  box-sizing: content-box;
-  padding: 6px;
-  background: var(--paper);
-  color: var(--primary);
-  transform: rotate(45deg);
-}
-.meetingBox p:last-child {
-  font-size: 14px;
-  margin-bottom: 0;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 8px 0 14px;
 }
 .nextReading {
   justify-content: space-between;
@@ -283,11 +226,6 @@
   max-width: 42ch;
 }
 @media (max-width: 760px) {
-  .meetingFields,
-  .flightCard {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
   .reelHead a {
     font-size: 14px;
   }
@@ -301,12 +239,6 @@
   }
   .lifeLine article:before {
     top: 28px;
-  }
-  .flightCard {
-    padding: 16px;
-  }
-  .flightCard span {
-    margin: 6px 0;
   }
   .collectionStrip {
     gap: 14px;
@@ -336,9 +268,6 @@
   .reelCopy {
     animation: turnLeaf 0.45s ease-out;
   }
-  .flightCard svg {
-    animation: flight 0.75s ease-out;
-  }
   .quickNav [aria-current] svg {
     animation: quickPop 0.38s ease-out;
   }
@@ -348,12 +277,6 @@
   @keyframes quickPop {
     50% {
       transform: translateY(-3px) scale(1.1);
-    }
-  }
-  @keyframes flight {
-    from {
-      transform: translateX(-80%) rotate(45deg);
-      opacity: 0;
     }
   }
   @keyframes turnLeaf {
@@ -369,8 +292,7 @@
   }
 }
 @media print {
-  .meetingBox,
-  .meetingJump {
+  .profileResources {
     display: none !important;
   }
 }
@@ -397,8 +319,6 @@ html[data-lite="1"]{scroll-behavior:auto}
 html[data-lite="1"] *,html[data-lite="1"] *:before,html[data-lite="1"] *:after,html[data-lite="1"]::view-transition-group(*),html[data-lite="1"]::view-transition-new(*),html[data-lite="1"]::view-transition-old(*){animation:none!important;transition:none!important}
 html[data-lite="1"] .valleyHero .handName{display:none}
 html[data-lite="1"] .table3d{transform:rotateX(26deg)}
-.kitDownload{margin-right:1.25rem}
-@media print{.kitDownload{display:none!important}}
 .langPick{min-height:44px;padding:8px 14px;border-radius:23px;font-weight:650;color:var(--primary);background:var(--paper);border:1px solid var(--line);justify-self:start;align-self:flex-start}
 .taReader{margin:auto;padding:22px;max-height:80svh;width:min(92%,680px);background:var(--surface);color:var(--ink);border-radius:22px;line-height:1.85;overscroll-behavior:contain}
 .taReader::backdrop{background:#09204599}
@@ -407,12 +327,6 @@ html[data-lite="1"] .table3d{transform:rotateX(26deg)}
 .taReader p{margin:14px 0}
 .taReader nav{display:flex;gap:12px;flex-wrap:wrap;color:var(--primary)}
 .taReader a{padding:8px 0}
-.callChoice{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0}
-.callChoice button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--line);padding:8px 14px;border-radius:24px;font-size:14px;font-weight:650;background:var(--paper)}
-.callChoice button[aria-pressed=true]{background:var(--primary);color:var(--surface)}
-.callChoice button:hover{border-color:var(--primary)}
-.callChoice button:disabled{opacity:.55}
-.callChoice strong{width:100%}
 .entry .stack .skillJump{color:var(--primary);font-weight:650;min-height:44px;display:inline-flex;align-items:center}
 .entry .stack .skillJump:hover{border-color:var(--primary)}
 .entry .stack{align-items:center}

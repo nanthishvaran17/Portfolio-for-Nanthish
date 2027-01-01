@@ -26,8 +26,6 @@ One of the hardest questions we faced sounded simple. *Did this student attend t
 
 [Follow my journey](https://www.nanthishvaran.me/journey) through nine chapters, from growing up in Dharmapuri to my goals for graduation in 2028. The site uses short scroll and card animations and respects the browser’s reduced-motion preference.
 
-[Plan a call](https://www.nanthishvaran.me/profile#meeting) in India, Dubai, New York, Chicago, Denver or San Francisco. Enter a time in India or the selected city and switch clocks to check the same instant. Choose a duration and save a tentative calendar hold. Email me separately to confirm.
-
 [Match projects to skills](https://www.nanthishvaran.me/projects?skills=open#library) using any or all selected tools. Try [Android and React together](https://www.nanthishvaran.me/projects?skill=Android&skill=React&match=all#library). Counts come from the project and case study tool lists. **Copy results link** preserves the skill combination, category and search terms.
 
 [Jump to the Tracker chapter](https://www.nanthishvaran.me/?stop=8#ride) of the illustrated 500 km journey. Use the ticket arrows to step through the ten chapters. **Copy chapter link** pauses the trip so a reader can start at that stop.
@@ -132,7 +130,7 @@ npm start
 | Choose a journey chapter, then pause and resume | The story and scenery match the chapter. The distance stays fixed while paused and continues on play. |
 | Enable reduced motion before reloading | The landscape starts paused. The controls remain available. |
 | Open the collection | All 24 items are selectable. Switching from the last to the first wraps around. |
-| Suggest a meeting | Changing the city or date updates the converted time. A blank date hides the email link. |
+| Open the recruiter profile | Download the two-page kit or email Nanthish directly. |
 | Save two projects and reload | The saved items remain available for comparison when local storage is enabled. |
 
 ### Browser checks
@@ -156,7 +154,7 @@ The tests read the sitemap and check page titles, mobile and desktop layouts, th
 | Area | Files |
 | --- | --- |
 | Navigation | [Navbar.tsx](src/components/Navbar.tsx) · [navigation.ts](src/data/navigation.ts) · [navigation.css](src/app/navigation.css) · [Footer.tsx](src/components/Footer.tsx) |
-| Motion and collection | [PageMotion.tsx](src/components/PageMotion.tsx) · [WorkReel.tsx](src/components/WorkReel.tsx) · [Meeting.tsx](src/components/Meeting.tsx) · [motion.css](src/app/motion.css) |
+| Motion and collection | [PageMotion.tsx](src/components/PageMotion.tsx) · [WorkReel.tsx](src/components/WorkReel.tsx) · [motion.css](src/app/motion.css) |
 | Homepage and featured work | [page.tsx](src/app/page.tsx) · [valley.css](src/app/valley.css) |
 | Landscape, motion and train | [Valley.tsx](src/components/Valley.tsx) · [useHomeMotion.ts](src/components/useHomeMotion.ts) · [RailStory.tsx](src/components/RailStory.tsx) |
 | Interactive examples | [Pocket.tsx](src/components/Pocket.tsx) · [CareerPreview.tsx](src/components/CareerPreview.tsx) · [Replay.tsx](src/components/Replay.tsx) |

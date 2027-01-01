@@ -36,9 +36,9 @@ const notes = [
   ],
   [
     "hire hiring resume contact email reach cv recruiter தொடர்பு வேலை",
-    "For internship enquiries, email nanthishvaran17@gmail.com. My profile includes a meeting planner for India, the UAE and the US.",
-    "பயிற்சி வாய்ப்புகளுக்கு nanthishvaran17@gmail.com முகவரியில் தொடர்புகொள்ளலாம். சந்திப்பு நேரத்தையும் தேர்வு செய்யலாம்.",
-    "/profile#meeting",
+    "For internship enquiries, email nanthishvaran17@gmail.com.",
+    "பயிற்சி வாய்ப்புகளுக்கு nanthishvaran17@gmail.com முகவரியில் தொடர்புகொள்ளலாம்.",
+    "/contact",
   ],
   [
     "projects built build work portfolio திட்டங்கள் படைப்புகள்",

@@ -1,7 +1,6 @@
 import Impact from "./Impact";
 import { linkedin, milestones } from "@/data/milestones";
 import { ArrowUpRight, Download, Mail } from "lucide-react";
-import Meeting from "@/components/Meeting";
 import ProfileTools from "./ProfileTools";
 
 export const metadata = {
@@ -40,15 +39,10 @@ export default function Profile() {
     <main className="brief wrap">
       <ProfileTools />
       <Impact />
-      <a className="meetingJump kitDownload" download href="/nanthish-kit.pdf">
-        Recruiter kit · 2-page PDF ↓
-      </a>{" "}
-      <a className="meetingJump kitDownload" href="#meeting">
-        Plan a call · India, UAE or US ↓
-      </a>
-      <a className="meetingJump" href="/projects?skills=open#library">
-        Match projects to skills ↗
-      </a>
+      <div className="profileResources">
+        <a download href="/nanthish-kit.pdf">Recruiter kit · 2-page PDF ↓</a>
+        <a href="/projects?skills=open#library">Match projects to skills ↗</a>
+      </div>
       <div className="sheet">
         <div className="sheetTop">
           <div>
@@ -141,7 +135,6 @@ export default function Profile() {
           </a>
         </div>
       </div>
-      <Meeting />
     </main>
   );
 }

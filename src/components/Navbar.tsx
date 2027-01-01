@@ -66,13 +66,6 @@ const results = [
     "switch swipe explore all work",
   ],
   [
-    "Plan a call",
-    "/profile#meeting",
-    "Recruiters",
-    "India UAE Dubai US USA New York Chicago Denver San Francisco time meeting email calendar நேரம்",
-  ],
-
-  [
     "Postcards from Nanthish",
     "/#postcards",
     "Interactive",

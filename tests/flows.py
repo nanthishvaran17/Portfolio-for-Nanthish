@@ -1,4 +1,4 @@
-"""Check sharing, journey links, tool filters and the two-clock meeting planner."""
+"""Check sharing, journey links, tool filters and recruiter contact options."""
 import os
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
@@ -69,41 +69,13 @@ with sync_playwright() as pw:
     expect(page.locator(".matchTotal")).to_contain_text("22")
     print("Skill combinations, clear and share passed")
 
-    page.goto(root+"/profile#meeting")
-    planner = page.locator("#meeting")
-    date = planner.locator("input[type=date]")
-    hour = planner.locator("input[type=time]")
-    planner.locator("select").select_option("1")
-    click("New York time")
-    date.fill("2031-03-09")
-    hour.fill("02:30")
-    expect(planner).to_contain_text("clocks skip")
-    expect(planner.locator("a")).to_have_count(0)
-    date.fill("2031-11-02")
-    hour.fill("01:30")
-    folds = planner.locator('[aria-label="Repeated hour"] button')
-    expect(folds).to_have_count(2)
-    folds.first.click()
-    expect(planner.locator(".flightCard")).to_contain_text("11:00 AM")
-    folds.last.click()
-    expect(planner.locator(".flightCard")).to_contain_text("12:00 PM")
-    click("India time")
-    expect(hour).to_have_value("12:00")
-    click("New York time")
-    expect(folds.last).to_have_attribute("aria-pressed","true")
-    click("45 min")
-    with page.expect_download() as info:
-        click("Save calendar hold")
-    content = info.value.path().read_bytes()
-    for entry in [b"DTSTART:20311102T063000Z", b"DTEND:20311102T071500Z", b"STATUS:TENTATIVE"]:
-        assert entry+b"\r\n" in content
-    assert b"ATTENDEE:" not in content
+    page.goto(root+"/profile")
+    expect(page.locator(".briefActions a[href^='mailto:']")).to_be_visible()
+    expect(page.locator(".briefActions a[download]")).to_have_attribute("href","/resume.pdf")
+    expect(page.locator(".profileResources a[download]")).to_have_attribute("href","/nanthish-kit.pdf")
+    expect(page.locator(".profileResources a").last).to_have_attribute("href","/projects?skills=open#library")
+    expect(page.locator("main input[type=time], main input[type=date]")).to_have_count(0)
     fits()
-    planner.locator("select").select_option("0")
-    hour.fill("23:30")
-    expect(planner.locator(".flightCard")).to_contain_text("Nov 3")
-    expect(planner.locator(".flightCard")).to_contain_text("1:00 AM")
-    screenshot("planner","#meeting")
-    print("US skipped and repeated hours, round trip, ICS times, Dubai date rollover passed")
+    print("Profile downloads, contact and skills link passed")
     assert not errors,errors
     browser.close()
